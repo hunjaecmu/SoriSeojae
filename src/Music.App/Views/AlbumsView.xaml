@@ -1,0 +1,19 @@
+<UserControl x:Class="Music.App.Views.AlbumsView" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:v="clr-namespace:Music.App.Views" xmlns:m="clr-namespace:Music.App.Models">
+  <Grid>
+    <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition /></Grid.RowDefinitions>
+    <DockPanel Margin="32,8,32,14">
+      <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+        <v:JumpButton List="{Binding ElementName=list}" Visibility="{Binding Indexed, Converter={StaticResource Shown}}" Margin="0,0,8,0" VerticalAlignment="Center" />
+        <CheckBox Content="한 곡짜리 숨기기" IsChecked="{Binding HideSingles}" Margin="0,0,12,0" VerticalAlignment="Center" />
+        <ComboBox ItemsSource="{x:Static m:Choices.AlbumKinds}" SelectedValuePath="Value" SelectedValue="{Binding Kind}" Margin="0,0,8,0" VerticalAlignment="Center" AutomationProperties.Name="앨범 종류" />
+        <ComboBox ItemsSource="{x:Static m:Choices.Qualities}" SelectedValuePath="Value" SelectedValue="{Binding Quality}" Margin="0,0,8,0" VerticalAlignment="Center" AutomationProperties.Name="음질" />
+        <ComboBox ItemsSource="{x:Static m:Choices.AlbumSorts}" SelectedValuePath="Value" SelectedValue="{Binding Sort}" Margin="0" VerticalAlignment="Center" AutomationProperties.Name="정렬" />
+      </StackPanel>
+      <TextBlock Text="앨범" Style="{StaticResource PageTitle}" />
+      <TextBlock Text="{Binding Albums.Count, StringFormat=N0}" Style="{StaticResource Dim}" FontSize="15" VerticalAlignment="Bottom" Margin="12,0,0,4" />
+    </DockPanel>
+    <v:AlbumGrid x:Name="list" Grid.Row="1" ItemsSource="{Binding Albums}" Padding="24,0,20,16" AutomationProperties.Name="앨범 목록" />
+    <TextBlock Text="{Binding App.EmptyText}" Style="{StaticResource Dim}" FontSize="15" TextWrapping="Wrap" TextAlignment="Center" Margin="32,0" HorizontalAlignment="Center" VerticalAlignment="Center" Grid.Row="1" />
+    <TextBlock Text="조건에 맞는 앨범이 없습니다." Style="{StaticResource Dim}" FontSize="15" TextWrapping="Wrap" TextAlignment="Center" Margin="32,0" HorizontalAlignment="Center" VerticalAlignment="Center" Grid.Row="1" Visibility="{Binding NoMatch, Converter={StaticResource Shown}}" />
+  </Grid>
+</UserControl>

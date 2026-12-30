@@ -1,0 +1,13 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Music.App/Music.App.csproj" />
+    <Project Path="src/Music.Core/Music.Core.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Music.Tests/Music.Tests.csproj" />
+  </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tools/PerfTest/PerfTest.csproj" />
+    <Project Path="tools/PlayTest/PlayTest.csproj" />
+  </Folder>
+</Solution>

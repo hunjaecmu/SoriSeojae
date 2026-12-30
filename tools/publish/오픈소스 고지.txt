@@ -1,0 +1,35 @@
+﻿소리서재는 아래의 오픈소스 프로그램을 함께 담고 있습니다.
+
+[MIT 라이선스]
+  .NET 10 런타임, Windows Desktop 런타임, ASP.NET Core 런타임    Copyright (c) .NET Foundation and Contributors
+  Microsoft.Data.Sqlite, System.Numerics.Tensors    (c) Microsoft Corporation
+  C#/WinRT (WinRT.Runtime)        Copyright (c) Microsoft Corporation    https://github.com/microsoft/CsWinRT
+  CommunityToolkit.Mvvm 8.4.2     (c) .NET Foundation and Contributors    https://github.com/CommunityToolkit/dotnet
+  NAudio 3.4.0                    (c) Mark Heath 2026                    https://github.com/naudio/NAudio
+  QRCoder 1.10.0                  Copyright (c) 2013-2025 Raffael Herrmann, (c) 2024-2025 Shane Krueger    https://github.com/Shane32/QRCoder
+  NVorbis 0.10.5                  Copyright (c) 2020 Andrew Ward         https://github.com/NVorbis/NVorbis
+  Audio Tools Library 8.2.0       Zeugma440                              https://github.com/Zeugma440/atldotnet
+  VirtualizingWrapPanel 2.5.4     sbaeumlisberger                        https://github.com/sbaeumlisberger/VirtualizingWrapPanel
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+[Apache 라이선스 2.0]  전문은 Apache-2.0.txt
+  SQLitePCLRaw 2.1.14             Copyright 2014-2024 SourceGear, LLC    https://github.com/ericsink/SQLitePCL.raw
+
+[MPL 1.1 / GPL 2.0 / LGPL 2.1 가운데 선택]  고치지 않고 그대로 담았습니다. 소스는 아래 주소에 있습니다.
+  Ude.NetStandard 1.2.0           https://github.com/yinyue200/ude
+
+[Microsoft Windows SDK 사용 조건]  https://aka.ms/WinSDKLicenseURL
+  Microsoft.Windows.SDK.NET.dll   (c) Microsoft Corporation
+
+[퍼블릭 도메인]
+  SQLite                          https://sqlite.org
+  라디오 방송 목록                Radio Browser 에서 골랐습니다          https://www.radio-browser.info
+
+[크리에이티브 커먼즈 저작자표시-동일조건변경허락 4.0 (CC BY-SA 4.0)]  https://creativecommons.org/licenses/by-sa/4.0/deed.ko
+  "유럽 클래식" 화면의 설명 글    위키백과 기여자들    https://ko.wikipedia.org  https://en.wikipedia.org  https://fr.wikipedia.org
+  한국어 문서를 발췌하거나 영어 문서를 줄여 번역했습니다. 글마다 화면에 원래 문서의 주소를 보입니다. 이 글들은 같은 조건으로 쓸 수 있습니다.

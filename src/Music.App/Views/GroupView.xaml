@@ -1,0 +1,21 @@
+<UserControl x:Class="Music.App.Views.GroupView" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:v="clr-namespace:Music.App.Views" xmlns:m="clr-namespace:Music.App.Models">
+  <Grid>
+    <Grid.ColumnDefinitions><ColumnDefinition Width="*" MinWidth="200" MaxWidth="280" /><ColumnDefinition Width="2*" /></Grid.ColumnDefinitions>
+    <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition /></Grid.RowDefinitions>
+    <DockPanel Margin="32,8,4,14">
+      <v:JumpButton List="{Binding ElementName=list}" DockPanel.Dock="Right" VerticalAlignment="Center" Visibility="{Binding Items.Count, Converter={StaticResource Shown}}" />
+      <TextBlock Text="{Binding Title}" Style="{StaticResource PageTitle}" />
+      <TextBlock Text="{Binding Items.Count, StringFormat=N0}" Style="{StaticResource Dim}" FontSize="15" VerticalAlignment="Bottom" Margin="12,0,0,4" />
+    </DockPanel>
+    <ListBox x:Name="list" Grid.Row="1" Style="{StaticResource PlainList}" ItemContainerStyle="{StaticResource NamedItem}" ItemTemplate="{StaticResource GroupTemplate}" ItemsSource="{Binding Items}" SelectedItem="{Binding Selected}" Padding="20,0,4,16" TextSearch.TextPath="Name" AutomationProperties.Name="{Binding Title}" />
+    <DockPanel Grid.Column="1" Margin="24,8,32,10" Visibility="{Binding Selected, Converter={StaticResource Shown}}">
+      <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+        <Button Style="{StaticResource HeadButton}" Command="{Binding App.PlayPageCommand}" AutomationProperties.Name="모두 재생" ToolTip="모두 재생" Content="&#xE768;" />
+        <Button Style="{StaticResource HeadButton}" Command="{Binding App.ShufflePageCommand}" AutomationProperties.Name="모두 섞어 재생" ToolTip="모두 섞어 재생" Content="&#xE8B1;" />
+      </StackPanel>
+      <TextBlock Text="{Binding Selected.Name}" Style="{StaticResource PageTitle}" FontSize="22" VerticalAlignment="Center" />
+    </DockPanel>
+    <v:AlbumGrid Grid.Row="1" Grid.Column="1" ItemsSource="{Binding Albums}" Padding="16,0,20,16" AutomationProperties.Name="고른 것의 앨범" />
+    <TextBlock Text="보여 줄 것이 없습니다." Style="{StaticResource Dim}" FontSize="15" TextWrapping="Wrap" TextAlignment="Center" Margin="32,0" HorizontalAlignment="Center" VerticalAlignment="Center" Grid.Row="1" Grid.ColumnSpan="2" Visibility="{Binding Items.Count, Converter={StaticResource Shown}, ConverterParameter=not}" />
+  </Grid>
+</UserControl>

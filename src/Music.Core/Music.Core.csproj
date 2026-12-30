@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <!-- 표지 축소에 윈도우 이미지 기능을 쓴다. -->
+    <UseWPF>true</UseWPF>
+  </PropertyGroup>
+  <ItemGroup>
+    <Using Include="System.IO" />
+    <Using Include="System.Net.Http" />
+    <!-- 네트워크 기기가 곡을 가져갈 웹 서버(Kestrel) -->
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <!-- 휴대폰 브라우저에 보이는 화면 -->
+    <EmbeddedResource Include="Network\phone.html" LogicalName="phone.html" />
+    <EmbeddedResource Include="Network\phone.png" LogicalName="phone.png" />
+    <EmbeddedResource Include="Classical\classical.json" LogicalName="classical.json" />
+    <!-- 방송 목록. tools/Radio/build.py 로 만든다. -->
+    <EmbeddedResource Include="..\..\tools\Radio\stations.json" LogicalName="stations.json" />
+    <!-- NAudio.Wasapi 22.0.0 은 옛 2.x 계열이므로 올리지 않는다. -->
+    <PackageReference Include="NAudio" Version="[3.4.0]" />
+    <PackageReference Include="NVorbis" Version="0.10.5" />
+    <!-- TagReader 가 내부 형식 표를 미리 채우므로 버전을 고정한다. 올릴 때는 TagReader.Prepare 를 확인한다. -->
+    <PackageReference Include="z440.atl.core" Version="[8.2.0]" />
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="10.0.16" />
+  </ItemGroup>
+</Project>

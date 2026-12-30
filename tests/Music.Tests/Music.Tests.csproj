@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows10.0.17763.0</TargetFramework>
+    <UseWPF>true</UseWPF>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="xunit.v3" Version="4.0.4" />
+    <ProjectReference Include="../../src/Music.Core/Music.Core.csproj" />
+    <ProjectReference Include="../../src/Music.App/Music.App.csproj" />
+    <Using Include="System.IO" />
+    <Using Include="Xunit" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,92 @@
+<UserControl x:Class="Music.App.Views.SettingsView" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:v="clr-namespace:Music.App.Views" xmlns:m="clr-namespace:Music.App.Models" xmlns:vwp="clr-namespace:WpfToolkit.Controls;assembly=VirtualizingWrapPanel">
+  <ScrollViewer Padding="32,8,28,24" Focusable="False">
+    <StackPanel MaxWidth="820" HorizontalAlignment="Left">
+      <TextBlock Text="설정" Style="{StaticResource PageTitle}" />
+      <TextBlock Text="음악 폴더" Style="{StaticResource SectionTitle}" />
+      <ItemsControl ItemsSource="{Binding Folders}" Focusable="False">
+        <ItemsControl.ItemTemplate>
+          <DataTemplate>
+            <Border Background="{DynamicResource ControlFillColorDefaultBrush}" CornerRadius="6" Padding="16,10" Margin="0,0,0,6" MinWidth="560">
+              <DockPanel>
+                <Button DockPanel.Dock="Right" Content="빼기" Click="Remove" Padding="14,5" AutomationProperties.Name="폴더 빼기" />
+                <StackPanel>
+                  <TextBlock Text="{Binding Path}" TextTrimming="CharacterEllipsis" />
+                  <TextBlock Text="{Binding Tracks, StringFormat={}{0:N0}곡}" Style="{StaticResource Dim}" FontSize="12" />
+                  <TextBlock Text="연결되어 있지 않습니다. 곡 정보는 그대로 두었습니다." FontSize="12" Foreground="{DynamicResource SystemFillColorCautionBrush}" Visibility="{Binding Online, Converter={StaticResource Shown}, ConverterParameter=not}" />
+                </StackPanel>
+              </DockPanel>
+            </Border>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+      <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
+        <Button Content="폴더 추가" Style="{DynamicResource AccentButtonStyle}" Padding="16,7" Click="Add" />
+        <Button Content="다시 살펴보기" Padding="16,7" Margin="8,0,0,0" Command="{Binding App.ScanCommand}" Visibility="{Binding Folders.Count, Converter={StaticResource Shown}}" />
+      </StackPanel>
+
+      <TextBlock Text="소리 장치" Style="{StaticResource SectionTitle}" Margin="0,32,0,10" />
+      <v:OutputPicker DataContext="{Binding App.Bar}" HorizontalAlignment="Left" />
+
+      <TextBlock Text="휴대폰" Style="{StaticResource SectionTitle}" Margin="0,32,0,10" />
+      <StackPanel DataContext="{Binding App.Phone}">
+        <CheckBox Content="휴대폰에서 고르고 듣기" IsChecked="{Binding On}" />
+        <TextBlock Style="{StaticResource Dim}" FontSize="12" TextWrapping="Wrap" MaxWidth="560" HorizontalAlignment="Left" Margin="0,4,0,0"
+                   Text="같은 와이파이의 휴대폰을 리모컨으로 쓰거나, 이 PC의 음악을 휴대폰에서 듣습니다. 아래에서 등록한 휴대폰만 쓸 수 있습니다. 윈도우가 네트워크 사용을 물으면 허용해 주세요." />
+        <StackPanel Orientation="Horizontal" Margin="0,14,0,0" Visibility="{Binding Ready, Converter={StaticResource Shown}}">
+          <Border Background="White" CornerRadius="6" Padding="2" VerticalAlignment="Top" Visibility="{Binding Code, Converter={StaticResource Shown}}">
+            <Image Source="{Binding Code}" Width="176" Height="176" RenderOptions.EdgeMode="Aliased" AutomationProperties.Name="휴대폰을 등록하는 QR 코드" />
+          </Border>
+          <StackPanel Margin="20,2,0,0" Width="350">
+            <TextBlock Text="휴대폰 등록" FontWeight="SemiBold" />
+            <TextBlock TextWrapping="Wrap" Margin="0,4,0,0" Text="휴대폰 카메라로 QR 코드를 찍어 브라우저로 여세요. 한 번만 하면 됩니다." />
+            <TextBlock Style="{StaticResource Dim}" FontSize="12" TextWrapping="Wrap" Margin="0,8,0,0" Text="등록한 뒤에는 아래 주소로 바로 열 수 있습니다. 즐겨찾기나 홈 화면에 넣어 두면 편합니다." />
+            <DockPanel Margin="0,4,0,0" HorizontalAlignment="Left">
+              <Button DockPanel.Dock="Right" Content="복사" Padding="10,3" Margin="10,0,0,0" Command="{Binding CopyAddressCommand}" Visibility="{Binding Code, Converter={StaticResource Shown}}" AutomationProperties.Name="휴대폰 주소 복사" />
+              <TextBlock Text="{Binding Address}" VerticalAlignment="Center" TextWrapping="Wrap" />
+            </DockPanel>
+          </StackPanel>
+        </StackPanel>
+        <ItemsControl ItemsSource="{Binding Phones}" Focusable="False" Margin="0,12,0,0" Visibility="{Binding Ready, Converter={StaticResource Shown}}">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate>
+              <Border Background="{DynamicResource ControlFillColorDefaultBrush}" CornerRadius="6" Padding="16,8" Margin="0,0,0,6" Width="560" HorizontalAlignment="Left">
+                <DockPanel>
+                  <Button DockPanel.Dock="Right" Content="등록 지우기" Padding="14,5" Command="{Binding DataContext.ForgetCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}" CommandParameter="{Binding}" />
+                  <StackPanel>
+                    <TextBlock Text="{Binding Name}" />
+                    <TextBlock Text="{Binding When}" Style="{StaticResource Dim}" FontSize="12" />
+                  </StackPanel>
+                </DockPanel>
+              </Border>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </StackPanel>
+
+      <TextBlock Text="프로그램" Style="{StaticResource SectionTitle}" Margin="0,32,0,10" />
+      <TextBlock Text="화면 밝기" Margin="0,0,0,6" />
+      <ComboBox ItemsSource="{x:Static m:Choices.Themes}" SelectedValuePath="Value" SelectedValue="{Binding Theme}" Width="220" HorizontalAlignment="Left" Margin="0,0,0,14" AutomationProperties.Name="화면 밝기" />
+      <CheckBox Content="창을 닫아도 알림 영역에 남아 계속 재생하기" IsChecked="{Binding KeepInTray}" />
+      <CheckBox Content="윈도우를 켤 때 함께 시작하기" IsChecked="{Binding Autostart}" />
+      <TextBlock Text="라이브러리와 설정을 저장하는 곳" Margin="0,14,0,6" />
+      <DockPanel HorizontalAlignment="Left">
+        <Button DockPanel.Dock="Right" Content="폴더 열기" Padding="14,5" Margin="12,0,0,0" Command="{Binding App.OpenDataFolderCommand}" AutomationProperties.Name="저장하는 폴더 열기" />
+        <TextBlock Text="{Binding App.DataFolder}" Style="{StaticResource Dim}" VerticalAlignment="Center" ToolTip="{Binding App.DataFolder}" />
+      </DockPanel>
+
+      <StackPanel Visibility="{Binding Skipped.Count, Converter={StaticResource Shown}}">
+        <TextBlock Text="{Binding SkippedTitle}" Style="{StaticResource SectionTitle}" Margin="0,32,0,10" />
+        <ListBox ItemsSource="{Binding Skipped}" Style="{StaticResource PlainList}" ItemContainerStyle="{StaticResource PlainItem}" MaxHeight="300" AutomationProperties.Name="읽지 못한 파일">
+          <ListBox.ItemTemplate>
+            <DataTemplate>
+              <StackPanel Margin="12,6">
+                <TextBlock Text="{Binding Path}" TextTrimming="CharacterEllipsis" ToolTip="{Binding Path}" />
+                <TextBlock Text="{Binding Reason}" Style="{StaticResource Dim}" FontSize="12" ToolTip="{Binding Reason}" />
+              </StackPanel>
+            </DataTemplate>
+          </ListBox.ItemTemplate>
+        </ListBox>
+      </StackPanel>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

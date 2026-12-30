@@ -1,0 +1,599 @@
+# @열쇠 | 시대 | 이름 | 영어 위키백과 문서 | 생몰 | 별명(;로 나눔)
+# 연도 | 작품 | 영어 위키백과 문서 | 찾는 말(;로 나눔, +는 모두 있어야 함, ~는 다른 것이 맞지 않을 때만)
+# 찾는 말의 모양은 src/Music.Core/Classical/Words.cs 가 정한다.
+@monteverdi | 바로크 | 클라우디오 몬테베르디 | Claudio Monteverdi | 1567-1643 | monteverdi
+1607 | 오르페오 | L'Orfeo | orfeo
+1610 | 성모 마리아의 저녁 기도 | Vespro della Beata Vergine | vespro;vespers
+1640 | 율리시스의 귀환 | Il ritorno d'Ulisse in patria | ritorno d ulisse
+1643 | 포페아의 대관식 | L'incoronazione di Poppea | poppea
+@corelli | 바로크 | 아르칸젤로 코렐리 | Arcangelo Corelli | 1653-1713 | corelli
+1700 | 바이올린 소나타, 작품 5 (라 폴리아) | Twelve Violin Sonatas, Op. 5 (Corelli) | op5;folia;follia
+1714 | 합주 협주곡, 작품 6 (크리스마스 협주곡) | Twelve concerti grossi, Op. 6 (Corelli) | op6;christmas concerto
+@pachelbel | 바로크 | 요한 파헬벨 | Johann Pachelbel | 1653-1706 | pachelbel;파헬벨
+1690 | 캐논 라장조 | Pachelbel's Canon | canon;kanon;캐논;캐넌
+@purcell | 바로크 | 헨리 퍼셀 | Henry Purcell | 1659-1695 | purcell
+1689 | 디도와 에네아스 | Dido and Aeneas | dido
+1691 | 아서 왕 | King Arthur (opera) | king arthur
+1692 | 요정 여왕 | The Fairy-Queen | fairy queen
+@albinoni | 바로크 | 토마소 알비노니 | Tomaso Albinoni | 1671-1751 | albinoni;알비노니
+1958 | 아다지오 사단조 (레모 자초토 엮음) | Adagio in G minor | adagio;아다지오
+@vivaldi | 바로크 | 안토니오 비발디 | Antonio Vivaldi | 1678-1741 | vivaldi;비발디
+1711 | 조화의 영감, 작품 3 | L'estro armonico | op3;estro armonico;rv522;rv580;rv565
+1714 | 라 스트라바간차, 작품 4 | La stravaganza | op4;stravaganza
+1715 | 글로리아, RV 589 | Gloria (Vivaldi) | rv589;gloria
+1716 | 유디트의 승리, RV 644 | Juditha triumphans | rv644;juditha
+1725 | 사계 | The Four Seasons (Vivaldi) | four seasons;quattro stagioni;vier jahreszeiten;rv269;rv315;rv293;rv297;primavera;estate;autunno;inverno;spring;summer;autumn;winter;사계
+@telemann | 바로크 | 게오르크 필리프 텔레만 | Georg Philipp Telemann | 1681-1767 | telemann
+1733 | 식탁 음악 | Tafelmusik (Telemann) | tafelmusik;musique de table
+@bach | 바로크 | 요한 제바스티안 바흐 | Johann Sebastian Bach | 1685-1750 | j s bach;js bach;sebastian bach;bach j s;bach;바흐 | c p e bach;bach c p e;j c bach;carl philipp emanuel bach;w f bach;칼 필립 엠마누엘 바흐
+1707 | 토카타와 푸가 라단조, BWV 565 | Toccata and Fugue in D minor, BWV 565 | bwv565;toccata and fugue in d;토카타와 푸가
+1713 | 이탈리아 협주곡 등 협주곡 편곡, BWV 972-987 | Weimar concerto transcriptions (Bach) | bwv974;bwv972;bwv973;bwv975
+1720 | 무반주 바이올린을 위한 소나타와 파르티타, BWV 1001-1006 | Sonatas and Partitas for Solo Violin (Bach) | bwv1001;bwv1002;bwv1003;bwv1004;bwv1005;bwv1006;partita for violin;sonata for violin solo;violin partita;violinsonata 1;violinsonata 2;violinsonata 3
+1720 | 무반주 첼로 모음곡, BWV 1007-1012 | Cello Suites (Bach) | bwv1007;bwv1008;bwv1009;bwv1010;bwv1011;bwv1012;cellosuite;cellosuites
+1721 | 브란덴부르크 협주곡, BWV 1046-1051 | Brandenburg Concertos | bwv1046;bwv1047;bwv1048;bwv1049;bwv1050;bwv1051;brandenburg;브란덴부르크
+1722 | 평균율 클라비어 곡집, BWV 846-893 | The Well-Tempered Clavier | well tempered;wohltemperierte;bwv846;bwv847;bwv848;bwv849;bwv850;bwv851;bwv852;bwv853;bwv854;bwv855;bwv855a;bwv856;bwv857;bwv858;bwv859;bwv860;bwv861;bwv862;bwv863;bwv864;bwv865;bwv866;bwv867;bwv868;bwv869;bwv870;bwv871;bwv872;평균율
+1723 | 바이올린 협주곡, BWV 1041-1043 | Violin Concerto in A minor (Bach) | bwv1041;bwv1042;bwv1043;violinconcerto;violinconcertos;concerto for 2 violins;double concerto
+1723 | 마니피카트, BWV 243 | Magnificat (Bach) | bwv243;magnificat
+1723 | 칸타타 147번 '마음과 입과 행동과 삶으로' (예수, 인간 소망의 기쁨) | Herz und Mund und Tat und Leben, BWV 147 | bwv147;jesu joy;herz und mund;jesus bleibet
+1725 | 프랑스 모음곡, BWV 812-817 | French Suites (Bach) | french suite;french suites;bwv812;bwv813;bwv814;bwv815;bwv816;bwv817
+1725 | 영국 모음곡, BWV 806-811 | English Suites (Bach) | english suite;bwv806;bwv807;bwv808;bwv809;bwv810;bwv811
+1727 | 마태 수난곡, BWV 244 | St Matthew Passion | bwv244;matthew passion;matthaus passion;matthauspassion;마태 수난곡
+1730 | 관현악 모음곡, BWV 1066-1069 (G선상의 아리아) | Orchestral Suites (Bach) | bwv1066;bwv1067;bwv1068;bwv1069;orchestral suite;suite for orchestra;air on;g선상
+1731 | 마르코 수난곡, BWV 247 | St Mark Passion, BWV 247 | bwv247;markus passion
+1731 | 파르티타, BWV 825-830 | Partitas for keyboard (Bach) | bwv825;bwv826;bwv827;bwv828;bwv829;bwv830
+1734 | 크리스마스 오라토리오, BWV 248 | Christmas Oratorio | bwv248;weihnachts oratorium;weihnachtsoratorium;christmas oratorio
+1735 | 이탈리아 협주곡, BWV 971 | Italian Concerto (Bach) | bwv971;italian concerto
+1738 | 하프시코드 협주곡, BWV 1052-1065 | Harpsichord concertos (J. S. Bach) | bwv1052;bwv1053;bwv1054;bwv1055;bwv1056;bwv1057;bwv1058;bwv1060;bwv1065
+1741 | 골트베르크 변주곡, BWV 988 | Goldberg Variations | bwv988;goldberg;골트베르크;골드베르크
+1747 | 음악의 헌정, BWV 1079 | The Musical Offering | bwv1079;musical offering;musikalisches opfer
+1749 | 나단조 미사, BWV 232 | Mass in B minor | bwv232;mass in b minor;h moll messe
+1750 | 푸가의 기법, BWV 1080 | The Art of Fugue | bwv1080;art of fugue;kunst der fuge
+@handel | 바로크 | 게오르크 프리드리히 헨델 | George Frideric Handel | 1685-1759 | handel;haendel;헨델
+1711 | 리날도 (울게 하소서) | Rinaldo (opera) | rinaldo;lascia ch io pianga
+1717 | 수상 음악 | Water Music (Handel) | water music;wassermusik
+1724 | 줄리오 체사레 | Giulio Cesare | giulio cesare
+1727 | 대관식 찬가 (사제 자독) | Coronation Anthems | zadok;coronation anthem
+1735 | 알치나 | Alcina | alcina
+1738 | 세르세 (라르고) | Serse | serse;xerxes;ombra mai fu
+1739 | 합주 협주곡, 작품 6 | Concerti grossi, Op. 6 (Handel) | op6
+1741 | 메시아 | Messiah (Handel) | messiah;hallelujah;메시아
+1749 | 왕궁의 불꽃놀이 음악 | Music for the Royal Fireworks | fireworks;feuerwerksmusik
+@scarlatti | 바로크 | 도메니코 스카를라티 | Domenico Scarlatti | 1685-1757 | scarlatti
+1738 | 건반 소나타 | List of solo keyboard sonatas by Domenico Scarlatti | sonata;pianosonata;keyboard sonata
+@gluck | 고전 | 크리스토프 빌리발트 글루크 | Christoph Willibald Gluck | 1714-1787 | gluck;글루크
+1761 | 돈 주앙 | Don Juan (ballet) | don juan
+1762 | 오르페오와 에우리디체 | Orfeo ed Euridice | orfeo;orphee;eurydice;euridice
+1767 | 알체스테 | Alceste (Gluck) | alceste
+1779 | 타우리스의 이피게니아 | Iphigénie en Tauride | iphigenie
+@haydn | 고전 | 요제프 하이든 | Joseph Haydn | 1732-1809 | haydn;하이든
+1765 | 첼로 협주곡 1번 | Cello Concerto No. 1 (Haydn) | celloconcerto 1;celloconcerto in c
+1772 | 교향곡 45번 '고별' | Symphony No. 45 (Haydn) | symphony 45;farewell
+1787 | 교향곡 88번 | Symphony No. 88 (Haydn) | symphony 88
+1791 | 교향곡 94번 '놀람' | Symphony No. 94 (Haydn) | symphony 94;surprise
+1794 | 교향곡 101번 '시계' | Symphony No. 101 (Haydn) | symphony 101
+1795 | 교향곡 104번 '런던' | Symphony No. 104 (Haydn) | symphony 104
+1796 | 트럼펫 협주곡 | Trumpet Concerto (Haydn) | trumpet concerto
+1797 | 현악 사중주, 작품 76 ('황제' 등) | String Quartets, Op. 76 (Haydn) | op76
+1798 | 천지창조 | The Creation (Haydn) | schopfung;the creation;creation
+1799 | 현악 사중주, 작품 77 | String Quartets, Op. 77 (Haydn) | op77
+1801 | 사계 | The Seasons (Haydn) | seasons;jahreszeiten
+@mozart | 고전 | 볼프강 아마데우스 모차르트 | Wolfgang Amadeus Mozart | 1756-1791 | mozart;모차르트;모짜르트
+1781 | 이도메네오 | Idomeneo | k366;idomeneo
+1774 | 바순 협주곡, K. 191 | Bassoon Concerto (Mozart) | k191;bassoon concerto
+1775 | 바이올린 협주곡 3번, K. 216 | Violin Concerto No. 3 (Mozart) | k216;violinconcerto 3
+1775 | 바이올린 협주곡 4번, K. 218 | Violin Concerto No. 4 (Mozart) | k218;violinconcerto 4
+1775 | 바이올린 협주곡 5번 '터키풍', K. 219 | Violin Concerto No. 5 (Mozart) | k219;violinconcerto 5
+1776 | 세레나타 노투르나, K. 239 | Serenade No. 6 (Mozart) | k239;serenata notturna
+1776 | 세레나데 7번 '하프너', K. 250 | Serenade No. 7 (Mozart) | k250;serenade 7
+1777 | 오보에 협주곡, K. 314 | Oboe Concerto (Mozart) | k314;oboe concerto
+1777 | 플루트 사중주 1번, K. 285 | Flute Quartet No. 1 (Mozart) | k285;flute quartet 1
+1778 | 플루트 협주곡 1번, K. 313 | Flute Concerto No. 1 (Mozart) | k313;flute concerto
+1778 | 플루트와 하프를 위한 협주곡, K. 299 | Concerto for Flute, Harp, and Orchestra (Mozart) | k299;flute and harp;flute harp
+1778 | 신포니아 콘체르탄테 (관악), K. 297b | Sinfonia Concertante for Four Winds | k297b
+1779 | 세레나데 9번 '포스트호른', K. 320 | Serenade No. 9 (Mozart) | k320;posthorn
+1779 | 바이올린과 비올라를 위한 신포니아 콘체르탄테, K. 364 | Sinfonia Concertante for Violin, Viola and Orchestra (Mozart) | k364
+1781 | 세레나데 10번 '그랑 파르티타', K. 361 | Serenade No. 10 (Mozart) | k361;gran partita
+1781 | 세레나데 11번, K. 375 | Serenade No. 11 (Mozart) | k375
+1781 | 두 대의 피아노를 위한 소나타, K. 448 | Sonata for Two Pianos (Mozart) | k448
+1782 | 아, 어머니께 말씀드리죠 변주곡 (작은 별), K. 265 | Twelve Variations on "Ah vous dirai-je, Maman" | k265;ah vous dirai
+1782 | 세레나데 12번, K. 388 | Serenade No. 12 (Mozart) | k388
+1782 | 교향곡 35번 '하프너', K. 385 | Symphony No. 35 (Mozart) | k385;symphony 35
+1782 | 환상곡 라단조, K. 397 | Fantasia No. 3 (Mozart) | k397
+1783 | 피아노 소나타 11번 '터키 행진곡', K. 331 | Piano Sonata No. 11 (Mozart) | k331;alla turca;pianosonata 11;turkish march;터키 행진곡
+1783 | 피아노 소나타 12번, K. 332 | Piano Sonata No. 12 (Mozart) | k332;pianosonata 12
+1783 | 교향곡 36번 '린츠', K. 425 | Symphony No. 36 (Mozart) | k425;symphony 36
+1784 | 호른 협주곡 | Horn Concertos (Mozart) | k412;k417;k447;k495;horn concerto
+1785 | 피아노 협주곡 20번, K. 466 | Piano Concerto No. 20 (Mozart) | k466;pianoconcerto 20
+1785 | 피아노 협주곡 21번 '엘비라 마디간', K. 467 | Piano Concerto No. 21 (Mozart) | k467;pianoconcerto 21
+1786 | 피가로의 결혼, K. 492 | The Marriage of Figaro | k492;figaro;피가로
+1786 | 피아노 협주곡 23번, K. 488 | Piano Concerto No. 23 (Mozart) | k488;pianoconcerto 23
+1786 | 교향곡 38번 '프라하', K. 504 | Symphony No. 38 (Mozart) | k504;symphony 38
+1787 | 돈 조반니, K. 527 | Don Giovanni | k527;don giovanni
+1787 | 아이네 클라이네 나흐트무지크, K. 525 | Eine kleine Nachtmusik | k525;kleine nachtmusik
+1788 | 교향곡 39번, K. 543 | Symphony No. 39 (Mozart) | k543;symphony 39
+1788 | 교향곡 40번, K. 550 | Symphony No. 40 (Mozart) | k550;symphony 40
+1788 | 교향곡 41번 '주피터', K. 551 | Symphony No. 41 (Mozart) | k551;symphony 41;jupiter
+1788 | 피아노 소나타 16번, K. 545 | Piano Sonata No. 16 (Mozart) | k545
+1789 | 클라리넷 오중주, K. 581 | Clarinet Quintet (Mozart) | k581;clarinet quintet
+1790 | 코지 판 투테, K. 588 | Così fan tutte | k588;cosi fan tutte
+1791 | 마술피리, K. 620 | The Magic Flute | k620;zauberflote;magic flute;마술피리
+1791 | 클라리넷 협주곡, K. 622 | Clarinet Concerto (Mozart) | k622;clarinet concerto;concerto for clarinet
+1791 | 레퀴엠, K. 626 | Requiem (Mozart) | k626;requiem;레퀴엠
+@cherubini | 고전 | 루이지 케루비니 | Luigi Cherubini | 1760-1842 | cherubini
+1797 | 메데아 | Médée (Cherubini) | medea;medee
+@beethoven | 고전 | 루트비히 판 베토벤 | Ludwig van Beethoven | 1770-1827 | beethoven;베토벤;ベートーヴェン
+1807 | 코리올란 서곡, 작품 62 | Coriolan Overture | op62;coriolan;coriolanus;코리올란
+1795 | 피아노 협주곡 1번, 작품 15 | Piano Concerto No. 1 (Beethoven) | op15;pianoconcerto 1
+1795 | 피아노 협주곡 2번, 작품 19 | Piano Concerto No. 2 (Beethoven) | op19;pianoconcerto 2
+1796 | 첼로 소나타 1·2번, 작품 5 | Cello Sonatas Nos. 1 and 2 (Beethoven) | op5;cellosonata 1;cellosonata 2
+1796 | 아, 배신자여!, 작품 65 | Ah! perfido | op65;ah perfido
+1798 | 피아노 소나타 8번 '비창', 작품 13 | Piano Sonata No. 8 (Beethoven) | op13;pianosonata 8;pathetique;비창
+1799 | 칠중주, 작품 20 | Septet (Beethoven) | op20;septet
+1800 | 교향곡 1번, 작품 21 | Symphony No. 1 (Beethoven) | op21;symphony 1
+1803 | 피아노 협주곡 3번, 작품 37 | Piano Concerto No. 3 (Beethoven) | op37;pianoconcerto 3
+1801 | 피아노 소나타 14번 '월광', 작품 27-2 | Piano Sonata No. 14 (Beethoven) | op27 2;pianosonata 14;moonlight;mondschein;월광
+1801 | 바이올린 소나타 5번 '봄', 작품 24 | Violin Sonata No. 5 (Beethoven) | op24;violinsonata 5;바이올린소나타5
+1801 | 현악 오중주, 작품 29 | String Quintet, Op. 29 (Beethoven) | op29
+1802 | 교향곡 2번, 작품 36 | Symphony No. 2 (Beethoven) | op36;symphony 2
+1802 | 피아노 소나타 17번 '템페스트', 작품 31-2 | Piano Sonata No. 17 (Beethoven) | op31 2;pianosonata 17;tempest
+1803 | 바이올린 소나타 9번 '크로이처', 작품 47 | Violin Sonata No. 9 (Beethoven) | op47;violinsonata 9;kreutzer
+1803 | 삼중 협주곡, 작품 56 | Triple Concerto (Beethoven) | op56;triple concerto
+1804 | 교향곡 3번 '영웅', 작품 55 | Symphony No. 3 (Beethoven) | op55;symphony 3;eroica
+1804 | 피아노 소나타 21번 '발트슈타인', 작품 53 | Piano Sonata No. 21 (Beethoven) | op53;pianosonata 21;waldstein
+1805 | 피아노 소나타 23번 '열정', 작품 57 | Piano Sonata No. 23 (Beethoven) | op57;pianosonata 23;appassionata
+1806 | 피아노 협주곡 4번, 작품 58 | Piano Concerto No. 4 (Beethoven) | op58;pianoconcerto 4
+1806 | 교향곡 4번, 작품 60 | Symphony No. 4 (Beethoven) | op60;symphony 4
+1806 | 바이올린 협주곡, 작품 61 | Violin Concerto (Beethoven) | op61;violinconcerto
+1806 | 현악 사중주 '라주몹스키', 작품 59 | String Quartets Nos. 7–9, Op. 59 – Rasumovsky (Beethoven) | op59;stringquartet 7;stringquartet 8;stringquartet 9;rasumovsky
+1808 | 교향곡 5번 '운명', 작품 67 | Symphony No. 5 (Beethoven) | op67;symphony 5
+1808 | 교향곡 6번 '전원', 작품 68 | Symphony No. 6 (Beethoven) | op68;symphony 6;pastoral;pastorale
+1808 | 첼로 소나타 3번, 작품 69 | Cello Sonata No. 3 (Beethoven) | op69;cellosonata 3
+1809 | 피아노 협주곡 5번 '황제', 작품 73 | Piano Concerto No. 5 (Beethoven) | op73;pianoconcerto 5;emperor
+1809 | 현악 사중주 10번 '하프', 작품 74 | String Quartet No. 10 (Beethoven) | op74;stringquartet 10
+1810 | 엘리제를 위하여 | Für Elise | fur elise;elise;엘리제를
+1810 | 피아노 소나타 26번 '고별', 작품 81a | Piano Sonata No. 26 (Beethoven) | op81a;pianosonata 26;les adieux
+1810 | 에그몬트, 작품 84 | Egmont (Beethoven) | op84;egmont
+1812 | 교향곡 7번, 작품 92 | Symphony No. 7 (Beethoven) | op92;symphony 7
+1812 | 교향곡 8번, 작품 93 | Symphony No. 8 (Beethoven) | op93;symphony 8
+1814 | 피델리오, 작품 72 | Fidelio | op72;fidelio
+1818 | 피아노 소나타 29번 '함머클라비어', 작품 106 | Piano Sonata No. 29 (Beethoven) | op106;pianosonata 29;hammerklavier
+1820 | 피아노 소나타 30번, 작품 109 | Piano Sonata No. 30 (Beethoven) | op109;pianosonata 30
+1821 | 피아노 소나타 31번, 작품 110 | Piano Sonata No. 31 (Beethoven) | op110;pianosonata 31
+1822 | 피아노 소나타 32번, 작품 111 | Piano Sonata No. 32 (Beethoven) | op111;pianosonata 32
+1822 | 피아노 소나타 (그 밖의 곡) | Piano sonatas (Beethoven) | ~pianosonata;~op2;~op7;~op10;~op14;~op22;~op26;~op27;~op28;~op31;~op49;~op54;~op78;~op79;~op90;~op101
+1823 | 장엄 미사, 작품 123 | Missa solemnis (Beethoven) | op123;missa solemnis
+1823 | 디아벨리 변주곡, 작품 120 | Diabelli Variations | op120;diabelli
+1824 | 교향곡 9번 '합창', 작품 125 | Symphony No. 9 (Beethoven) | op125;symphony 9;choral;ode to joy;합창
+1826 | 현악 사중주 14번, 작품 131 | String Quartet No. 14 (Beethoven) | op131;stringquartet 14
+@paganini | 초기 낭만 | 니콜로 파가니니 | Niccolò Paganini | 1782-1840 | paganini;파가니니 | etudes de paganini;paganini etudes
+1817 | 24개의 카프리스 | 24 Caprices for Solo Violin (Paganini) | caprice;caprices;capriccio;op1
+1818 | 바이올린 협주곡 1번 | Violin Concerto No. 1 (Paganini) | violinconcerto 1;op6
+1826 | 바이올린 협주곡 2번 (라 캄파넬라) | Violin Concerto No. 2 (Paganini) | violinconcerto 2;campanella;op7
+@weber | 초기 낭만 | 카를 마리아 폰 베버 | Carl Maria von Weber | 1786-1826 | weber
+1811 | 클라리넷 협주곡 1번 | Clarinet Concerto No. 1 (Weber) | clarinet concerto 1;op73
+1816 | 그랑 뒤오 콘체르탄트 | Grand Duo Concertant (Weber) | grand duo;op48
+1819 | 무도회의 권유 | Invitation to the Dance (Weber) | invitation to the dance;aufforderung zum tanz;op65
+1821 | 마탄의 사수 | Der Freischütz | freischutz
+1826 | 오베론 | Oberon (Weber) | oberon
+@rossini | 초기 낭만 | 조아키노 로시니 | Gioachino Rossini | 1792-1868 | rossini;로시니
+1810 | 결혼 어음 | La cambiale di matrimonio | cambiale di matrimonio
+1812 | 비단 사다리 | La scala di seta | scala di seta
+1813 | 탄크레디 | Tancredi | tancredi
+1813 | 알제리의 이탈리아 여인 | L'italiana in Algeri | italiana in algeri
+1814 | 이탈리아의 터키인 | Il turco in Italia | turco in italia
+1816 | 세비야의 이발사 | The Barber of Seville | barbiere;barber of seville;세비야의
+1817 | 라 체네렌톨라 (신데렐라) | La Cenerentola | cenerentola
+1817 | 도둑 까치 | La gazza ladra | gazza ladra
+1823 | 세미라미데 | Semiramide | semiramide
+1829 | 윌리엄 텔 | William Tell (opera) | guillaume tell;william tell;guglielmo tell
+@schubert | 초기 낭만 | 프란츠 슈베르트 | Franz Schubert | 1797-1828 | schubert;슈베르트
+1828 | 악흥의 순간, D. 780 | Six moments musicaux (Schubert) | d780;moments musicaux;moment musical;악흥의 순간
+1815 | 마왕, D. 328 | Erlkönig (Schubert) | d328;erlkonig
+1815 | 교향곡 3번, D. 200 | Symphony No. 3 (Schubert) | d200;symphony 3
+1819 | 피아노 오중주 '송어', D. 667 | Trout Quintet | d667;trout;forellenquintett;송어
+1822 | 교향곡 8번 '미완성', D. 759 | Symphony No. 8 (Schubert) | d759;symphony 8;unfinished;unvollendete
+1822 | 방랑자 환상곡, D. 760 | Wanderer Fantasy | d760;wanderer
+1823 | 아름다운 물방앗간 아가씨, D. 795 | Die schöne Müllerin | d795;mullerin
+1824 | 현악 사중주 13번 '로자문데', D. 804 | String Quartet No. 13 (Schubert) | d804;stringquartet 13
+1824 | 현악 사중주 14번 '죽음과 소녀', D. 810 | String Quartet No. 14 (Schubert) | d810;stringquartet 14;death and the maiden
+1824 | 아르페지오네 소나타, D. 821 | Arpeggione Sonata | d821;arpeggione
+1825 | 아베 마리아, D. 839 | Ave Maria (Schubert) | d839;ave maria;아베 마리아
+1826 | 현악 사중주 15번, D. 887 | String Quartet No. 15 (Schubert) | d887;stringquartet 15
+1827 | 겨울 나그네, D. 911 | Winterreise | d911;winterreise;겨울 나그네
+1827 | 네 개의 즉흥곡, D. 899와 D. 935 | Impromptus (Schubert) | d899;d935;impromptu;impromptus
+1827 | 피아노 삼중주 2번, D. 929 | Piano Trio No. 2 (Schubert) | d929
+1828 | 교향곡 9번 '그레이트', D. 944 | Symphony No. 9 (Schubert) | d944;symphony 9
+1828 | 백조의 노래, D. 957 (세레나데) | Schwanengesang | d957;schwanengesang;standchen
+1828 | 후기 피아노 소나타, D. 958-960 | Schubert's last sonatas | d958;d959;d960;pianosonata 20;pianosonata 21
+1828 | 현악 오중주, D. 956 | String Quintet (Schubert) | d956
+@donizetti | 초기 낭만 | 가에타노 도니체티 | Gaetano Donizetti | 1797-1848 | donizetti
+1830 | 안나 볼레나 | Anna Bolena | anna bolena
+1832 | 사랑의 묘약 | L'elisir d'amore | elisir d amore
+1833 | 루크레치아 보르자 | Lucrezia Borgia (opera) | lucrezia borgia
+1835 | 람메르무어의 루치아 | Lucia di Lammermoor | lucia di lammermoor;lucia
+1840 | 연대의 딸 | La fille du régiment | fille du regiment;figlia del reggimento
+1843 | 돈 파스콸레 | Don Pasquale | don pasquale
+@bellini | 초기 낭만 | 빈첸초 벨리니 | Vincenzo Bellini | 1801-1835 | bellini
+1830 | 카풀레티가와 몬테키가 | I Capuleti e i Montecchi | capuleti
+1827 | 해적 | Il pirata | pirata
+1831 | 몽유병 여인 | La sonnambula | sonnambula
+1831 | 노르마 | Norma (opera) | norma
+1835 | 청교도 | I puritani | puritani
+@berlioz | 초기 낭만 | 엑토르 베를리오즈 | Hector Berlioz | 1803-1869 | berlioz;베를리오즈
+1830 | 환상 교향곡, 작품 14 | Symphonie fantastique | op14;symphony fantastique;환상 symphony
+1834 | 이탈리아의 해럴드 | Harold en Italie | harold
+1837 | 레퀴엠 | Requiem (Berlioz) | requiem;grande messe
+1840 | 장송과 승리의 대교향곡 | Grande symphonie funèbre et triomphale | funebre et triomphale
+1846 | 파우스트의 겁벌 | La damnation de Faust | damnation de faust
+@mendelssohn | 초기 낭만 | 펠릭스 멘델스존 | Felix Mendelssohn | 1809-1847 | mendelssohn;멘델스존
+1826 | 한여름 밤의 꿈 | A Midsummer Night's Dream (Mendelssohn) | op21;op61;midsummer;sommernachtstraum;wedding march
+1830 | 핑갈의 동굴 (헤브리디스 서곡) | The Hebrides (overture) | op26;hebrides;fingal
+1831 | 피아노 협주곡 1번 | Piano Concerto No. 1 (Mendelssohn) | op25;pianoconcerto 1
+1833 | 교향곡 4번 '이탈리아' | Symphony No. 4 (Mendelssohn) | op90;symphony 4;italian
+1837 | 피아노 협주곡 2번 | Piano Concerto No. 2 (Mendelssohn) | op40;pianoconcerto 2
+1841 | 엄격 변주곡 | Variations sérieuses | op54;variations serieuses
+1842 | 교향곡 3번 '스코틀랜드' | Symphony No. 3 (Mendelssohn) | op56;symphony 3
+1844 | 바이올린 협주곡 마단조 | Violin Concerto (Mendelssohn) | op64;violinconcerto
+1845 | 무언가 | Songs Without Words | lieder ohne worte;songs without words;op19;op30;op38;op53;op62;op67;op85;op102
+@chopin | 초기 낭만 | 프레데리크 쇼팽 | Frédéric Chopin | 1810-1849 | chopin;쇼팽
+1829 | 피아노 협주곡 2번, 작품 21 | Piano Concerto No. 2 (Chopin) | op21;pianoconcerto 2
+1830 | 피아노 협주곡 1번, 작품 11 | Piano Concerto No. 1 (Chopin) | op11;pianoconcerto 1
+1834 | 안단테 스피아나토와 화려한 대폴로네즈, 작품 22 | Andante spianato et grande polonaise brillante | op22;andante spianato
+1834 | 환상즉흥곡, 작품 66 | Fantaisie-Impromptu | op66;fantaisie impromptu
+1835 | 발라드 | Ballades (Chopin) | ballade;ballades;op23;op38;op47;op52
+1836 | 에튀드 (연습곡), 작품 10과 25 | Études (Chopin) | op10;op25;etude;etudes
+1839 | 전주곡, 작품 28 | Preludes (Chopin) | op28;prelude;preludes
+1839 | 피아노 소나타 2번 '장송 행진곡', 작품 35 | Piano Sonata No. 2 (Chopin) | op35;pianosonata 2;funeral march
+1842 | 폴로네즈 ('영웅' 등) | Polonaises (Chopin) | polonaise;op53;op40;op44
+1843 | 스케르초 | Scherzos (Chopin) | scherzo 1;scherzo 2;scherzo 3;scherzo 4;op20;op31;op39;op54
+1844 | 자장가, 작품 57 | Berceuse (Chopin) | op57;berceuse
+1844 | 피아노 소나타 3번, 작품 58 | Piano Sonata No. 3 (Chopin) | op58;pianosonata 3
+1846 | 뱃노래, 작품 60 | Barcarolle (Chopin) | op60;barcarolle
+1846 | 첼로 소나타, 작품 65 | Cello Sonata (Chopin) | op65;cellosonata;sonata in g minor for cello
+1846 | 녹턴 (야상곡) | Nocturnes (Chopin) | nocturne;nocturnes;op9;op15;op27;op32;op37;op48;op55;op62;야상곡;녹턴
+1847 | 왈츠 ('강아지' 등) | Waltzes (Chopin) | waltz;waltzes;valse;op18;op34;op42;op64;op69;op70;왈츠
+1849 | 마주르카 | Mazurkas (Chopin) | mazurka;mazurkas;op6;op7;op17;op24;op30;op33;op41;op50;op56;op59;op63;op67;op68
+@schumann | 초기 낭만 | 로베르트 슈만 | Robert Schumann | 1810-1856 | schumann;슈만
+1837 | 환상 소곡집, 작품 12 | Fantasiestücke, Op. 12 | op12
+1835 | 사육제, 작품 9 | Carnaval (Schumann) | op9;carnaval
+1837 | 교향적 연습곡, 작품 13 | Symphonic Studies (Schumann) | op13;symphonic etudes;symphonic studies
+1838 | 어린이 정경, 작품 15 (트로이메라이) | Kinderszenen | op15;kinderszenen;traumerei;scenes from childhood
+1838 | 크라이슬레리아나, 작품 16 | Kreisleriana | op16;kreisleriana
+1839 | 환상곡, 작품 17 | Fantasie in C (Schumann) | op17
+1840 | 시인의 사랑, 작품 48 | Dichterliebe | op48;dichterliebe
+1841 | 교향곡 1번 '봄', 작품 38 | Symphony No. 1 (Schumann) | op38;symphony 1
+1841 | 교향곡 4번, 작품 120 | Symphony No. 4 (Schumann) | op120;symphony 4
+1845 | 피아노 협주곡, 작품 54 | Piano Concerto (Schumann) | op54;pianoconcerto;pianoconcertos
+1849 | 숲의 정경, 작품 82 | Waldszenen | op82;waldszenen
+1850 | 첼로 협주곡, 작품 129 | Cello Concerto (Schumann) | op129;celloconcerto
+1850 | 교향곡 3번 '라인', 작품 97 | Symphony No. 3 (Schumann) | op97;symphony 3;rhenish
+@liszt | 초기 낭만 | 프란츠 리스트 | Franz Liszt | 1811-1886 | liszt;리스트
+1838 | 파가니니 대연습곡 (라 캄파넬라) | Grandes études de Paganini | s140;s141;campanella;etudes de paganini
+1847 | 위로 | Consolations (Liszt) | s172;consolation
+1849 | 피아노 협주곡 1번 | Piano Concerto No. 1 (Liszt) | s124;pianoconcerto 1
+1849 | 세 개의 연주회용 연습곡 (탄식) | Three Concert Études | s144;sospiro
+1850 | 사랑의 꿈 | Liebesträume | s541;liebestraum;liebestraume
+1851 | 초절기교 연습곡 | Transcendental Études | s139;transcendental
+1853 | 피아노 소나타 나단조 | Piano Sonata in B minor (Liszt) | s178;sonata in b minor;pianosonata in b minor;pianosonata
+1854 | 전주곡 (교향시) | Les préludes | s97;les preludes
+1855 | 순례의 해 | Années de pèlerinage | s160;s161;s163;annees de pelerinage
+1857 | 헝가리 랩소디 | Hungarian Rhapsodies | s244;hungarian rhapsody
+1861 | 피아노 협주곡 2번 | Piano Concerto No. 2 (Liszt) | s125;pianoconcerto 2
+1862 | 두 개의 연주회용 연습곡 (숲의 속삭임) | Two Concert Études (Liszt) | s145;waldesrauschen;gnomenreigen
+1862 | 메피스토 왈츠 | Mephisto Waltzes | s514;mephisto
+@wagner | 후기 낭만 | 리하르트 바그너 | Richard Wagner | 1813-1883 | wagner;바그너
+1843 | 방황하는 네덜란드인 | Der fliegende Holländer | fliegende;flying dutchman
+1845 | 탄호이저 | Tannhäuser (opera) | tannhauser;탄호이저
+1850 | 로엔그린 | Lohengrin (opera) | lohengrin
+1858 | 베젠동크 가곡집 | Wesendonck Lieder | wesendonck
+1859 | 트리스탄과 이졸데 | Tristan und Isolde | tristan;tristano;isolde
+1868 | 뉘른베르크의 마이스터징어 | Die Meistersinger von Nürnberg | meistersinger
+1869 | 니벨룽의 반지: 라인의 황금 | Das Rheingold | rheingold
+1870 | 니벨룽의 반지: 발퀴레 | Die Walküre | walkure;valkyries
+1870 | 지크프리트 목가 | Siegfried Idyll | siegfried idyll
+1871 | 니벨룽의 반지: 지크프리트 | Siegfried (opera) | siegfried
+1874 | 니벨룽의 반지: 신들의 황혼 | Götterdämmerung | gotterdammerung
+1882 | 파르지팔 | Parsifal | parsifal
+@verdi | 후기 낭만 | 주세페 베르디 | Giuseppe Verdi | 1813-1901 | verdi;베르디
+1842 | 나부코 | Nabucco | nabucco;나부코
+1843 | 제1차 십자군의 롬바르디아인 | I Lombardi alla prima crociata | lombardi;롬바르디
+1844 | 에르나니 | Ernani | ernani;에르나니
+1846 | 아틸라 | Attila (opera) | attila
+1847 | 맥베스 | Macbeth (Verdi) | macbeth;맥베스;멕베스
+1848 | 해적 | Il corsaro | corsaro
+1857 | 아롤도 (스티펠리오의 개작) | Aroldo | aroldo
+1851 | 리골레토 | Rigoletto | rigoletto;리골레토
+1853 | 일 트로바토레 | Il trovatore | trovatore;트로바토레
+1853 | 라 트라비아타 | La traviata | traviata;트라비아타
+1855 | 시칠리아의 저녁 기도 | Les vêpres siciliennes | vespri siciliani;vepres siciliennes
+1857 | 시몬 보카네그라 | Simon Boccanegra | simon boccanegra;boccanegra
+1859 | 가면무도회 | Un ballo in maschera | ballo in maschera;가면무도회
+1862 | 운명의 힘 | La forza del destino | forza del destino;운명의 힘
+1867 | 돈 카를로스 | Don Carlos | don carlo;don carlos;돈 카를로
+1871 | 아이다 | Aida | aida;아이다
+1874 | 레퀴엠 | Requiem (Verdi) | requiem;레퀴엠
+1887 | 오텔로 | Otello | otello;오텔로
+1893 | 팔스타프 | Falstaff (opera) | falstaff
+@franck | 후기 낭만 | 세자르 프랑크 | César Franck | 1822-1890 | franck
+1860 | 생명의 양식 (미사, 작품 12) | Panis angelicus | panis angelicus;op12
+1885 | 교향적 변주곡 | Symphonic Variations (Franck) | symphonic variations
+1886 | 바이올린 소나타 | Violin Sonata (Franck) | violinsonata;sonata in a major;fwv8
+1888 | 교향곡 라단조 | Symphony in D minor (Franck) | symphony in d minor
+@smetana | 후기 낭만 | 베드르지흐 스메타나 | Bedřich Smetana | 1824-1884 | smetana;스메타나
+1855 | 피아노 삼중주 | Piano Trio (Smetana) | piano trio
+1866 | 팔려간 신부 | The Bartered Bride | bartered bride;verkaufte braut;tanz der kom;tanz der komodianten;dance of the comedians
+1879 | 체코 춤곡 | Czech Dances | czech dances
+1879 | 나의 조국 (몰다우) | Má vlast | ma vlast;vltava;moldau;몰다우
+@bruckner | 후기 낭만 | 안톤 브루크너 | Anton Bruckner | 1824-1896 | bruckner;브루크너
+1866 | 교향곡 1번 | Symphony No. 1 (Bruckner) | symphony 1
+1869 | 교향곡 0번 | Symphony in D minor (Bruckner) | symphony 0;wab100
+1872 | 교향곡 2번 | Symphony No. 2 (Bruckner) | symphony 2
+1873 | 교향곡 3번 | Symphony No. 3 (Bruckner) | symphony 3
+1874 | 교향곡 4번 '낭만적' | Symphony No. 4 (Bruckner) | symphony 4
+1876 | 교향곡 5번 | Symphony No. 5 (Bruckner) | symphony 5
+1881 | 교향곡 6번 | Symphony No. 6 (Bruckner) | symphony 6
+1883 | 교향곡 7번 | Symphony No. 7 (Bruckner) | symphony 7
+1884 | 테 데움 | Te Deum (Bruckner) | te deum
+1887 | 교향곡 8번 | Symphony No. 8 (Bruckner) | symphony 8
+1896 | 교향곡 9번 | Symphony No. 9 (Bruckner) | symphony 9
+@jstrauss | 후기 낭만 | 요한 슈트라우스 2세 | Johann Strauss II | 1825-1899 | johann strauss;j strauss;strauss ii
+1866 | 아름답고 푸른 도나우 | The Blue Danube | blue danube;schonen blauen donau;푸른 도나우
+1874 | 박쥐 | Die Fledermaus | fledermaus
+1882 | 봄의 소리 | Frühlingsstimmen | fruhlingsstimmen;voices of spring
+1888 | 황제 왈츠 | Kaiser-Walzer | kaiser walzer;emperor waltz
+@brahms | 후기 낭만 | 요하네스 브람스 | Johannes Brahms | 1833-1897 | brahms;브람스
+1863 | 파가니니 주제에 의한 변주곡, 작품 35 | Variations on a Theme of Paganini (Brahms) | op35;theme by paganini;theme of paganini;paganini variations
+1891 | 클라리넷 삼중주, 작품 114 | Clarinet Trio (Brahms) | op114;clarinet trio
+1854 | 피아노 삼중주 1번, 작품 8 | Piano Trio No. 1 (Brahms) | op8;piano trio 1
+1858 | 피아노 협주곡 1번, 작품 15 | Piano Concerto No. 1 (Brahms) | op15;pianoconcerto 1
+1865 | 첼로 소나타 1번, 작품 38 | Cello Sonata No. 1 (Brahms) | op38;cellosonata 1
+1865 | 열여섯 개의 왈츠, 작품 39 | Sixteen Waltzes, Op. 39 (Brahms) | op39;waltz;waltzes
+1868 | 독일 레퀴엠, 작품 45 | A German Requiem (Brahms) | op45;requiem
+1868 | 자장가, 작품 49-4 | Brahms's Lullaby | op49;lullaby;wiegenlied
+1869 | 헝가리 춤곡 | Hungarian Dances (Brahms) | hungarian dance;hungarian dances;ungarische;헝가리 무곡;헝가리 춤곡
+1873 | 하이든 주제에 의한 변주곡, 작품 56 | Variations on a Theme by Haydn | op56;op56a;op56b;theme by haydn;thema von joseph haydn;thema von haydn
+1876 | 교향곡 1번, 작품 68 | Symphony No. 1 (Brahms) | op68;symphony 1
+1877 | 교향곡 2번, 작품 73 | Symphony No. 2 (Brahms) | op73;symphony 2
+1878 | 바이올린 협주곡, 작품 77 | Violin Concerto (Brahms) | op77;violinconcerto
+1880 | 대학 축전 서곡, 작품 80 | Academic Festival Overture | op80;academic festival
+1880 | 비극적 서곡, 작품 81 | Tragic Overture (Brahms) | op81;tragic overture
+1881 | 피아노 협주곡 2번, 작품 83 | Piano Concerto No. 2 (Brahms) | op83;pianoconcerto 2
+1883 | 교향곡 3번, 작품 90 | Symphony No. 3 (Brahms) | op90;symphony 3
+1885 | 교향곡 4번, 작품 98 | Symphony No. 4 (Brahms) | op98;symphony 4
+1886 | 첼로 소나타 2번, 작품 99 | Cello Sonata No. 2 (Brahms) | op99;cellosonata 2
+1887 | 이중 협주곡, 작품 102 | Double Concerto (Brahms) | op102;double concerto
+1891 | 클라리넷 오중주, 작품 115 | Clarinet Quintet (Brahms) | op115;clarinet quintet
+1892 | 피아노 소품, 작품 118 | Six Pieces for Piano, Op. 118 (Brahms) | op118
+1892 | 세 개의 인터메초, 작품 117 | Three Intermezzi for piano, Op. 117 (Brahms) | op117
+1894 | 클라리넷 소나타, 작품 120 | Clarinet Sonatas (Brahms) | op120;clarinet sonata
+@ponchielli | 후기 낭만 | 아밀카레 폰키엘리 | Amilcare Ponchielli | 1834-1886 | ponchielli
+1876 | 라 조콘다 | La Gioconda (opera) | gioconda;dance of the hours
+@saintsaens | 후기 낭만 | 카미유 생상스 | Camille Saint-Saëns | 1835-1921 | saint saens;생상스
+1853 | 교향곡 1번 | Symphony No. 1 (Saint-Saëns) | symphony 1
+1859 | 교향곡 2번 | Symphony No. 2 (Saint-Saëns) | symphony 2
+1863 | 서주와 론도 카프리치오소 | Introduction and Rondo Capriccioso | rondo capriccioso;op28
+1868 | 피아노 협주곡 2번 | Piano Concerto No. 2 (Saint-Saëns) | pianoconcerto 2;op22
+1872 | 첼로 협주곡 1번 | Cello Concerto No. 1 (Saint-Saëns) | celloconcerto 1;op33
+1874 | 죽음의 무도 | Danse macabre (Saint-Saëns) | danse macabre
+1877 | 삼손과 델릴라 | Samson and Delilah (opera) | samson
+1880 | 바이올린 협주곡 3번 | Violin Concerto No. 3 (Saint-Saëns) | violinconcerto 3;op61
+1886 | 동물의 사육제 (백조) | The Carnival of the Animals | carnival of the animals;carnaval des animaux;the swan;le cygne
+1886 | 교향곡 3번 '오르간' | Symphony No. 3 (Saint-Saëns) | symphony 3;op78
+1921 | 바순 소나타 | Bassoon Sonata (Saint-Saëns) | op168
+@bizet | 후기 낭만 | 조르주 비제 | Georges Bizet | 1838-1875 | bizet;비제
+1855 | 교향곡 다장조 | Symphony in C (Bizet) | symphony in c;symphony 1
+1863 | 진주조개잡이 | Les pêcheurs de perles | pecheurs de perles;pearl fishers
+1872 | 아를의 여인 | L'Arlésienne (Bizet) | arlesienne
+1875 | 카르멘 | Carmen | carmen;카르멘
+@bruch | 후기 낭만 | 막스 브루흐 | Max Bruch | 1838-1920 | bruch
+1866 | 바이올린 협주곡 1번 | Violin Concerto No. 1 (Bruch) | op26;violinconcerto 1
+1880 | 스코틀랜드 환상곡 | Scottish Fantasy | op46;scottish fantasy
+1880 | 콜 니드라이 | Kol Nidrei (Bruch) | op47;kol nidrei
+@mussorgsky | 후기 낭만 | 모데스트 무소륵스키 | Modest Mussorgsky | 1839-1881 | mussorgsky;moussorgsky;무소르그스키;무소륵스키
+1867 | 민둥산의 하룻밤 | Night on Bald Mountain | bald mountain;bare mountain
+1872 | 보리스 고두노프 | Boris Godunov (opera) | boris godunov
+1874 | 전람회의 그림 | Pictures at an Exhibition | pictures at an exhibition;bilder einer ausstellung;전람회
+@tchaikovsky | 후기 낭만 | 표트르 일리치 차이콥스키 | Pyotr Ilyich Tchaikovsky | 1840-1893 | tchaikovsky;tschaikovsky;tschaikowsky;tchaikowsky;차이콥스키;차이코프스키
+1870 | 로미오와 줄리엣 | Romeo and Juliet (Tchaikovsky) | romeo
+1871 | 현악 사중주 1번 (안단테 칸타빌레) | String Quartet No. 1 (Tchaikovsky) | op11;stringquartet 1;andante cantabile
+1875 | 피아노 협주곡 1번, 작품 23 | Piano Concerto No. 1 (Tchaikovsky) | op23;pianoconcerto 1;pianoconcerto
+1876 | 백조의 호수 | Swan Lake | op20;swan lake;schwanensee;백조의 호수
+1876 | 사계, 작품 37a | The Seasons (Tchaikovsky) | op37a;op37b;seasons
+1876 | 로코코 주제에 의한 변주곡, 작품 33 | Variations on a Rococo Theme | op33;rococo
+1878 | 교향곡 4번, 작품 36 | Symphony No. 4 (Tchaikovsky) | op36;symphony 4
+1878 | 바이올린 협주곡, 작품 35 | Violin Concerto (Tchaikovsky) | op35;violinconcerto
+1878 | 예브게니 오네긴 | Eugene Onegin (opera) | onegin
+1880 | 현을 위한 세레나데, 작품 48 | Serenade for Strings (Tchaikovsky) | op48;serenade for strings
+1880 | 1812년 서곡, 작품 49 | 1812 Overture | op49;1812
+1888 | 교향곡 5번, 작품 64 | Symphony No. 5 (Tchaikovsky) | op64;symphony 5
+1888 | 햄릿 서곡, 작품 67 | Hamlet (Tchaikovsky) | op67;hamlet
+1889 | 잠자는 숲속의 미녀 | The Sleeping Beauty (ballet) | op66;sleeping beauty
+1890 | 플로렌스의 추억, 작품 70 | Souvenir de Florence | op70;souvenir de florence
+1892 | 호두까기 인형 | The Nutcracker | op71;op71a;nutcracker;호두까기
+1893 | 교향곡 6번 '비창', 작품 74 | Symphony No. 6 (Tchaikovsky) | op74;symphony 6;pathetique
+@dvorak | 후기 낭만 | 안토닌 드보르자크 | Antonín Dvořák | 1841-1904 | dvorak;드보르작;드보르자크
+1878 | 슬라브 춤곡 | Slavonic Dances | slavonic dance;slavonic dances;op46;op72
+1879 | 바이올린 협주곡 | Violin Concerto (Dvořák) | op53;violinconcerto
+1885 | 교향곡 7번 | Symphony No. 7 (Dvořák) | op70;symphony 7
+1887 | 낭만적 소품 | Romantic Pieces (Dvořák) | op75;romantic pieces
+1889 | 교향곡 8번 | Symphony No. 8 (Dvořák) | op88;symphony 8
+1891 | 피아노 삼중주 4번 '둠키' | Piano Trio No. 4 (Dvořák) | op90;dumky
+1893 | 교향곡 9번 '신세계로부터' | New World Symphony | op95;symphony 9;new world;신세계
+1893 | 현악 사중주 12번 '아메리카' | String Quartet No. 12 (Dvořák) | op96;stringquartet 12
+1894 | 유모레스크 | Humoresques (Dvořák) | op101;humoresque
+1895 | 첼로 협주곡 | Cello Concerto (Dvořák) | op104;celloconcerto
+1900 | 루살카 | Rusalka (opera) | rusalka
+@massenet | 후기 낭만 | 쥘 마스네 | Jules Massenet | 1842-1912 | massenet
+1884 | 마농 | Manon | manon
+1892 | 베르테르 | Werther | werther
+1894 | 타이스 (명상곡) | Thaïs (opera) | thais
+@grieg | 후기 낭만 | 에드바르 그리그 | Edvard Grieg | 1843-1907 | grieg;그리그
+1865 | 피아노 소나타, 작품 7 | Piano Sonata (Grieg) | op7;pianosonata
+1868 | 피아노 협주곡, 작품 16 | Piano Concerto (Grieg) | op16;pianoconcerto;pianoconcertos
+1875 | 페르 귄트 | Peer Gynt (Grieg) | op23;op46;op55;peer gynt;페르귄트
+1884 | 홀베르 모음곡, 작품 40 | Holberg Suite | op40;holberg
+1887 | 바이올린 소나타 3번, 작품 45 | Violin Sonata No. 3 (Grieg) | op45;violinsonata 3
+1901 | 서정 소곡집 | Lyric Pieces | lyric pieces;lyrische;op12;op38;op43;op47;op54;op57;op62;op65;op68;op71
+@sarasate | 후기 낭만 | 파블로 데 사라사테 | Pablo de Sarasate | 1844-1908 | sarasate
+1878 | 치고이너바이젠 | Zigeunerweisen | zigeunerweisen;gypsy airs;op20
+1882 | 카르멘 환상곡 | Carmen Fantasy (Sarasate) | op25;carmen
+@faure | 후기 낭만 | 가브리엘 포레 | Gabriel Fauré | 1845-1924 | faure;포레
+1876 | 바이올린 소나타 1번 | Violin Sonata No. 1 (Fauré) | op13;violinsonata 1;sonata 1 for violin
+1878 | 꿈을 꾼 후에 | Trois mélodies, Op. 7 (Fauré) | apres un reve;op7
+1879 | 발라드, 작품 19 | Ballade (Fauré) | op19
+1880 | 엘레지 | Élégie (Fauré) | op24;elegie
+1887 | 파반느 | Pavane (Fauré) | op50;pavane
+1890 | 레퀴엠 | Requiem (Fauré) | op48;requiem
+1898 | 펠레아스와 멜리장드 (시칠리엔느) | Pelléas et Mélisande (Fauré) | op80;op78;sicilienne
+@elgar | 후기 낭만 | 에드워드 엘가 | Edward Elgar | 1857-1934 | elgar;엘가
+1888 | 사랑의 인사 | Salut d'Amour | salut d amour;salut d amor;op12;사랑의 인사
+1899 | 수수께끼 변주곡 | Enigma Variations | op36;enigma;nimrod
+1901 | 위풍당당 행진곡 | Pomp and Circumstance Marches | op39;pomp and circumstance;위풍당당
+1910 | 바이올린 협주곡 | Violin Concerto (Elgar) | op61;violinconcerto
+1919 | 첼로 협주곡 | Cello Concerto (Elgar) | op85;celloconcerto
+@leoncavallo | 후기 낭만 | 루제로 레온카발로 | Ruggero Leoncavallo | 1857-1919 | leoncavallo
+1892 | 팔리아치 | Pagliacci | pagliacci
+@puccini | 후기 낭만 | 자코모 푸치니 | Giacomo Puccini | 1858-1924 | puccini;푸치니
+1893 | 마농 레스코 | Manon Lescaut (Puccini) | manon lescaut;manon
+1896 | 라 보엠 | La bohème | boheme;라보엠;라 보엠
+1900 | 토스카 | Tosca | tosca;토스카
+1904 | 나비 부인 | Madama Butterfly | butterfly;나비 부인;나비부인
+1910 | 서부의 아가씨 | La fanciulla del West | fanciulla del west
+1918 | 자니 스키키 (오 사랑하는 나의 아버지) | Gianni Schicchi | gianni schicchi;babbino caro
+1918 | 수녀 안젤리카 | Suor Angelica | suor angelica
+1924 | 투란도트 | Turandot | turandot;nessun dorma;투란도트
+@mahler | 후기 낭만 | 구스타프 말러 | Gustav Mahler | 1860-1911 | mahler;말러 | mahler chamber
+1888 | 교향곡 1번 '거인' | Symphony No. 1 (Mahler) | symphony 1
+1894 | 교향곡 2번 '부활' | Symphony No. 2 (Mahler) | symphony 2;resurrection
+1896 | 교향곡 3번 | Symphony No. 3 (Mahler) | symphony 3
+1900 | 교향곡 4번 | Symphony No. 4 (Mahler) | symphony 4
+1902 | 뤼케르트 가곡집 | Rückert-Lieder | ruckert
+1902 | 교향곡 5번 | Symphony No. 5 (Mahler) | symphony 5
+1904 | 교향곡 6번 | Symphony No. 6 (Mahler) | symphony 6
+1904 | 죽은 아이를 그리는 노래 | Kindertotenlieder | kindertotenlieder
+1905 | 교향곡 7번 | Symphony No. 7 (Mahler) | symphony 7
+1906 | 교향곡 8번 '천인' | Symphony No. 8 (Mahler) | symphony 8
+1909 | 대지의 노래 | Das Lied von der Erde | lied von der erde
+1909 | 교향곡 9번 | Symphony No. 9 (Mahler) | symphony 9
+1910 | 교향곡 10번 (미완성) | Symphony No. 10 (Mahler) | symphony 10
+@mascagni | 후기 낭만 | 피에트로 마스카니 | Pietro Mascagni | 1863-1945 | mascagni
+1890 | 카발레리아 루스티카나 | Cavalleria rusticana | cavalleria
+@rstrauss | 후기 낭만 | 리하르트 슈트라우스 | Richard Strauss | 1864-1949 | r strauss;richard strauss;strauss r;strauss richard
+1886 | 이탈리아에서 | Aus Italien | op16;aus italien
+1888 | 돈 후안, 작품 20 | Don Juan (Strauss) | op20;don juan
+1889 | 죽음과 변용, 작품 24 | Death and Transfiguration | op24;tod und verklarung
+1895 | 틸 오일렌슈피겔의 유쾌한 장난, 작품 28 | Till Eulenspiegel's Merry Pranks | op28;eulenspiegel
+1896 | 차라투스트라는 이렇게 말했다, 작품 30 | Also sprach Zarathustra | op30;zarathustra
+1897 | 돈키호테, 작품 35 | Don Quixote (Strauss) | op35;don quixote
+1898 | 영웅의 생애, 작품 40 | Ein Heldenleben | op40;heldenleben
+1903 | 가정 교향곡, 작품 53 | Symphonia Domestica | op53;domestica
+1905 | 살로메, 작품 54 | Salome (opera) | op54;salome
+1909 | 엘렉트라 | Elektra (opera) | elektra
+1911 | 장미의 기사, 작품 59 | Der Rosenkavalier | op59;rosenkavalier
+1915 | 알프스 교향곡, 작품 64 | An Alpine Symphony | op64;alpensinfonie;alpine
+1945 | 메타모르포젠 | Metamorphosen | metamorphosen
+1948 | 네 개의 마지막 노래 | Four Last Songs | letzte lieder;four last songs
+@debussy | 20세기 | 클로드 드뷔시 | Claude Debussy | 1862-1918 | debussy;드뷔시;드뷔쉬
+1917 | 바이올린 소나타 | Violin Sonata (Debussy) | l140;l148;violinsonata
+1890 | 몽상 | Rêverie (Debussy) | l68;reverie
+1891 | 아름다운 저녁 | Beau soir | beau soir
+1891 | 두 개의 아라베스크 | Two Arabesques | arabesque;arabesques
+1893 | 현악 사중주 | String Quartet (Debussy) | stringquartet
+1894 | 목신의 오후에의 전주곡 | Prélude à l'après-midi d'un faune | apres midi d un faune
+1899 | 녹턴 | Nocturnes (Debussy) | nocturnes
+1902 | 펠레아스와 멜리장드 | Pelléas et Mélisande (opera) | pelleas
+1905 | 바다 | La mer (Debussy) | la mer
+1905 | 베르가마스크 모음곡 (달빛) | Suite bergamasque | bergamasque;clair de lune;달빛
+1905 | 영상 | Images (Debussy) | images
+1908 | 어린이 차지 | Children's Corner | children s corner;golliwog
+1910 | 전주곡집 | Préludes (Debussy) | prelude;preludes;fille aux cheveux
+@satie | 20세기 | 에리크 사티 | Erik Satie | 1866-1925 | satie;사티
+1888 | 짐노페디 | Gymnopédies | gymnopedie;gymnopedies;짐노페디
+1893 | 그노시엔느 | Gnossiennes | gnossienne;gnossiennes
+@sibelius | 20세기 | 장 시벨리우스 | Jean Sibelius | 1865-1957 | sibelius;시벨리우스
+1899 | 핀란디아 | Finlandia | op26;finlandia;핀란디아
+1899 | 교향곡 1번 | Symphony No. 1 (Sibelius) | op39;symphony 1
+1902 | 교향곡 2번 | Symphony No. 2 (Sibelius) | op43;symphony 2
+1903 | 슬픈 왈츠 | Valse triste (Sibelius) | op44;valse triste
+1904 | 바이올린 협주곡 | Violin Concerto (Sibelius) | op47;violinconcerto
+1907 | 교향곡 3번 | Symphony No. 3 (Sibelius) | op52;symphony 3
+1911 | 교향곡 4번 | Symphony No. 4 (Sibelius) | op63;symphony 4
+1919 | 교향곡 5번 | Symphony No. 5 (Sibelius) | op82;symphony 5
+1923 | 교향곡 6번 | Symphony No. 6 (Sibelius) | op104;symphony 6
+1924 | 교향곡 7번 | Symphony No. 7 (Sibelius) | op105;symphony 7
+1926 | 타피올라 | Tapiola (Sibelius) | op112;tapiola
+@vaughanwilliams | 20세기 | 랄프 본 윌리엄스 | Ralph Vaughan Williams | 1872-1958 | vaughan williams
+1910 | 토머스 탤리스 주제에 의한 환상곡 | Fantasia on a Theme by Thomas Tallis | tallis
+1914 | 종달새의 비상 | The Lark Ascending (Vaughan Williams) | lark ascending
+@rachmaninoff | 20세기 | 세르게이 라흐마니노프 | Sergei Rachmaninoff | 1873-1943 | rachmaninoff;rachmaninov;rachmaninow;라흐마니노프
+1891 | 피아노 협주곡 1번, 작품 1 | Piano Concerto No. 1 (Rachmaninoff) | op1;pianoconcerto 1
+1892 | 비가 삼중주 1번 | Trio élégiaque No. 1 (Rachmaninoff) | elegiaque 1
+1892 | 전주곡 올림다단조, 작품 3-2 | Prelude in C-sharp minor (Rachmaninoff) | op3 2
+1893 | 비가 삼중주 2번, 작품 9 | Trio élégiaque No. 2 (Rachmaninoff) | op9;elegiaque 2
+1896 | 악흥의 순간, 작품 16 | Six moments musicaux (Rachmaninoff) | op16;moments musicaux
+1901 | 피아노 협주곡 2번, 작품 18 | Piano Concerto No. 2 (Rachmaninoff) | op18;pianoconcerto 2;concerto 2
+1901 | 첼로 소나타, 작품 19 | Cello Sonata (Rachmaninoff) | op19;cellosonata
+1903 | 전주곡집, 작품 23 | Preludes, Op. 23 (Rachmaninoff) | op23
+1907 | 교향곡 2번, 작품 27 | Symphony No. 2 (Rachmaninoff) | op27;symphony 2
+1909 | 피아노 협주곡 3번, 작품 30 | Piano Concerto No. 3 (Rachmaninoff) | op30;pianoconcerto 3
+1910 | 전주곡집, 작품 32 | Preludes, Op. 32 (Rachmaninoff) | op32
+1911 | 회화적 연습곡, 작품 33 | Études-Tableaux, Op. 33 | op33
+1915 | 보칼리제 | Vocalise (Rachmaninoff) | vocalise;op34;보칼리제
+1917 | 회화적 연습곡, 작품 39 | Études-Tableaux, Op. 39 | op39
+1926 | 피아노 협주곡 4번, 작품 40 | Piano Concerto No. 4 (Rachmaninoff) | op40;pianoconcerto 4
+1931 | 코렐리 주제에 의한 변주곡, 작품 42 | Variations on a Theme of Corelli | op42;theme of corelli
+1934 | 파가니니 주제에 의한 랩소디, 작품 43 | Rhapsody on a Theme of Paganini | op43;theme of paganini;paganini rhapsody
+1940 | 교향적 춤곡, 작품 45 | Symphonic Dances (Rachmaninoff) | op45;symphonic dances
+@holst | 20세기 | 구스타브 홀스트 | Gustav Holst | 1874-1934 | holst;홀스트
+1916 | 행성 | The Planets | planets;op32;행성
+@ravel | 20세기 | 모리스 라벨 | Maurice Ravel | 1875-1937 | ravel;라벨
+1899 | 죽은 왕녀를 위한 파반느 | Pavane pour une infante défunte | infante defunte
+1901 | 물의 유희 | Jeux d'eau (Ravel) | jeux d eau
+1903 | 현악 사중주 | String Quartet (Ravel) | stringquartet
+1905 | 거울 | Miroirs | miroirs;alborada
+1908 | 밤의 가스파르 | Gaspard de la nuit | gaspard
+1910 | 어미 거위 | Ma mère l'Oye | mere l oye;mother goose
+1912 | 다프니스와 클로에 | Daphnis et Chloé | daphnis
+1917 | 쿠프랭의 무덤 | Le Tombeau de Couperin | tombeau de couperin
+1920 | 라 발스 | La valse | la valse
+1924 | 치간느 | Tzigane (Ravel) | tzigane
+1928 | 볼레로 | Boléro | bolero;볼레로
+1930 | 왼손을 위한 피아노 협주곡 | Piano Concerto for the Left Hand (Ravel) | left hand;main gauche
+1931 | 피아노 협주곡 사장조 | Piano Concerto in G (Ravel) | pianoconcerto in g
+@bartok | 20세기 | 벨러 버르토크 | Béla Bartók | 1881-1945 | bartok;바르톡;버르토크
+1909 | 어린이를 위하여 | For Children (Bartók) | for children
+1911 | 푸른 수염의 성 | Bluebeard's Castle | bluebeard
+1915 | 루마니아 민속 춤곡 | Romanian Folk Dances | romanian folk dances
+1936 | 현과 타악기와 첼레스타를 위한 음악 | Music for Strings, Percussion and Celesta | percussion and celesta
+1943 | 관현악을 위한 협주곡 | Concerto for Orchestra (Bartók) | concerto for orchestra
+@stravinsky | 20세기 | 이고르 스트라빈스키 | Igor Stravinsky | 1882-1971 | stravinsky;strawinsky;스트라빈스키
+1910 | 불새 | The Firebird | firebird;oiseau de feu;불새
+1911 | 페트루슈카 | Petrushka (ballet) | petrushka;petrouchka
+1913 | 봄의 제전 | The Rite of Spring | rite of spring;sacre du printemps;봄의 제전
+1920 | 풀치넬라 | Pulcinella (ballet) | pulcinella
+1931 | 바이올린 협주곡 | Violin Concerto (Stravinsky) | violinconcerto
+@prokofiev | 20세기 | 세르게이 프로코피예프 | Sergei Prokofiev | 1891-1953 | prokofiev;prokofieff;프로코피예프
+1917 | 바이올린 협주곡 1번 | Violin Concerto No. 1 (Prokofiev) | op19;violinconcerto 1
+1912 | 토카타, 작품 11 | Toccata (Prokofiev) | op11;toccata
+1917 | 교향곡 1번 '고전' | Symphony No. 1 (Prokofiev) | op25;symphony 1;classical symphony
+1921 | 피아노 협주곡 3번 | Piano Concerto No. 3 (Prokofiev) | op26;pianoconcerto 3
+1932 | 피아노 협주곡 5번 | Piano Concerto No. 5 (Prokofiev) | op55;pianoconcerto 5
+1935 | 로미오와 줄리엣 | Romeo and Juliet (Prokofiev) | op64;op75;romeo;montagues
+1935 | 바이올린 협주곡 2번 | Violin Concerto No. 2 (Prokofiev) | op63;violinconcerto 2
+1936 | 피터와 늑대 | Peter and the Wolf | op67;peter and the wolf
+1940 | 피아노 소나타 6번 | Piano Sonata No. 6 (Prokofiev) | op82;pianosonata 6
+1942 | 피아노 소나타 7번 | Piano Sonata No. 7 (Prokofiev) | op83;pianosonata 7
+1944 | 피아노 소나타 8번 | Piano Sonata No. 8 (Prokofiev) | op84;pianosonata 8
+1944 | 교향곡 5번 | Symphony No. 5 (Prokofiev) | op100;symphony 5
+@shostakovich | 20세기 | 드미트리 쇼스타코비치 | Dmitri Shostakovich | 1906-1975 | shostakovich;schostakowitsch;쇼스타코비치
+1934 | 재즈 모음곡 1번 | Suite for Jazz Orchestra No. 1 (Shostakovich) | jazz suite 1
+1937 | 교향곡 5번 | Symphony No. 5 (Shostakovich) | op47;symphony 5
+1941 | 교향곡 7번 '레닌그라드' | Symphony No. 7 (Shostakovich) | op60;symphony 7
+1948 | 바이올린 협주곡 1번 | Violin Concerto No. 1 (Shostakovich) | op77;op99;violinconcerto 1
+1953 | 교향곡 10번 | Symphony No. 10 (Shostakovich) | op93;symphony 10
+1956 | 버라이어티 오케스트라를 위한 모음곡 (왈츠 2번) | Suite for Variety Orchestra (Shostakovich) | second waltz;waltz 2;variety orchestra;op99a
+1960 | 현악 사중주 8번 | String Quartet No. 8 (Shostakovich) | op110;stringquartet 8
+@ligeti | 20세기 | 죄르지 리게티 | György Ligeti | 1923-2006 | ligeti
+1961 | 아트모스페르 | Atmosphères | atmospheres
+1992 | 바이올린 협주곡 | Violin Concerto (Ligeti) | violinconcerto
+2001 | 피아노 연습곡 | Études (Ligeti) | etude;etudes

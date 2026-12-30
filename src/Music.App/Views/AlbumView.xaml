@@ -1,0 +1,44 @@
+<UserControl x:Class="Music.App.Views.AlbumView" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:v="clr-namespace:Music.App.Views" xmlns:m="clr-namespace:Music.App.Models" xmlns:vwp="clr-namespace:WpfToolkit.Controls;assembly=VirtualizingWrapPanel">
+  <Grid>
+    <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition /></Grid.RowDefinitions>
+    <Grid Margin="32,12,32,20">
+      <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition /></Grid.ColumnDefinitions>
+      <Border CornerRadius="8" Width="208" Height="208" Background="{DynamicResource ControlFillColorDefaultBrush}">
+        <Grid>
+          <TextBlock Text="&#xE93C;" FontFamily="{StaticResource Icons}" FontSize="54" Foreground="{DynamicResource TextFillColorDisabledBrush}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+          <Image v:CoverImage.Size="208" v:CoverImage.File="{Binding Album.Cover}" Stretch="UniformToFill" Width="208" Height="208">
+            <Image.Clip><RectangleGeometry Rect="0,0,208,208" RadiusX="8" RadiusY="8" /></Image.Clip>
+          </Image>
+        </Grid>
+      </Border>
+      <StackPanel Grid.Column="1" Margin="28,0,0,0" VerticalAlignment="Center">
+        <TextBlock Text="{Binding Album.Title}" FontSize="28" FontWeight="SemiBold" TextWrapping="Wrap" MaxHeight="80" TextTrimming="CharacterEllipsis" ToolTip="{Binding Album.Title}" />
+        <Button Style="{StaticResource Bare}" HorizontalAlignment="Left" Margin="-8,4,0,0" Visibility="{Binding Album.Artist, Converter={StaticResource Shown}}" Command="{Binding App.OpenArtistCommand}" CommandParameter="{Binding Album.Artist}">
+          <TextBlock Text="{Binding Album.Artist}" FontSize="16" TextTrimming="CharacterEllipsis" />
+        </Button>
+        <TextBlock Text="{Binding Info}" Style="{StaticResource Dim}" Margin="0,6,0,16" />
+        <WrapPanel>
+          <Button Style="{DynamicResource AccentButtonStyle}" Margin="0,0,8,8" Padding="18,8" Command="{Binding App.PlayPageCommand}" AutomationProperties.Name="앨범 재생">
+            <StackPanel Orientation="Horizontal"><TextBlock Text="&#xE768;" FontFamily="{StaticResource Icons}" VerticalAlignment="Center" Margin="0,0,8,0" /><TextBlock Text="재생" /></StackPanel>
+          </Button>
+          <Button Padding="16,8" Margin="0,0,8,8" Command="{Binding App.ShufflePageCommand}" AutomationProperties.Name="섞어 재생">
+            <StackPanel Orientation="Horizontal"><TextBlock Text="&#xE8B1;" FontFamily="{StaticResource Icons}" VerticalAlignment="Center" Margin="0,0,8,0" /><TextBlock Text="섞어 재생" /></StackPanel>
+          </Button>
+          <Button Content="대기열 끝에 추가" Padding="16,8" Margin="0,0,8,8" Command="{Binding App.PlayAlbumLastCommand}" CommandParameter="{Binding Album}" />
+          <Button Style="{StaticResource Heart}" Margin="0,0,0,8" Height="36" Command="{Binding App.ToggleFavoriteAlbumCommand}" CommandParameter="{Binding Album}">
+            <Button.Content><MultiBinding Converter="{StaticResource Hearts}"><Binding Path="Album" /><Binding Path="App.Favorites" /></MultiBinding></Button.Content>
+          </Button>
+          <Button Style="{StaticResource LaterButton}" Margin="0,0,0,8" Height="36" Command="{Binding App.ToggleLaterCommand}" CommandParameter="{Binding Album}">
+            <Button.Tag><MultiBinding Converter="{StaticResource Kept}"><Binding Path="Album" /><Binding Path="App.LaterAlbums" /></MultiBinding></Button.Tag>
+          </Button>
+        </WrapPanel>
+      </StackPanel>
+    </Grid>
+    <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="32,0,32,10" Visibility="{Binding Others.Count, Converter={StaticResource Shown}}">
+      <RadioButton Style="{StaticResource Tab}" IsChecked="{Binding ShowTracks}" AutomationProperties.Name="이 앨범의 곡" Content="{Binding Rows.Count}" ContentStringFormat="곡 {0:N0}" />
+      <RadioButton Style="{StaticResource Tab}" IsChecked="{Binding ShowOthers}" AutomationProperties.Name="이 아티스트의 다른 앨범" Content="{Binding Others.Count}" ContentStringFormat="이 아티스트의 다른 앨범 {0:N0}" />
+    </StackPanel>
+    <v:TrackList Grid.Row="2" ItemsSource="{Binding Rows}" Padding="24,0,20,16" AutomationProperties.Name="앨범의 곡" Visibility="{Binding ShowTracks, Converter={StaticResource Shown}}" />
+    <v:AlbumGrid Grid.Row="2" ItemsSource="{Binding Others}" Padding="24,0,20,16" AutomationProperties.Name="이 아티스트의 다른 앨범" Visibility="{Binding ShowOthers, Converter={StaticResource Shown}}" />
+  </Grid>
+</UserControl>

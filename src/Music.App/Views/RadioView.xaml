@@ -1,0 +1,116 @@
+<UserControl x:Class="Music.App.Views.RadioView" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <UserControl.Resources>
+    <Style x:Key="Program" TargetType="Button">
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="back" Background="Transparent" CornerRadius="4" Padding="8,4"><ContentPresenter /></Border>
+            <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="back" Property="Background" Value="{DynamicResource SubtleFillColorSecondaryBrush}" /></Trigger></ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+      <Setter Property="VerticalAlignment" Value="Center" />
+      <Setter Property="Margin" Value="0,0,8,0" />
+    </Style>
+    <!-- 펼친 줄에만 만든다. 모든 방송의 하루를 미리 그려 두지 않는다. -->
+    <DataTemplate x:Key="Day">
+      <StackPanel Margin="60,2,48,14">
+        <TextBlock Text="{Binding DayTitle}" Style="{StaticResource Dim}" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,6" />
+        <ItemsControl ItemsSource="{Binding Day}" Focusable="False" AutomationProperties.Name="하루 편성표">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate>
+              <DockPanel x:Name="line" Margin="0,3">
+                <TextBlock x:Name="time" Text="{Binding Time}" Style="{StaticResource Dim}" Width="52" />
+                <TextBlock x:Name="name" Text="{Binding Title}" TextWrapping="Wrap" />
+              </DockPanel>
+              <DataTemplate.Triggers>
+                <DataTrigger Binding="{Binding Past}" Value="True"><Setter TargetName="line" Property="Opacity" Value="0.55" /></DataTrigger>
+                <DataTrigger Binding="{Binding Now}" Value="True">
+                  <Setter TargetName="name" Property="FontWeight" Value="SemiBold" />
+                  <Setter TargetName="name" Property="Foreground" Value="{DynamicResource AccentTextFillColorPrimaryBrush}" />
+                  <Setter TargetName="time" Property="Foreground" Value="{DynamicResource AccentTextFillColorPrimaryBrush}" />
+                </DataTrigger>
+              </DataTemplate.Triggers>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </StackPanel>
+    </DataTemplate>
+  </UserControl.Resources>
+  <Grid>
+    <Grid.ColumnDefinitions><ColumnDefinition Width="*" MinWidth="200" MaxWidth="280" /><ColumnDefinition Width="2*" /></Grid.ColumnDefinitions>
+    <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition /></Grid.RowDefinitions>
+    <DockPanel Margin="32,8,8,14">
+      <Button DockPanel.Dock="Right" Style="{StaticResource HeadButton}" Content="&#xE710;" Click="New" ToolTip="방송 주소 넣기" AutomationProperties.Name="방송 주소 넣기" />
+      <TextBlock Text="라디오" Style="{StaticResource PageTitle}" />
+    </DockPanel>
+    <ListBox Grid.Row="1" Style="{StaticResource PlainList}" ItemContainerStyle="{StaticResource NamedItem}" ItemsSource="{Binding Groups}" SelectedItem="{Binding Selected}" Padding="20,0,4,16" TextSearch.TextPath="Name" AutomationProperties.Name="방송 묶음">
+      <ListBox.ItemTemplate>
+        <DataTemplate>
+          <DockPanel Margin="12,9">
+            <TextBlock DockPanel.Dock="Right" Text="{Binding Count, StringFormat=N0}" Style="{StaticResource Dim}" FontSize="12" Margin="8,0,0,0" VerticalAlignment="Center" />
+            <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis" />
+          </DockPanel>
+        </DataTemplate>
+      </ListBox.ItemTemplate>
+    </ListBox>
+    <DockPanel Grid.Column="1" Margin="24,8,32,10">
+      <ComboBox DockPanel.Dock="Right" MinWidth="130" ItemsSource="{Binding Regions}" SelectedItem="{Binding Region}" VerticalAlignment="Center" AutomationProperties.Name="지역" Visibility="{Binding HasRegions, Converter={StaticResource Shown}}" />
+      <TextBlock Text="{Binding Selected.Name}" Style="{StaticResource PageTitle}" FontSize="22" VerticalAlignment="Center" />
+    </DockPanel>
+    <ListBox x:Name="list" Grid.Row="1" Grid.Column="1" Style="{StaticResource PlainList}" ItemContainerStyle="{StaticResource NamedItem}" ItemsSource="{Binding Rows}" Padding="16,0,20,16" TextSearch.TextPath="Name" AutomationProperties.Name="방송"
+             MouseDoubleClick="Clicked" KeyDown="Typed" ContextMenuOpening="FillMenu">
+      <ListBox.ContextMenu><ContextMenu /></ListBox.ContextMenu>
+      <ListBox.ItemTemplate>
+        <DataTemplate>
+          <StackPanel>
+            <Grid x:Name="row" Height="52" Margin="4,0,12,0" Background="Transparent">
+              <Grid.ColumnDefinitions><ColumnDefinition Width="52" /><ColumnDefinition Width="*" /><ColumnDefinition Width="1.3*" /><ColumnDefinition Width="36" /></Grid.ColumnDefinitions>
+              <TextBlock x:Name="icon" Text="&#xEC05;" FontFamily="{StaticResource Icons}" Foreground="{DynamicResource TextFillColorTertiaryBrush}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+              <Button x:Name="play" Style="{StaticResource Icon}" Width="32" Height="32" FontSize="13" Content="&#xE768;" Visibility="Collapsed" Focusable="False" ToolTip="듣기" AutomationProperties.Name="듣기" Click="Play" />
+              <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="4,0,12,0">
+                <TextBlock x:Name="title" Text="{Binding Name}" TextTrimming="CharacterEllipsis" />
+                <TextBlock Text="{Binding Where}" Style="{StaticResource Dim}" FontSize="12" />
+              </StackPanel>
+              <Button Grid.Column="2" Style="{StaticResource Program}" Command="{Binding ToggleCommand}" Visibility="{Binding HasSchedule, Converter={StaticResource Shown}}" Focusable="False" ToolTip="하루 편성표" AutomationProperties.Name="하루 편성표">
+                <DockPanel>
+                  <TextBlock x:Name="arrow" DockPanel.Dock="Right" Text="&#xE70D;" FontFamily="{StaticResource Icons}" FontSize="10" Foreground="{DynamicResource TextFillColorTertiaryBrush}" VerticalAlignment="Center" Margin="8,0,0,0" />
+                  <StackPanel>
+                    <TextBlock Text="{Binding Program}" TextTrimming="CharacterEllipsis" />
+                    <TextBlock Text="{Binding Info}" Style="{StaticResource Dim}" FontSize="12" />
+                  </StackPanel>
+                </DockPanel>
+              </Button>
+              <Button x:Name="heart" Grid.Column="3" Style="{StaticResource RowHeart}" Command="{Binding DataContext.ToggleFavoriteCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding Station}">
+                <Button.Content><MultiBinding Converter="{StaticResource Hearts}"><Binding Path="Station.Url" /><Binding Path="DataContext.App.RadioFavorites" RelativeSource="{RelativeSource AncestorType=UserControl}" /></MultiBinding></Button.Content>
+              </Button>
+            </Grid>
+            <ContentControl x:Name="day" Content="{Binding}" Focusable="False" />
+          </StackPanel>
+          <DataTemplate.Triggers>
+            <DataTrigger Binding="{Binding Open}" Value="True">
+              <Setter TargetName="day" Property="ContentTemplate" Value="{StaticResource Day}" />
+              <Setter TargetName="arrow" Property="Text" Value="&#xE70E;" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding Open}" Value="False"><Setter TargetName="day" Property="Visibility" Value="Collapsed" /></DataTrigger>
+            <DataTrigger Value="True">
+              <DataTrigger.Binding>
+                <MultiBinding Converter="{StaticResource IsCurrent}"><Binding Path="Station" /><Binding Path="DataContext.App.Bar.CurrentPath" RelativeSource="{RelativeSource AncestorType=UserControl}" /></MultiBinding>
+              </DataTrigger.Binding>
+              <Setter TargetName="title" Property="Foreground" Value="{DynamicResource AccentTextFillColorPrimaryBrush}" />
+              <Setter TargetName="title" Property="FontWeight" Value="SemiBold" />
+              <Setter TargetName="icon" Property="Foreground" Value="{DynamicResource AccentTextFillColorPrimaryBrush}" />
+              <Setter TargetName="icon" Property="Text" Value="&#xE767;" />
+            </DataTrigger>
+            <Trigger SourceName="row" Property="IsMouseOver" Value="True">
+              <Setter TargetName="icon" Property="Visibility" Value="Collapsed" />
+              <Setter TargetName="play" Property="Visibility" Value="Visible" />
+              <Setter TargetName="heart" Property="Visibility" Value="Visible" />
+            </Trigger>
+          </DataTemplate.Triggers>
+        </DataTemplate>
+      </ListBox.ItemTemplate>
+    </ListBox>
+    <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding EmptyText}" Style="{StaticResource Dim}" FontSize="15" TextWrapping="Wrap" TextAlignment="Center" Margin="32,0" HorizontalAlignment="Center" VerticalAlignment="Center" IsHitTestVisible="False" />
+  </Grid>
+</UserControl>

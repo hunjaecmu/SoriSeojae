@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <!-- 윈도우의 미디어 컨트롤(MediaControls)을 쓰려면 윈도우 버전을 적어야 한다. 1809 부터 된다. -->
+    <TargetFramework>net10.0-windows10.0.17763.0</TargetFramework>
+    <AssemblyName>SoriSeojae</AssemblyName>
+    <!-- 작업 관리자와 음량 믹서에 보이는 이름 -->
+    <AssemblyTitle>소리서재</AssemblyTitle>
+    <Product>소리서재</Product>
+    <UseWPF>true</UseWPF>
+    <!-- 알림 영역 아이콘(NotifyIcon)에만 쓴다. WPF 와 겹치는 이름이 많아 자동 using 은 뺀다. -->
+    <UseWindowsForms>true</UseWindowsForms>
+    <ApplicationIcon>Music.ico</ApplicationIcon>
+    <Version>2.0.0</Version>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <!-- 윈도우 11 모양의 기본 테마(ThemeMode)는 아직 시험용 API 로 표시되어 있다. -->
+    <NoWarn>$(NoWarn);WPF0001</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <Using Include="System.IO" />
+    <Using Remove="System.Windows.Forms" />
+    <Using Remove="System.Drawing" />
+    <Resource Include="Music.ico" />
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+    <!-- 휴대폰을 등록할 때 보이는 QR 코드 -->
+    <PackageReference Include="QRCoder" Version="1.10.0" />
+    <PackageReference Include="VirtualizingWrapPanel" Version="2.5.4" />
+    <ProjectReference Include="../Music.Core/Music.Core.csproj" />
+    <InternalsVisibleTo Include="Music.Tests" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,26 @@
+<UserControl x:Class="Music.App.Views.OutputPicker" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:v="clr-namespace:Music.App.Views" xmlns:m="clr-namespace:Music.App.Models" xmlns:vwp="clr-namespace:WpfToolkit.Controls;assembly=VirtualizingWrapPanel">
+  <StackPanel Width="400">
+    <ComboBox ItemsSource="{Binding Devices}" SelectedItem="{Binding Device}" DisplayMemberPath="Name" AutomationProperties.Name="소리 장치" />
+    <TextBlock Text="네트워크 기기를 찾는 중…" Style="{StaticResource Dim}" FontSize="12" Margin="0,6,0,0" Visibility="{Binding SearchingDevices, Converter={StaticResource Shown}}" />
+    <TextBlock Style="{StaticResource Dim}" FontSize="12" TextWrapping="Wrap" Margin="0,12,0,0" Visibility="{Binding Network, Converter={StaticResource Shown}}"
+               Text="같은 네트워크의 기기가 이 PC에서 음악 파일을 가져가 재생합니다. 기기가 받는 형식은 원본 그대로, 아니면 WAV로 바꿔 보냅니다. DSD는 늘 바꿔 보냅니다. 음량은 기기의 음량을 조절합니다. 프로그램을 끄면 재생도 멈춥니다.&#x0a;&#x0a;처음 재생할 때 윈도우가 네트워크 사용을 물으면 허용해 주세요. 이 기기에만, 재생하는 곡만 내줍니다." />
+    <StackPanel Visibility="{Binding Network, Converter={StaticResource Shown}, ConverterParameter=not}">
+      <CheckBox Content="독점 모드" IsChecked="{Binding Exclusive}" Margin="0,12,0,0" />
+      <TextBlock Style="{StaticResource Dim}" FontSize="12" TextWrapping="Wrap" Margin="0,4,0,0"
+                 Text="윈도우 믹서를 거치지 않고 곡의 샘플레이트 그대로 보냅니다. 재생하는 동안 다른 프로그램은 이 장치로 소리를 내지 못합니다. 윈도우 음량이 적용되지 않아 소리가 커질 수 있습니다." />
+      <TextBlock FontSize="12" TextWrapping="Wrap" Margin="0,8,0,0" Foreground="{DynamicResource SystemFillColorCautionBrush}" Visibility="{Binding FellBack, Converter={StaticResource Shown}}"
+                 Text="이 장치가 지금 곡의 형식을 독점 모드로 받지 않아 공유 모드로 재생하고 있습니다." />
+      <TextBlock Text="DSD 파일을 재생하는 방법" Margin="0,16,0,6" />
+      <RadioButton Content="PCM으로 바꾸기" IsChecked="{Binding DsdNative, Converter={StaticResource Not}}" />
+      <TextBlock Style="{StaticResource Dim}" FontSize="12" TextWrapping="Wrap" Margin="0,2,0,6"
+                 Text="어떤 소리 장치에서도 들리고 음량을 조절할 수 있습니다." />
+      <RadioButton Content="원본 그대로 보내기 (DoP)" IsChecked="{Binding DsdNative}" />
+      <TextBlock Style="{StaticResource Dim}" FontSize="12" TextWrapping="Wrap" Margin="0,2,0,0"
+                 Text="DoP를 지원하는 DAC와 독점 모드가 필요합니다. 프로그램의 음량이 적용되지 않아 소리가 커질 수 있으니 앰프의 음량을 먼저 줄여 주세요. 음악 대신 잡음만 들리면 DAC가 지원하지 않는 것입니다." />
+      <TextBlock FontSize="12" TextWrapping="Wrap" Margin="0,8,0,0" Foreground="{DynamicResource SystemFillColorCautionBrush}" Visibility="{Binding DsdNeedsExclusive, Converter={StaticResource Shown}}"
+                 Text="독점 모드가 꺼져 있어 지금은 PCM으로 바꿔 재생합니다." />
+      <TextBlock FontSize="12" TextWrapping="Wrap" Margin="0,8,0,0" Foreground="{DynamicResource SystemFillColorCautionBrush}" Visibility="{Binding DsdFellBack, Converter={StaticResource Shown}}"
+                 Text="이 장치가 지금 곡의 DSD 원본을 받지 않아 PCM으로 바꿔 재생하고 있습니다." />
+    </StackPanel>
+  </StackPanel>
+</UserControl>

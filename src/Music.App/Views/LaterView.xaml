@@ -1,0 +1,11 @@
+<UserControl x:Class="Music.App.Views.LaterView" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:v="clr-namespace:Music.App.Views">
+  <Grid>
+    <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition /></Grid.RowDefinitions>
+    <StackPanel Orientation="Horizontal" Margin="32,8,32,14">
+      <TextBlock Text="나중에 듣기" Style="{StaticResource PageTitle}" />
+      <TextBlock Text="{Binding Albums.Count, StringFormat=앨범 {0:N0}}" Style="{StaticResource Dim}" FontSize="15" VerticalAlignment="Bottom" Margin="12,0,0,4" Visibility="{Binding Albums.Count, Converter={StaticResource Shown}}" />
+    </StackPanel>
+    <v:AlbumGrid Grid.Row="1" ItemsSource="{Binding Albums}" Padding="24,0,20,16" AutomationProperties.Name="나중에 들을 앨범" />
+    <TextBlock Grid.Row="1" Text="앨범 화면의 시계 단추를 누르거나, 앨범을 오른쪽 단추로 눌러 &quot;나중에 듣기에 담기&quot;를 고르면 여기에 모입니다." Style="{StaticResource Dim}" FontSize="15" TextWrapping="Wrap" TextAlignment="Center" Margin="32,0" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="{Binding Albums.Count, Converter={StaticResource Shown}, ConverterParameter=not}" />
+  </Grid>
+</UserControl>
