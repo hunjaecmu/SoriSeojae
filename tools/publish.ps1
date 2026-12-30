@@ -15,6 +15,7 @@ if ($LASTEXITCODE) { throw '배포본을 만들지 못했습니다.' }
 
 Copy-Item (Join-Path $PSScriptRoot 'publish\읽어보세요.txt') $out
 $legal = New-Item -ItemType Directory (Join-Path $out '라이선스')
+Copy-Item (Join-Path $root 'LICENSE') (Join-Path $legal '소리서재 (MIT).txt')
 Copy-Item (Join-Path $PSScriptRoot 'publish\오픈소스 고지.txt'), (Join-Path $PSScriptRoot 'publish\Apache-2.0.txt') $legal
 # .NET 런타임이 담고 있는 것들의 고지. 배포본에 든 것과 같은 버전에서 가져온다.
 $assets = Get-Content (Join-Path $root 'src\Music.App\obj\project.assets.json') -Raw -Encoding UTF8 | ConvertFrom-Json

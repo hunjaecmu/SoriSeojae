@@ -101,8 +101,8 @@ powershell -ExecutionPolicy Bypass -File tools/publish.ps1
 
 ## 라이선스와 출처
 
-이 저장소의 코드에는 아직 라이선스를 정하지 않았습니다.
+이 저장소의 코드는 [MIT 라이선스](LICENSE)를 따릅니다. 누구나 쓰고 고치고 배포할 수 있습니다. 아래의 것에는 각자의 조건이 따로 있습니다.
 
 - 함께 쓰는 오픈소스는 [오픈소스 고지.txt](tools/publish/오픈소스%20고지.txt)에 적었습니다.
-- 유럽 클래식의 설명 글은 위키백과에서 발췌하거나 번역한 것으로, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.ko)을 따릅니다. 글마다 화면에 원래 문서의 주소가 나옵니다.
+- 유럽 클래식의 설명 글은 위키백과에서 발췌하거나 번역한 것으로, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.ko)을 따릅니다. 글마다 화면에 원래 문서의 주소가 나옵니다. 저장소에서는 `src/Music.Core/Classical/classical.json`과 `tools/Classical/translations.txt`입니다.
 - 라디오 방송 목록은 퍼블릭 도메인인 [Radio Browser](https://www.radio-browser.info)에서 골랐습니다. 방송의 저작권은 각 방송국에 있습니다.
