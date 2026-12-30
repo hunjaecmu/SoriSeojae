@@ -431,6 +431,87 @@ public sealed class AppTests : IDisposable
     }
 
     [Fact]
+    public void 휴대폰에서_대중음악과_가수_소개를_본다()
+    {
+        Songs();
+        int asked = 0;
+        Func<string, Task<string>> answer = url => Task.FromResult(PopularTests.Answer(url, new PopularTests.Doc("ko", "아이유", "가수", "아이유는 가수이다.")));
+        wiki = url => { asked++; return answer(url); };
+        Run(async app =>
+        {
+            var (http, Ask) = await Pair(app);
+            using var _ = http;
+            string Text(System.Text.Json.JsonElement e, string name) => e.GetProperty(name).GetString()!;
+            bool Has(System.Text.Json.JsonElement e, string name) => e.TryGetProperty(name, out var v) && v.ValueKind is not (System.Text.Json.JsonValueKind.Null or System.Text.Json.JsonValueKind.False);
+
+            var groups = (await Ask("popular", null)).EnumerateArray().ToArray(); // PC 에서 이 화면을 연 적이 없어도 된다
+            Assert.Equal(["재즈", "팝", "록", "한국 대중음악", "그 밖의 갈래"], groups.Select(g => Text(g, "name")));
+            var kpop = groups.SelectMany(g => g.GetProperty("genres").EnumerateArray()).Single(g => Text(g, "name") == "케이팝");
+            Assert.True(kpop.GetProperty("artists").GetInt32() > 0);
+
+            var genre = await Ask("genre", new { key = Text(kpop, "key") });
+            Assert.Contains("wikipedia.org", Text(genre.GetProperty("note"), "url"));
+            Assert.StartsWith("https://creativecommons.org/", Text(genre, "license"));
+            Assert.Equal(1, genre.GetProperty("artists").EnumerateArray().Single(a => Text(a, "name") == "아이유").GetProperty("albums").GetInt32());
+            Assert.Equal(["꽃갈피"], genre.GetProperty("albums").EnumerateArray().Select(a => Text(a, "title")));
+            Assert.Equal(["꽃갈피"], (await Ask("singer", new { name = "아이유" })).GetProperty("albums").EnumerateArray().Select(a => Text(a, "title")));
+            Assert.Empty((await Ask("singer", new { name = "마일스 데이비스" })).GetProperty("albums").EnumerateArray());
+
+            // 담아 둔 글이 없으면 그렇다고 바로 답하고, 찾아 달라고 할 때만 밖에 묻는다.
+            var bio = await Ask("bio", new { name = "아이유" });
+            Assert.True(Has(bio, "unknown"));
+            Assert.Equal("케이팝", Text(bio.GetProperty("genres")[0], "name"));
+            Assert.Equal(0, asked);
+            Assert.Equal("아이유는 가수이다.", Text((await Ask("bio", new { name = "아이유", find = true })).GetProperty("note"), "text"));
+            int once = asked;
+            bio = await Ask("bio", new { name = "아이유" });
+            Assert.Equal(("위키백과 '아이유'의 도입부", once), (Text(bio.GetProperty("note"), "source"), asked));
+
+            await Ask("hide", new { name = "아이유", on = true });
+            bio = await Ask("bio", new { name = "아이유", find = true });
+            Assert.True(Has(bio, "hidden") && !Has(bio, "note") && app.Bios.Hidden("아이유"));
+            await Ask("hide", new { name = "아이유", on = false });
+            Assert.True(Has(await Ask("bio", new { name = "아이유" }), "unknown"));
+
+            // 라이브러리에도 안내에도 없는 이름은 밖에 묻지 않는다.
+            Assert.False(Has(await Ask("bio", new { name = "모르는 사람", find = true }), "unknown"));
+            Assert.Equal(once, asked);
+
+            answer = _ => Task.FromException<string>(new System.Net.Http.HttpRequestException("끊김"));
+            Assert.True(Has(await Ask("bio", new { name = "나얼", find = true }), "failed"));
+            answer = _ => Task.FromException<string>(new BusyException(TimeSpan.FromSeconds(30)));
+            Assert.Equal(31, (await Ask("bio", new { name = "나얼", find = true })).GetProperty("wait").GetDouble());
+
+            app.Settings.Bios = false;
+            int before = asked;
+            Assert.True(Has(await Ask("bio", new { name = "나얼", find = true }), "off"));
+            Assert.Equal(before, asked);
+            foreach (var (name, args) in new (string, object)[] { ("genre", new { key = "없음" }), ("singer", new { name = "없음" }), ("hide", new { name = "모르는 사람", on = true }) })
+                Assert.Equal(System.Net.HttpStatusCode.NotFound, (await http.PostAsync("/api/" + name, System.Net.Http.Json.JsonContent.Create(args), TestContext.Current.CancellationToken)).StatusCode);
+        });
+    }
+
+    [Fact]
+    public void 위키백과를_기다리는_휴대폰이_있어도_닫힌다()
+    {
+        Songs();
+        var never = new TaskCompletionSource<string>();
+        int asked = 0;
+        wiki = _ => { asked++; return never.Task; };
+        Run(async app =>
+        {
+            var (http, Ask) = await Pair(app);
+            using var _ = http;
+            var waiting = Ask("bio", new { name = "아이유", find = true });
+            await Until(() => asked == 1, "물어봄");
+            app.Phone.On = false;
+            await Until(() => !app.Phone.Ready, "닫힘");
+            await Assert.ThrowsAnyAsync<System.Net.Http.HttpRequestException>(() => waiting.WaitAsync(TimeSpan.FromSeconds(10), TestContext.Current.CancellationToken));
+            never.SetException(new System.Net.Http.HttpRequestException("끝"));
+        });
+    }
+
+    [Fact]
     public void 휴대폰에서_고르고_조작한다()
     {
         Songs();

@@ -67,6 +67,8 @@ details .row:last-child { border:0; }
 .note p { margin:0; white-space:pre-line; }
 .note p.short { display:-webkit-box; -webkit-line-clamp:7; -webkit-box-orient:vertical; overflow:hidden; }
 .note .fold { color:var(--accent); font-weight:600; min-height:44px; }
+.note .fix { display:block; color:var(--dim); font-size:13px; min-height:44px; margin-bottom:-10px; }
+.chips.wrap { flex-wrap:wrap; margin:12px 0; padding:0; }
 .note a, .link { color:var(--accent); } .link { min-height:44px; font-weight:600; }
 select { width:100%; min-height:46px; border-radius:10px; border:1px solid var(--line); background:var(--card); color:inherit; font:inherit; padding:0 12px; margin-bottom:4px; }
 
@@ -76,7 +78,7 @@ select { width:100%; min-height:46px; border-radius:10px; border:1px solid var(-
 #mini .pic { width:46px; height:46px; margin:0; border-radius:6px; flex:none; }
 #mini .text { min-width:0; }
 #tabs { display:flex; max-width:900px; margin:auto; }
-#tabs button { flex:1; height:56px; display:grid; place-items:center; align-content:center; gap:2px; font-size:11px; color:var(--dim); }
+#tabs button { flex:1; min-width:0; white-space:nowrap; height:56px; display:grid; place-items:center; align-content:center; gap:2px; font-size:11px; color:var(--dim); }
 #tabs button.on { color:var(--accent); font-weight:600; }
 
 #now { position:fixed; inset:0; background:var(--bg); z-index:3; overflow-y:auto; overscroll-behavior:contain; }
@@ -127,6 +129,7 @@ const paths = {
   liked:'M12 21.350l-1.450-1.320C5.400 15.360 2 12.280 2 8.500 2 5.420 4.420 3 7.500 3c1.740 0 3.410.81 4.500 2.090C13.090 3.810 14.760 3 16.500 3 19.580 3 22 5.420 22 8.500c0 3.780-3.400 6.860-8.550 11.540z',
   more:'M12 8a2 2 0 100-4 2 2 0 000 4zm0 2a2 2 0 100 4 2 2 0 000-4zm0 6a2 2 0 100 4 2 2 0 000-4z', close:'M19 6.400L17.600 5 12 10.600 6.400 5 5 6.400 10.600 12 5 17.600 6.400 19 12 13.400 17.600 19 19 17.600 13.400 12z', down:'M7.400 8.600L12 13.200l4.600-4.600L18 10l-6 6-6-6z', back:'M20 11H7.800l5.600-5.600L12 4l-8 8 8 8 1.400-1.400L7.800 13H20z',
   note:'M12 3v10.550A4 4 0 1014 17V7h4V3z', album:'M12 2a10 10 0 100 20 10 10 0 000-20zm0 14.500a4.500 4.500 0 110-9 4.500 4.500 0 010 9zm0-5.500a1 1 0 100 2 1 1 0 000-2z', person:'M12 12a4 4 0 100-8 4 4 0 000 8zm0 2c-2.700 0-8 1.300-8 4v2h16v-2c0-2.700-5.300-4-8-4z',
+  mic:'M12 14a3 3 0 003-3V5a3 3 0 10-6 0v6a3 3 0 003 3zm5.300-3c0 3-2.540 5.100-5.300 5.100S6.700 14 6.700 11H5c0 3.410 2.720 6.230 6 6.720V21h2v-3.280c3.280-.48 6-3.300 6-6.720z',
   shelf:'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z', radio:'M3.200 6.150C2.500 6.430 2 7.170 2 8v12a2 2 0 002 2h16a2 2 0 002-2V8a2 2 0 00-2-2H8.300l8.260-3.340L15.880 1zM7 20a3 3 0 110-6 3 3 0 010 6zm13-8h-2v-2h-2v2H4V8h16z', book:'M18 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V4a2 2 0 00-2-2zM6 4h5v8l-2.500-1.500L6 12z', search:'M15.500 14h-.8l-.3-.3a6.500 6.500 0 10-.7.7l.3.3v.8l5 5 1.500-1.500zm-6 0a4.500 4.500 0 110-9 4.500 4.500 0 010 9z',
   sound:'M3 9v6h4l5 5V4L7 9zm13.500 3A4.500 4.500 0 0014 8v8a4.500 4.500 0 002.500-4z', mute:'M16.500 12A4.500 4.500 0 0014 8v2.200l2.450 2.450c.03-.2.05-.42.05-.65zM19 12c0 .94-.2 1.820-.54 2.640l1.510 1.510A8.800 8.800 0 0021 12a9 9 0 00-7-8.770v2.060c2.890.86 5 3.540 5 6.710zM4.270 3L3 4.270 7.730 9H3v6h4l5 5v-6.730l4.250 4.250c-.67.52-1.420.93-2.250 1.180v2.060a9 9 0 003.690-1.810L19.730 21 21 19.730zM12 4L9.910 6.090 12 8.180z',
   phone:'M17 1H7a2 2 0 00-2 2v18a2 2 0 002 2h10a2 2 0 002-2V3a2 2 0 00-2-2zm0 18H7V5h10z', speaker:'M17 2H7a2 2 0 00-2 2v16a2 2 0 002 2h10a2 2 0 002-2V4a2 2 0 00-2-2zm-5 2a2 2 0 110 4 2 2 0 010-4zm0 16a5 5 0 110-10 5 5 0 010 10z', list:'M3 6h12v2H3zm0 5h12v2H3zm0 5h8v2H3zm14-10v8.200a3 3 0 102 2.800V8h3V6z',
@@ -524,12 +527,60 @@ const backTo = () => icon('back', '뒤로', () => history.back(), 'back');
 const closed = new Set(store.get('closed') || []), chosen = {}; // 접은 시대, 작품마다 고른 앨범
 const workLink = (composer, id) => 'work/' + encodeURIComponent(composer) + (id ? '/' + encodeURIComponent(id) : '');
 /** 위키백과 글을 쓰는 조건: 출처, 사용 조건, 고친 사실을 밝힌다. */
-function note(n, license, head) {
+function note(n, license, head, extra) {
   const fold = n.text.length > 220;
   const p = h('p', { class: fold ? 'short' : '' }, n.text), more = h('button', { class: 'fold', onclick: () => { p.className = ''; more.remove(); } }, '더 보기');
   if (fold) requestAnimationFrame(() => { if (p.isConnected && p.scrollHeight <= p.clientHeight + 2) more.remove(); });
   const link = (url, text) => h('a', { href: url, target: '_blank', rel: 'noopener noreferrer' }, text);
-  return h('div', { class: 'note' }, head ? h('h3', {}, n.title) : null, p, fold ? more : null, n.url ? h('p', { class: 'dim', style: 'margin-top:8px' }, link(n.url, n.source), '  ·  ', link(license, 'CC BY-SA 4.0')) : null);
+  return h('div', { class: 'note' }, head ? h('h3', {}, n.title) : null, p, fold ? more : null, n.url ? h('p', { class: 'dim', style: 'margin-top:8px' }, link(n.url, n.source), '  ·  ', link(license, 'CC BY-SA 4.0')) : null, extra);
+}
+/** 눌러서 접는 묶음. 접은 것은 이 휴대폰에 적어 둔다. */
+function fold(name, key, rows) {
+  const d = h('details', { open: !closed.has(key) }, h('summary', {}, name, svg('down')), rows);
+  d.ontoggle = () => { if (d.open) closed.delete(key); else closed.add(key); store.set('closed', [...closed]); };
+  return d;
+}
+/** 앨범을 보인다. 컴필레이션이 섞여 있으면 단추로 나눈다. */
+function shelves(d, none) {
+  const box = h('div'), both = d.albums.length && d.compilations.length;
+  const show = mixed => box.replaceChildren(...(both ? [h('div', { class: 'chips' }, [['일반 앨범', d.albums, false], ['컴필레이션', d.compilations, true]].map(([t, l, m]) => h('button', { class: 'chip' + (m === mixed ? ' on' : ''), 'aria-pressed': String(m === mixed), onclick: () => show(m) }, `${t} ${l.length}`)))] : []), grid(mixed ? d.compilations : d.albums));
+  if (d.albums.length || d.compilations.length) show(!d.albums.length); else box.append(empty(none));
+  return box;
+}
+/** 가수의 소개. PC 에 담아 둔 글이 없으면 자리를 먼저 보이고, 위키백과에서 받는 대로 채운다. */
+async function bio(name, off) {
+  const box = h('div');
+  let runs = 0;
+  const show = (r, text, again) => box.replaceChildren(...[
+    r.note ? note(r.note, r.license, false, h('button', { class: 'fix', onclick: () => hide(true) }, '이 가수가 아님')) : null,
+    r.hidden ? h('p', { class: 'dim' }, '소개 글을 숨겼습니다. ', h('button', { class: 'link', onclick: () => hide(false) }, '다시 찾기')) : null,
+    text ? h('p', { class: 'dim', role: 'status' }, text, again ? h('button', { class: 'link', style: 'margin-left:8px', onclick: load }, '다시 해 보기') : null) : null,
+    r.genres?.length ? h('div', { class: 'chips wrap' }, r.genres.map(g => h('button', { class: 'chip', onclick: () => go('genre/' + g.key) }, `'${g.name}' 갈래 보기`))) : null].filter(Boolean));
+  async function hide(on) { if (await ask('hide', { name, on })) load(); }
+  async function load() {
+    const mine = ++runs;
+    let r = {};
+    try {
+      r = await api('bio', { name });
+      if (r.off) { if (off) show({}, off); return; }
+      if (r.unknown) { show(r, '소개를 찾고 있습니다.'); fill(r, mine); return; }
+      if (mine === runs) show(r);
+    } catch (e) { if (!(e instanceof Out)) show(r, '소개를 받지 못했습니다.', true); }
+  }
+  async function fill(r, mine) {
+    try {
+      for (;;) {
+        const f = await api('bio', { name, find: true });
+        if (mine !== runs) return;
+        if (!f.wait) { if (f.failed) show(f, '소개를 받지 못했습니다. PC의 인터넷 연결을 확인해 주세요.', true); else show(f); return; }
+        show(f, '위키백과가 잠시 쉬어 달라고 해서 기다리고 있습니다. 곧 다시 받습니다.');
+        await new Promise(k => setTimeout(k, f.wait * 1000));
+        if (mine !== runs || !box.isConnected) return; // 다른 화면으로 갔다
+      }
+    } catch (e) { if (mine === runs && !(e instanceof Out)) show(r, '소개를 받지 못했습니다.', true); }
+  }
+  await load();
+  return box;
 }
 
 const cache = {}; // 전체 목록은 화면을 다시 열 때까지 기억한다
@@ -544,7 +595,11 @@ const pages = {
   },
   async albums() { const l = await all('albums'); return [h('h1', {}, '앨범'), l.length ? grid(l) : empty('앨범이 없습니다.')]; },
   async artists() { const l = await all('artists'); return [h('h1', {}, '아티스트'), h('div', {}, l.map(person))]; },
-  async artist(id, name) { return [backTo(), h('h1', {}, decodeURIComponent(name || '')), grid(await api('artist', { id: +id }))]; },
+  async artist(id, name) {
+    name = decodeURIComponent(name || '');
+    const [albums, about] = await Promise.all([api('artist', { id: +id }), bio(name)]);
+    return [backTo(), h('h1', {}, name), about, grid(albums)];
+  },
   async album(id) {
     const d = await api('album', { id: +id }), a = d.album;
     return [backTo(), h('div', { class: 'head' }, pic(a.cover, 'album'), h('div', { style: 'min-width:0' }, h('h1', {}, a.title), h('div', {}, a.artist || ''), h('div', { class: 'dim' }, [a.year, `${d.tracks.length}곡`].filter(Boolean).join('  ·  ')))), acts(d.tracks), songs(d.tracks, true)];
@@ -553,19 +608,28 @@ const pages = {
   async favorites() { const l = await api('favorites'); for (const t of l) likes.set(t.id, true); return [backTo(), h('h1', {}, '즐겨찾는 곡'), ...(l.length ? [acts(l), songs(l)] : [empty('하트를 누른 곡이 여기에 모입니다.')])]; },
   async classical() {
     const l = await api('classical');
-    return [h('h1', {}, '유럽 클래식'), ...l.map(e => {
-      const d = h('details', { open: !closed.has(e.name) }, h('summary', {}, e.name, svg('down')), e.composers.map(c => h('div', { class: 'row' + (c.tracks ? '' : ' none') }, h('button', { onclick: () => go('composer/' + encodeURIComponent(c.key)) }, h('span', { class: 'text' }, h('div', { class: 'cut' }, c.name), h('div', { class: 'dim' }, c.life)), c.tracks ? h('span', { class: 'dim' }, `${c.tracks}곡`) : null))));
-      d.ontoggle = () => { if (d.open) closed.delete(e.name); else closed.add(e.name); store.set('closed', [...closed]); };
-      return d;
-    })];
+    return [h('h1', {}, '유럽 클래식'), ...l.map(e => fold(e.name, e.name, e.composers.map(c => h('div', { class: 'row' + (c.tracks ? '' : ' none') }, h('button', { onclick: () => go('composer/' + encodeURIComponent(c.key)) }, h('span', { class: 'text' }, h('div', { class: 'cut' }, c.name), h('div', { class: 'dim' }, c.life)), c.tracks ? h('span', { class: 'dim' }, `${c.tracks}곡`) : null)))))];
+  },
+  async popular() {
+    const l = await api('popular');
+    return [h('h1', {}, '대중음악'), ...l.map(e => fold(e.name, 'pop:' + e.name, e.genres.map(g => h('div', { class: 'row' + (g.artists ? '' : ' none') }, h('button', { onclick: () => go('genre/' + g.key) }, h('span', { class: 'text' }, h('div', { class: 'cut' }, g.name), h('div', { class: 'dim' }, g.years)), g.artists ? h('span', { class: 'dim' }, `가수 ${g.artists}명`) : null)))))];
+  },
+  async genre(key) {
+    const g = await api('genre', { key });
+    return [backTo(), h('div', { class: 'dim' }, `${g.group}  ·  ${g.years}`), h('h1', { style: 'margin-top:2px' }, g.name), note(g.note, g.license), h('h2', {}, '대표 가수'),
+      ...g.artists.map(a => h('div', { class: 'row' + (a.albums ? '' : ' none') }, h('button', { onclick: () => go('singer/' + encodeURIComponent(a.name)) }, h('span', { class: 'text' }, a.name), a.albums ? h('span', { class: 'dim' }, `앨범 ${a.albums}장`) : null))),
+      h('h2', {}, '앨범'), shelves(g, '이 갈래를 대표하는 가수의 앨범이 라이브러리에 없습니다.')];
+  },
+  async singer(name) {
+    name = decodeURIComponent(name);
+    const [s, about] = await Promise.all([api('singer', { name }), bio(name, '가수 소개를 PC의 설정에서 꺼 두었습니다.')]);
+    return [backTo(), h('h1', {}, name), about, h('h2', {}, '앨범'), shelves(s, '이 가수의 앨범이 라이브러리에 없습니다.')];
   },
   async composer(key) {
-    const c = await api('composer', { key: decodeURIComponent(key) }), shelves = h('div'), both = c.albums.length && c.compilations.length;
-    const show = mixed => shelves.replaceChildren(...(both ? [h('div', { class: 'chips' }, [['일반 앨범', c.albums, false], ['컴필레이션', c.compilations, true]].map(([t, l, m]) => h('button', { class: 'chip' + (m === mixed ? ' on' : ''), 'aria-pressed': String(m === mixed), onclick: () => show(m) }, `${t} ${l.length}`)))] : []), grid(mixed ? c.compilations : c.albums));
-    if (c.albums.length || c.compilations.length) show(!c.albums.length); else shelves.append(empty('이 작곡가의 곡이 라이브러리에 없습니다.'));
+    const c = await api('composer', { key: decodeURIComponent(key) });
     return [backTo(), h('div', { class: 'dim' }, c.era), h('h1', { style: 'margin-top:2px' }, c.name), note(c.note, c.license), h('h2', {}, '작품'),
       ...c.works.map(w => h('div', { class: 'row' + (w.albums ? '' : ' none') }, h('button', { onclick: () => go(workLink(c.key, w.id)) }, h('span', { class: 'year dim' }, w.year || ''), h('span', { class: 'text' }, w.title), w.albums ? h('span', { class: 'dim' }, `앨범 ${w.albums}장`) : null))),
-      h('h2', {}, '앨범'), shelves];
+      h('h2', {}, '앨범'), shelves(c, '이 작곡가의 곡이 라이브러리에 없습니다.')];
   },
   async work(composer, id) {
     const w = await api('work', { composer: decodeURIComponent(composer), work: id ? decodeURIComponent(id) : null }), R = w.recordings, out = h('div');
@@ -602,13 +666,13 @@ const pages = {
     return [h('h1', {}, '검색'), box, out];
   },
 };
-const tabs = [['home', '홈', 'shelf'], ['albums', '앨범', 'album'], ['artists', '아티스트', 'person'], ['classical', '클래식', 'book'], ['radio', '라디오', 'radio'], ['search', '검색', 'search']];
+const tabs = [['home', '홈', 'shelf'], ['albums', '앨범', 'album'], ['artists', '아티스트', 'person'], ['classical', '클래식', 'book'], ['popular', '대중음악', 'mic'], ['radio', '라디오', 'radio'], ['search', '검색', 'search']];
 let tab = 'home', opened = 0, before = '';
 const spots = {}; // 돌아왔을 때 보던 자리
 async function route() {
   const [name, ...args] = (location.hash.slice(2) || 'home').split('/'), mine = ++opened;
   spots[before] = scrollY;
-  if (tabs.some(t => t[0] === name)) tab = name; else if (name === 'composer' || name === 'work') tab = 'classical';
+  if (tabs.some(t => t[0] === name)) tab = name; else if (name === 'composer' || name === 'work') tab = 'classical'; else if (name === 'genre' || name === 'singer') tab = 'popular';
   $('tabs').replaceChildren(...tabs.map(([n, t, i]) => h('button', { class: n === tab ? 'on' : '', 'aria-current': n === tab ? 'page' : null, onclick: () => { if (location.hash === '#/' + n) scrollTo(0, 0); else go(n); } }, svg(i), t)));
   let kids;
   try { kids = await (Object.hasOwn(pages, name) ? pages[name] : pages.home)(...args); }

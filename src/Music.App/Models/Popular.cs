@@ -1,6 +1,7 @@
 using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using Music.Core.Classical;
 using Music.Core.Library;
 using Music.Core.Popular;
 
@@ -54,8 +55,10 @@ public sealed partial class Bio(AppModel app) : ObservableObject
         }
         State = "";
         Hidden = app.Bios.Hidden(who);
-        if (article != null) Note = new("소개", article.Title, article) { Lead = !Bios.Bundled(article) };
+        if (article != null) Note = Of(article);
     }
+
+    public static Note Of(Article a) => new("소개", a.Title, a) { Lead = !Bios.Bundled(a) };
 
     [RelayCommand] void Toggle() => Open = !Open;
 
@@ -102,6 +105,31 @@ public sealed partial class PopularPage(AppModel app) : ObservableObject
     public string Off => Selected is ArtistRow && !app.Settings.Bios ? "가수 소개를 설정에서 꺼 두었습니다." : "";
 
     public Task Load() => stale ? loading = Read() : loading;
+
+    /// <summary>다시 읽는 중이면 새것이 올 때까지 기다린다.</summary>
+    public async Task Whole()
+    {
+        Task mine;
+        do await (mine = Load()); while (mine != loading);
+    }
+
+    // ── 휴대폰이 보는 것 ─────────────────────────────────
+
+    /// <returns>갈래마다 라이브러리에 있는 대표 가수의 수</returns>
+    public IEnumerable<(Genre Genre, int Artists)> Genres() => PopGuide.Default.Genres.Select(g => (g, g.Artists.Count(a => Who(a).Count > 0)));
+
+    public (Genre Genre, Note Note, (PopArtist Artist, int Albums)[] Artists, IReadOnlyList<Person> People)? GenreInfo(string key) =>
+        PopGuide.Default.Genres.FirstOrDefault(g => g.Key == key) is { } g ? (g, About(g), g.Artists.Select(a => (a, Who(a).Sum(p => p.Albums))).ToArray(), g.Artists.SelectMany(Who).DistinctBy(p => p.Id).ToArray()) : null;
+
+    /// <summary>안내에 든 가수. 라이브러리에 없으면 사람이 비어 있다.</summary>
+    public IReadOnlyList<Person>? Singer(string name) => PopGuide.Default.Genres.SelectMany(g => g.Artists).FirstOrDefault(a => a.Name == name) is { } a ? Who(a) : null;
+
+    /// <summary>라이브러리나 안내에 있는 이름인가</summary>
+    public bool Knows(string name) => people.ContainsKey(TextTools.Key(name)) || PopGuide.Default.Find(name).Any();
+
+    static Note About(Genre g) => new("갈래", $"{g.Name} ({g.Years})", g.Article);
+
+    public Task<Album[]> AlbumsOf(IReadOnlyList<Person> who) => Task.Run(() => who.SelectMany(p => app.Library.AlbumsBy(p.Id)).DistinctBy(x => x.Id).OrderBy(x => x.Compilation).ToArray());
 
     public Task Refresh()
     {
@@ -168,7 +196,7 @@ public sealed partial class PopularPage(AppModel app) : ObservableObject
         if (value is GenreRow g)
         {
             Expand(g);
-            Notes = [new("갈래", $"{g.Name} ({g.Years})", g.Genre.Article)];
+            Notes = [About(g.Genre)];
             _ = Bio.Show(null);
             who = Items.OfType<ArtistRow>().SelectMany(a => a.People).DistinctBy(p => p.Id).ToArray();
         }
@@ -178,7 +206,7 @@ public sealed partial class PopularPage(AppModel app) : ObservableObject
             who = a.People;
         }
         else return;
-        var albums = await Task.Run(() => who.SelectMany(p => app.Library.AlbumsBy(p.Id)).DistinctBy(x => x.Id).OrderBy(x => x.Compilation).ToArray());
+        var albums = await AlbumsOf(who);
         if (mine != shows) return;
         Albums = albums;
         Empty = albums.Length > 0 ? "" : value is GenreRow ? "이 갈래를 대표하는 가수의 앨범이 라이브러리에 없습니다." : "이 가수의 앨범이 라이브러리에 없습니다.";

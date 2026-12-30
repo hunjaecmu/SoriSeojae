@@ -164,9 +164,9 @@ public sealed class PhoneServer : IDisposable
         else if (HttpMethods.IsPost(q.Method) && path.StartsWith("/api/") && q.HasJsonContentType())
         {
             object? answer;
-            try { using var d = await JsonDocument.ParseAsync(q.Body, default, c.RequestAborted); answer = await call(path[5..], d.RootElement); }
+            try { using var d = await JsonDocument.ParseAsync(q.Body, default, c.RequestAborted); answer = await call(path[5..], d.RootElement).WaitAsync(c.RequestAborted); }
             catch (Exception e) when (e is JsonException or KeyNotFoundException or FormatException or InvalidOperationException or ArgumentException) { r.StatusCode = 400; return; }
-            catch (OperationCanceledException) { r.StatusCode = 503; return; } // 프로그램을 끄는 중
+            catch (OperationCanceledException) { r.StatusCode = 503; return; } // 프로그램을 끄는 중이거나 휴대폰이 그만 기다린다
             if (answer == null) return;
             r.Headers.CacheControl = "no-store";
             await Bytes(c, JsonSerializer.SerializeToUtf8Bytes(answer, json), "application/json; charset=utf-8");

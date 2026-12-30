@@ -9,6 +9,7 @@ using CommunityToolkit.Mvvm.Input;
 using Music.Core.Library;
 using Music.Core.Network;
 using Music.Core.Playback;
+using Music.Core.Popular;
 using QRCoder;
 
 namespace Music.App.Models;
@@ -238,6 +239,36 @@ public sealed partial class PhoneModel : ObservableObject
                     return new { composer = new { i.Composer.Key, i.Composer.Name }, title = i.Work?.Title ?? "작품을 알 수 없는 곡", note = Of(i.Note), license = ClassicalPage.License,
                         recordings = i.Recordings.Select(r => new { album = Of(r.Recording.Album), r.Recording.Album.Compilation, r.Recording.Artist, tracks = r.Recording.Tracks.Select(Of), notes = r.Notes.Select(Of) }) };
                 }
+            case "popular":
+                await app.Popular.Whole();
+                return app.Popular.Genres().GroupBy(x => x.Genre.Group).Select(g => new { name = g.Key, genres = g.Select(x => new { x.Genre.Key, x.Genre.Name, x.Genre.Years, x.Artists }) }).ToArray();
+            case "genre":
+                {
+                    string key = a.GetProperty("key").GetString() ?? "";
+                    await app.Popular.Whole();
+                    if (app.Popular.GenreInfo(key) is not { } i) return null;
+                    var list = await app.Popular.AlbumsOf(i.People);
+                    return new { i.Genre.Name, i.Genre.Group, i.Genre.Years, note = Of(i.Note), license = ClassicalPage.License, artists = i.Artists.Select(x => new { x.Artist.Name, x.Albums }),
+                        albums = list.Where(x => !x.Compilation).Select(Of), compilations = list.Where(x => x.Compilation).Select(Of) };
+                }
+            case "singer":
+                {
+                    string who = a.GetProperty("name").GetString() ?? "";
+                    await app.Popular.Whole();
+                    if (app.Popular.Singer(who) is not { } people) return null;
+                    var list = await app.Popular.AlbumsOf(people);
+                    return new { albums = list.Where(x => !x.Compilation).Select(Of), compilations = list.Where(x => x.Compilation).Select(Of) };
+                }
+            case "bio": return await Bio(a.GetProperty("name").GetString() ?? "", a.TryGetProperty("find", out var ask) && ask.GetBoolean());
+            case "hide": // 다른 사람의 글이면 숨기고, 숨긴 것을 되돌린다
+                {
+                    string who = a.GetProperty("name").GetString() ?? "";
+                    bool hide = a.GetProperty("on").GetBoolean();
+                    await app.Popular.Whole();
+                    if (!app.Popular.Knows(who)) return null;
+                    await Task.Run(() => app.Bios.Hide(who, hide));
+                    return done;
+                }
             case "about": // 지금 곡이 어느 작품인지
                 {
                     if (Tracks().GetValueOrDefault(Id()) is not { } track) return null;
@@ -291,6 +322,24 @@ public sealed partial class PhoneModel : ObservableObject
             case "repeat": bar.Repeat = Choices.Known((RepeatMode)a.GetProperty("mode").GetInt32()); return done;
             default: return null;
         }
+    }
+
+    /// <summary>가수의 소개. 담아 둔 글이 없으면 그렇다고 답하고, find 로 다시 부탁하면 위키백과에서 찾는다.</summary>
+    async Task<object?> Bio(string who, bool find)
+    {
+        if (!app.Settings.Bios) return new { off = true };
+        await app.Popular.Whole();
+        if (who == Library.VariousArtists || !app.Popular.Knows(who)) return new { }; // 라이브러리에도 안내에도 없는 이름은 밖에 묻지 않는다
+        var genres = PopGuide.Default.Find(who).Select(x => x.Genre).Distinct().Select(g => new { g.Key, g.Name }).ToArray();
+        var (known, article) = await Task.Run(() => (app.Bios.Known(who, out var x), x));
+        if (!known)
+        {
+            if (!find) return new { genres, unknown = true };
+            try { article = await Task.Run(() => app.Bios.Find(who)); }
+            catch (BusyException e) { return new { genres, wait = Math.Ceiling(e.Wait.TotalSeconds) + 1 }; }
+            catch (Exception e) when (Bios.Failed(e)) { return new { genres, failed = true }; }
+        }
+        return new { genres, hidden = app.Bios.Hidden(who), note = article == null ? null : Of(Models.Bio.Of(article)), license = ClassicalPage.License };
     }
 
     string? Cover(string path) => app.Catalog.Track(path) is { } t ? app.Catalog.Album(t.AlbumId)?.Cover : null;
