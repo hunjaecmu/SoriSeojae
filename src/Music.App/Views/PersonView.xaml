@@ -5,6 +5,9 @@
       <TextBlock Text="{Binding Person.Name}" Style="{StaticResource PageTitle}" MaxWidth="700" />
       <TextBlock Text="{Binding Albums.Count, StringFormat=앨범 {0:N0}}" Style="{StaticResource Dim}" FontSize="15" VerticalAlignment="Bottom" Margin="12,0,0,4" />
     </StackPanel>
-    <v:AlbumGrid Grid.Row="1" ItemsSource="{Binding Albums}" Padding="24,0,20,16" />
+    <DockPanel Grid.Row="1">
+      <ScrollViewer DockPanel.Dock="Top" MaxHeight="300" VerticalScrollBarVisibility="Auto" Focusable="False" Padding="32,0,32,0"><v:BioPanel DataContext="{Binding Bio}" MaxWidth="900" HorizontalAlignment="Left" Margin="0,0,0,12" /></ScrollViewer>
+      <v:AlbumGrid ItemsSource="{Binding Albums}" Padding="24,0,20,16" />
+    </DockPanel>
   </Grid>
 </UserControl>

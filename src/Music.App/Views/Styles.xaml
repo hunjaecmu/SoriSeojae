@@ -371,4 +371,22 @@
       </Setter.Value>
     </Setter>
   </Style>
+
+  <!-- 설명 한 토막과 그 출처 -->
+  <DataTemplate x:Key="SourceTemplate" DataType="m:Note">
+    <!-- 위키백과 글을 쓰는 조건: 출처, 사용 조건, 고친 사실을 밝힌다. -->
+    <TextBlock Style="{StaticResource Dim}" FontSize="12" TextWrapping="Wrap" Visibility="{Binding Article, Converter={StaticResource Shown}}">
+      <Hyperlink Command="{Binding DataContext.App.OpenLinkCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding Article.Url}"><Run Text="{Binding Source, Mode=OneWay}" /></Hyperlink>
+      <Run Text="  ·  " />
+      <Hyperlink Command="{Binding DataContext.App.OpenLinkCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{x:Static m:ClassicalPage.License}">CC BY-SA 4.0</Hyperlink>
+    </TextBlock>
+  </DataTemplate>
+  <DataTemplate x:Key="NoteTemplate" DataType="m:Note">
+    <StackPanel Margin="0,0,0,28">
+      <TextBlock Text="{Binding Kind}" Style="{StaticResource Dim}" FontSize="12" />
+      <TextBlock Text="{Binding Title}" FontSize="20" FontWeight="SemiBold" TextWrapping="Wrap" Margin="0,2,0,10" />
+      <TextBlock Text="{Binding Text}" TextWrapping="Wrap" LineHeight="23" />
+      <ContentPresenter Content="{Binding}" ContentTemplate="{StaticResource SourceTemplate}" Margin="0,10,0,0" />
+    </StackPanel>
+  </DataTemplate>
 </ResourceDictionary>

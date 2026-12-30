@@ -9,3 +9,5 @@ obj/
 
 # 위키백과에서 받은 원문 (tools/Classical/fetch.py 로 다시 받을 수 있다)
 /tools/Classical/cache/
+
+/tools/Popular/cache/

@@ -1,0 +1,46 @@
+<UserControl x:Class="Music.App.Views.BioPanel" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:v="clr-namespace:Music.App.Views" xmlns:m="clr-namespace:Music.App.Models" Visibility="{Binding Any, Converter={StaticResource Shown}}">
+  <!-- 가수의 소개. 앨범을 밀어내지 않게 처음에는 앞의 몇 줄만 보인다. -->
+  <StackPanel>
+    <StackPanel Visibility="{Binding Note, Converter={StaticResource Shown}}">
+        <TextBlock Text="{Binding Note.Text}" TextWrapping="Wrap" LineHeight="22">
+          <TextBlock.Style>
+            <Style TargetType="TextBlock">
+              <Setter Property="MaxHeight" Value="66" />
+              <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+              <Style.Triggers>
+                <DataTrigger Binding="{Binding Open}" Value="True"><Setter Property="MaxHeight" Value="Infinity" /></DataTrigger>
+                <DataTrigger Binding="{Binding Whole, RelativeSource={RelativeSource AncestorType=v:BioPanel}}" Value="True"><Setter Property="MaxHeight" Value="Infinity" /></DataTrigger>
+              </Style.Triggers>
+            </Style>
+          </TextBlock.Style>
+        </TextBlock>
+      <WrapPanel Margin="0,6,0,0">
+        <Button Command="{Binding ToggleCommand}" Padding="8,3" Margin="-8,0,8,0" FontSize="12">
+          <Button.Style>
+            <Style TargetType="Button" BasedOn="{StaticResource Bare}">
+              <Setter Property="Content" Value="더 보기" />
+              <Style.Triggers>
+                <DataTrigger Binding="{Binding Open}" Value="True"><Setter Property="Content" Value="접기" /></DataTrigger>
+                <DataTrigger Binding="{Binding Long}" Value="False"><Setter Property="Visibility" Value="Collapsed" /></DataTrigger>
+                <DataTrigger Binding="{Binding Whole, RelativeSource={RelativeSource AncestorType=v:BioPanel}}" Value="True"><Setter Property="Visibility" Value="Collapsed" /></DataTrigger>
+              </Style.Triggers>
+            </Style>
+          </Button.Style>
+        </Button>
+        <ContentPresenter Content="{Binding Note}" ContentTemplate="{StaticResource SourceTemplate}" VerticalAlignment="Center" />
+        <Button Style="{StaticResource Bare}" Command="{Binding HideCommand}" Padding="8,3" Margin="8,0,0,0" FontSize="12" Content="이 가수가 아님" ToolTip="다른 사람의 글이면 숨깁니다." />
+      </WrapPanel>
+    </StackPanel>
+    <TextBlock Text="{Binding State}" Style="{StaticResource Dim}" FontSize="12" TextWrapping="Wrap" Visibility="{Binding State, Converter={StaticResource Shown}}" />
+    <StackPanel Orientation="Horizontal" Visibility="{Binding Hidden, Converter={StaticResource Shown}}">
+      <TextBlock Text="소개 글을 숨겼습니다." Style="{StaticResource Dim}" FontSize="12" VerticalAlignment="Center" />
+      <Button Style="{StaticResource Bare}" Command="{Binding RestoreCommand}" Padding="8,3" FontSize="12" Content="다시 찾기" />
+    </StackPanel>
+    <ItemsControl ItemsSource="{Binding Genres}" Focusable="False" Margin="-8,4,0,0" Visibility="{Binding Genres.Count, Converter={StaticResource Shown}}" AutomationProperties.Name="갈래">
+      <ItemsControl.ItemsPanel><ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+      <ItemsControl.ItemTemplate>
+        <DataTemplate><Button Style="{StaticResource Bare}" Padding="8,3" FontSize="12" Content="{Binding Name}" ContentStringFormat="'{0}' 갈래 보기" Command="{Binding DataContext.App.OpenGenreCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding}" ToolTip="대중음악에서 이 갈래 보기" /></DataTemplate>
+      </ItemsControl.ItemTemplate>
+    </ItemsControl>
+  </StackPanel>
+</UserControl>

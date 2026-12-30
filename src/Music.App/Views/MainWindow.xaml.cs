@@ -56,7 +56,7 @@ public partial class MainWindow : Window
         {
             FrameworkElement v = p switch
             {
-                WelcomePage => new WelcomeView(), HomePage => new HomeView(), ClassicalPage => new ClassicalView(), AlbumsPage => new AlbumsView(), AlbumPage => new AlbumView(), GroupPage => new GroupView(), PersonPage => new PersonView(),
+                WelcomePage => new WelcomeView(), HomePage => new HomeView(), ClassicalPage => new ClassicalView(), PopularPage => new PopularView(), AlbumsPage => new AlbumsView(), AlbumPage => new AlbumView(), GroupPage => new GroupView(), PersonPage => new PersonView(),
                 TracksPage => new TracksView(), QueuePage => new QueueView(), SearchPage => new SearchView(), SettingsPage => new SettingsView(), FoldersPage => new FoldersView(), FavoritesPage => new FavoritesView(), LaterPage => new LaterView(), RadioPage => new RadioView(),
                 PlaylistsPage => new PlaylistsView(), HistoryPage => new HistoryView(), _ => throw new InvalidOperationException(p.ToString()),
             };

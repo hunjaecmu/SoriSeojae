@@ -26,6 +26,7 @@
           <v:MenuButton Glyph="&#xE8EC;" Content="장르" Section="Genres" />
           <v:MenuButton Glyph="&#xE70F;" Content="작곡가" Section="Composers" />
           <v:MenuButton Glyph="&#xE82D;" Content="유럽 클래식" Section="Classical" />
+          <v:MenuButton Glyph="&#xE720;" Content="대중음악" Section="Popular" />
           <v:MenuButton Glyph="&#xE8B7;" Content="폴더" Section="Folders" />
           <v:MenuButton Glyph="&#xEC05;" Content="라디오" Section="Radio" />
           <Separator Margin="12,6" />

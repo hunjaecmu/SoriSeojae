@@ -38,6 +38,11 @@ public sealed class Settings
     /// <summary>유럽 클래식에서 접어 둔 시대</summary>
     public string[] ClosedEras { get; set; } = [];
 
+    /// <summary>대중음악에서 접어 둔 묶음</summary>
+    public string[] ClosedGenres { get; set; } = [];
+    /// <summary>가수의 소개를 위키백과에서 받아 보인다.</summary>
+    public bool Bios { get; set; } = true;
+
     static readonly JsonSerializerOptions options = new() { WriteIndented = true, Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping };
 
     public static Settings Load(string path)

@@ -163,6 +163,13 @@ public sealed partial class Library : IDisposable
         return People(c, "").OrderBy(p => p.Name, Korean).ToArray();
     }
 
+    /// <summary>한 곡에라도 아티스트나 앨범 아티스트로 적힌 사람 모두</summary>
+    public IReadOnlyList<Person> Everyone()
+    {
+        using var c = db.Open();
+        return c.All("SELECT p.id, p.name, count(DISTINCT t.album), count(DISTINCT t.id) FROM people p JOIN track_people x ON x.person=p.id AND x.role<2 JOIN tracks t ON t.id=x.track AND t.missing=0 GROUP BY p.id", ToPerson);
+    }
+
     static List<Person> People(SqliteConnection c, string where, params object?[] values) => c.All($"""
         SELECT p.id, p.name, count(DISTINCT t.album), count(DISTINCT t.id) FROM people p JOIN track_people x ON x.person=p.id JOIN tracks t ON t.id=x.track AND t.missing=0
         WHERE (x.role=1 OR x.role=0 AND NOT EXISTS(SELECT 1 FROM track_people y WHERE y.track=t.id AND y.role=1)) {where} GROUP BY p.id

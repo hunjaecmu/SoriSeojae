@@ -11,7 +11,7 @@
     <!-- 알림 영역 아이콘(NotifyIcon)에만 쓴다. WPF 와 겹치는 이름이 많아 자동 using 은 뺀다. -->
     <UseWindowsForms>true</UseWindowsForms>
     <ApplicationIcon>Music.ico</ApplicationIcon>
-    <Version>2.0.0</Version>
+    <Version>2.1.0</Version>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <!-- 윈도우 11 모양의 기본 테마(ThemeMode)는 아직 시험용 API 로 표시되어 있다. -->
     <NoWarn>$(NoWarn);WPF0001</NoWarn>

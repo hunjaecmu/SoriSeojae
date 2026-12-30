@@ -1,0 +1,377 @@
+# @열쇠 | 묶음 | 갈래 | 때 | 영어 위키백과 문서
+# 가수 | 위키백과 문서(ko: 를 붙이면 한국어판) | 라이브러리에 적힐 다른 이름(;로 나눔)
+# 가수 이름과 문서 이름은 따로 적지 않아도 찾는다. 한 가수를 여러 갈래에 적어도 된다.
+@dixieland | 재즈 | 딕실랜드 | 1910년대– | Dixieland
+루이 암스트롱 | Louis Armstrong |
+킹 올리버 | King Oliver |
+젤리 롤 모턴 | Jelly Roll Morton |
+시드니 베셰 | Sidney Bechet |
+@swing | 재즈 | 스윙 | 1930년대– | Swing music
+베니 굿맨 | Benny Goodman |
+듀크 엘링턴 | Duke Ellington |
+카운트 베이시 | Count Basie |
+글렌 밀러 | Glenn Miller | Glenn Miller Orchestra
+콜먼 호킨스 | Coleman Hawkins |
+레스터 영 | Lester Young |
+@bebop | 재즈 | 비밥 | 1940년대– | Bebop
+찰리 파커 | Charlie Parker |
+디지 길레스피 | Dizzy Gillespie |
+델로니어스 몽크 | Thelonious Monk |
+버드 파월 | Bud Powell |
+오스카 피터슨 | Oscar Peterson | Oscar Peterson Trio
+레이 브라운 | Ray Brown (musician) | Ray Brown;Ray Brown Trio
+@cool | 재즈 | 쿨 재즈 | 1940년대 말– | Cool jazz
+마일스 데이비스 | Miles Davis | Miles Davis Quintet
+쳇 베이커 | Chet Baker |
+데이브 브루벡 | Dave Brubeck | The Dave Brubeck Quartet;Dave Brubeck Quartet
+스탄 게츠 | Stan Getz | 스탄 겟츠
+빌 에번스 | Bill Evans | Bill Evans Trio;빌 에반스
+제리 멀리건 | Gerry Mulligan |
+@hardbop | 재즈 | 하드 밥 | 1950년대– | Hard bop
+아트 블레이키 | Art Blakey | Art Blakey & The Jazz Messengers;The Jazz Messengers
+호러스 실버 | Horace Silver |
+캐넌볼 애덜리 | Cannonball Adderley |
+소니 롤린스 | Sonny Rollins |
+케니 드루 | Kenny Drew | The Kenny Drew Trio;Kenny Drew Trio
+웨스 몽고메리 | Wes Montgomery |
+@modal | 재즈 | 모달 재즈 | 1950년대 말– | Modal jazz
+마일스 데이비스 | Miles Davis | Miles Davis Quintet
+존 콜트레인 | John Coltrane | John Coltrane Quartet
+허비 행콕 | Herbie Hancock |
+매코이 타이너 | McCoy Tyner |
+웨인 쇼터 | Wayne Shorter |
+@free | 재즈 | 프리 재즈 | 1950년대 말– | Free jazz
+오넷 콜먼 | Ornette Coleman |
+세실 테일러 | Cecil Taylor |
+존 콜트레인 | John Coltrane | John Coltrane Quartet
+앨버트 아일러 | Albert Ayler |
+@bossanova | 재즈 | 보사노바 | 1950년대 말– | Bossa nova
+안토니우 카를루스 조빙 | Antônio Carlos Jobim | Tom Jobim
+주앙 지우베르투 | João Gilberto |
+아스트루드 지우베르투 | Astrud Gilberto |
+스탄 게츠 | Stan Getz | 스탄 겟츠
+세르지우 멘지스 | Sérgio Mendes |
+@fusion | 재즈 | 퓨전 재즈 | 1960년대 말– | Jazz fusion
+웨더 리포트 | Weather Report |
+칙 코리아 | Chick Corea |
+팻 메시니 | Pat Metheny | Pat Metheny Group
+알 디 메올라 | Al Di Meola |
+허비 행콕 | Herbie Hancock |
+티스퀘어 | T-Square (band) | T-SQUARE;The Square
+카시오페아 | Casiopea |
+@smooth | 재즈 | 스무드 재즈 | 1970년대– | Smooth jazz
+케니 지 | Kenny G |
+척 맨지오니 | Chuck Mangione |
+조지 벤슨 | George Benson |
+데이브 코즈 | Dave Koz |
+얼 클루 | Earl Klugh |
+리처드 엘리엇 | Richard Elliot |
+데이비드 샌본 | David Sanborn |
+@vocaljazz | 재즈 | 재즈 보컬 | 1920년대– | Vocal jazz
+엘라 피츠제럴드 | Ella Fitzgerald |
+빌리 홀리데이 | Billie Holiday |
+세라 본 | Sarah Vaughan |
+니나 시몬 | Nina Simone |
+맨해튼 트랜스퍼 | The Manhattan Transfer | Manhattan Transfer
+다이애나 크롤 | Diana Krall |
+노라 존스 | Norah Jones |
+나윤선 | ko:나윤선 | Youn Sun Nah
+사마라 조이 | Samara Joy |
+@tradpop | 팝 | 트래디셔널 팝 | 1930년대– | Traditional pop
+프랭크 시나트라 | Frank Sinatra |
+냇 킹 콜 | Nat King Cole |
+빙 크로즈비 | Bing Crosby |
+토니 베넷 | Tony Bennett |
+앤디 윌리엄스 | Andy Williams |
+바브라 스트라이샌드 | Barbra Streisand |
+에디트 피아프 | Édith Piaf |
+@country | 팝 | 컨트리 | 1920년대– | Country music
+조니 캐시 | Johnny Cash |
+돌리 파튼 | Dolly Parton |
+존 덴버 | John Denver |
+샤니아 트웨인 | Shania Twain |
+페이스 힐 | Faith Hill |
+앨리슨 크라우스 | Alison Krauss | Alison Krauss & Union Station
+테일러 스위프트 | Taylor Swift |
+@folk | 팝 | 포크 | 1940년대– | Contemporary folk music
+밥 딜런 | Bob Dylan |
+조앤 바에즈 | Joan Baez |
+사이먼 앤드 가펑클 | Simon & Garfunkel | Simon and Garfunkel
+조니 미첼 | Joni Mitchell |
+제임스 테일러 | James Taylor |
+레너드 코언 | Leonard Cohen |
+에바 캐시디 | Eva Cassidy |
+@soul | 팝 | 소울 | 1950년대 말– | Soul music
+레이 찰스 | Ray Charles |
+어리사 프랭클린 | Aretha Franklin |
+샘 쿡 | Sam Cooke |
+오티스 레딩 | Otis Redding |
+마빈 게이 | Marvin Gaye |
+스티비 원더 | Stevie Wonder |
+@funk | 팝 | 펑크(Funk) | 1960년대– | Funk
+제임스 브라운 | James Brown |
+슬라이 앤드 더 패밀리 스톤 | Sly and the Family Stone | Sly & The Family Stone
+어스 윈드 앤드 파이어 | Earth, Wind & Fire | Earth Wind & Fire
+프린스 | Prince (musician) | Prince;Prince & The Revolution
+@disco | 팝 | 디스코 | 1970년대– | Disco
+비 지스 | Bee Gees | The Bee Gees
+도나 서머 | Donna Summer |
+아바 | ABBA |
+글로리아 게이너 | Gloria Gaynor |
+보니 엠 | Boney M. | Boney M
+@softrock | 팝 | 소프트 록 | 1960년대 말– | Soft rock
+카펜터스 | The Carpenters | Carpenters
+브레드 | Bread (band) | Bread
+에어 서플라이 | Air Supply |
+시카고 | Chicago (band) | Chicago
+엘튼 존 | Elton John |
+빌리 조엘 | Billy Joel |
+필 콜린스 | Phil Collins |
+마이클 런스 투 록 | Michael Learns to Rock |
+리처드 막스 | Richard Marx |
+@synthpop | 팝 | 신스팝 | 1970년대 말– | Synth-pop
+디페시 모드 | Depeche Mode |
+펫 숍 보이스 | Pet Shop Boys |
+유리드믹스 | Eurythmics |
+듀란 듀란 | Duran Duran |
+아하 | A-ha |
+록시트 | Roxette |
+@dancepop | 팝 | 댄스 팝 | 1980년대– | Dance-pop
+마이클 잭슨 | Michael Jackson |
+마돈나 | Madonna | Madonna (entertainer)
+재닛 잭슨 | Janet Jackson |
+에이스 오브 베이스 | Ace of Base |
+카일리 미노그 | Kylie Minogue |
+레이디 가가 | Lady Gaga |
+리아나 | Rihanna |
+브루노 마스 | Bruno Mars |
+@rnb | 팝 | 컨템퍼러리 R&B | 1980년대– | Contemporary R&B
+휘트니 휴스턴 | Whitney Houston |
+머라이어 케리 | Mariah Carey |
+보이즈 투 맨 | Boyz II Men |
+티엘씨 | TLC (group) | TLC
+비욘세 | Beyoncé |
+얼리샤 키스 | Alicia Keys |
+어셔 | Usher (musician) | Usher
+존 레전드 | John Legend |
+샘 스미스 | Sam Smith |
+@popballad | 팝 | 팝 발라드 | 1970년대– | Sentimental ballad
+셀린 디옹 | Celine Dion | Céline Dion
+라이어널 리치 | Lionel Richie |
+마이클 볼튼 | Michael Bolton |
+조지 마이클 | George Michael |
+브라이언 애덤스 | Bryan Adams |
+웨스트라이프 | Westlife |
+아델 | Adele |
+@hiphop | 팝 | 힙합 | 1970년대– | Hip-hop
+런 디엠시 | Run-DMC |
+투팍 샤커 | Tupac Shakur | 2Pac
+노토리어스 비아이지 | The Notorious B.I.G. | Notorious B.I.G.
+제이지 | Jay-Z |
+에미넴 | Eminem |
+카녜 웨스트 | Kanye West |
+드레이크 | Drake (musician) | Drake
+로린 힐 | Lauryn Hill | Ms. Lauryn Hill
+누자베스 | Nujabes |
+@teenpop | 팝 | 틴 팝 | 1990년대– | Teen pop
+백스트리트 보이스 | Backstreet Boys |
+엔싱크 | NSYNC | *NSYNC;'N Sync
+스파이스 걸스 | Spice Girls |
+브리트니 스피어스 | Britney Spears |
+크리스티나 아길레라 | Christina Aguilera |
+에이브릴 라빈 | Avril Lavigne |
+저스틴 비버 | Justin Bieber |
+아리아나 그란데 | Ariana Grande |
+@latinpop | 팝 | 라틴 팝 | 1960년대– | Latin pop
+글로리아 에스테판 | Gloria Estefan |
+리키 마틴 | Ricky Martin |
+샤키라 | Shakira |
+엔리케 이글레시아스 | Enrique Iglesias |
+제니퍼 로페즈 | Jennifer Lopez |
+@edm | 팝 | 일렉트로닉 댄스 뮤직 | 1980년대– | Electronic dance music
+다프트 펑크 | Daft Punk |
+케미컬 브라더스 | The Chemical Brothers | Chemical Brothers
+로버트 마일스 | Robert Miles |
+데이비드 게타 | David Guetta |
+아비치 | Avicii |
+체인스모커스 | The Chainsmokers | Chainsmokers
+@rocknroll | 록 | 로큰롤 | 1950년대– | Rock and roll
+엘비스 프레슬리 | Elvis Presley |
+척 베리 | Chuck Berry |
+리틀 리처드 | Little Richard |
+버디 홀리 | Buddy Holly |
+제리 리 루이스 | Jerry Lee Lewis |
+@blues | 록 | 블루스 | 19세기 말– | Blues
+로버트 존슨 | Robert Johnson | Robert Johnson (blues)
+머디 워터스 | Muddy Waters |
+비비 킹 | B.B. King | B. B. King
+에릭 클랩턴 | Eric Clapton |
+게리 무어 | Gary Moore |
+스티비 레이 본 | Stevie Ray Vaughan |
+@classicrock | 록 | 팝 록 | 1960년대– | Pop rock
+비틀즈 | The Beatles | Beatles
+롤링 스톤스 | The Rolling Stones | Rolling Stones
+비치 보이스 | The Beach Boys | Beach Boys
+플리트우드 맥 | Fleetwood Mac |
+이글스 | Eagles (band) | Eagles;The Eagles
+데이비드 보위 | David Bowie |
+폴리스 | The Police | Police
+유투 | U2 |
+마룬 파이브 | Maroon 5 |
+이매진 드래곤스 | Imagine Dragons |
+@hardrock | 록 | 하드 록 | 1960년대 말– | Hard rock
+레드 제플린 | Led Zeppelin |
+딥 퍼플 | Deep Purple |
+퀸 | Queen (band) | Queen
+에어로스미스 | Aerosmith |
+AC/DC | AC/DC | ACDC
+밴 헤일런 | Van Halen |
+본 조비 | Bon Jovi |
+건스 앤 로지스 | Guns N' Roses | Guns N’ Roses
+스콜피언스 | Scorpions (band) | Scorpions
+@progrock | 록 | 프로그레시브 록 | 1960년대 말– | Progressive rock
+핑크 플로이드 | Pink Floyd |
+킹 크림슨 | King Crimson |
+예스 | Yes (band) | Yes
+제네시스 | Genesis (band) | Genesis
+제스로 툴 | Jethro Tull (band) | Jethro Tull
+마이크 올드필드 | Mike Oldfield |
+앨런 파슨스 프로젝트 | The Alan Parsons Project | Alan Parsons Project
+드림 시어터 | Dream Theater |
+@metal | 록 | 헤비 메탈 | 1960년대 말– | Heavy metal music
+블랙 사바스 | Black Sabbath |
+오지 오스본 | Ozzy Osbourne |
+아이언 메이든 | Iron Maiden |
+메탈리카 | Metallica |
+머틀리 크루 | Mötley Crüe |
+잉베이 말름스틴 | Yngwie Malmsteen |
+엑스 재팬 | X Japan | X
+@punk | 록 | 펑크 록(Punk) | 1970년대– | Punk rock
+라몬스 | Ramones | The Ramones
+섹스 피스톨스 | Sex Pistols | The Sex Pistols
+클래시 | The Clash | Clash
+블론디 | Blondie (band) | Blondie
+그린 데이 | Green Day |
+@alternative | 록 | 얼터너티브 록 | 1980년대– | Alternative rock
+벨벳 언더그라운드 | The Velvet Underground | Velvet Underground
+너바나 | Nirvana (band) | Nirvana
+펄 잼 | Pearl Jam |
+알이엠 | R.E.M. | REM
+라디오헤드 | Radiohead |
+제프 버클리 | Jeff Buckley |
+콜드플레이 | Coldplay |
+뮤즈 | Muse (band) | Muse
+린킨 파크 | Linkin Park |
+@britpop | 록 | 브릿팝 | 1990년대 | Britpop
+오아시스 | Oasis (band) | Oasis
+블러 | Blur (band) | Blur
+스웨이드 | Suede (band) | Suede
+펄프 | Pulp (band) | Pulp
+버브 | The Verve | Verve
+@trot | 한국 대중음악 | 트로트 | 1930년대– | Trot (music)
+이미자 | ko:이미자 |
+남진 | ko:남진 (가수) |
+나훈아 | ko:나훈아 |
+주현미 | ko:주현미 |
+장윤정 | ko:장윤정 |
+임영웅 | ko:임영웅 |
+@krock | 한국 대중음악 | 한국 록 | 1960년대– | Korean rock
+신중현 | ko:신중현 |
+산울림 | ko:산울림 |
+들국화 | ko:들국화 (밴드) |
+부활 | ko:부활 (밴드) |
+신해철 | ko:신해철 | N.EX.T;넥스트
+자우림 | ko:자우림 | Jaurim
+넬 | ko:넬 (밴드) | NELL
+와이비 | ko:YB (밴드) | YB;윤도현 밴드;윤도현밴드
+국카스텐 | ko:국카스텐 | Guckkasten
+버스커 버스커 | ko:버스커 버스커 | Busker Busker
+잔나비 | ko:잔나비 (밴드) | JANNABI
+@kballad | 한국 대중음악 | 발라드 | 1980년대– | Korean ballad
+유재하 | ko:유재하 |
+이문세 | ko:이문세 |
+이선희 | ko:이선희 |
+변진섭 | ko:변진섭 |
+신승훈 | ko:신승훈 | Shin Seung Hun
+이승환 | ko:이승환 | Lee Seung Hwan
+이승철 | ko:이승철 | Lee Seung Chul
+이소라 | ko:이소라 (가수) | Lee So Ra
+김동률 | ko:김동률 | Kim Dong Ryul
+조성모 | ko:조성모 | Jo Sung Mo
+박효신 | ko:박효신 | Park Hyo Shin
+성시경 | ko:성시경 | Sung Si Kyung
+김범수 | ko:김범수 (가수) | Kim Bum Soo
+@kfolk | 한국 대중음악 | 포크 | 1970년대– | ko:포크 음악
+김민기 | ko:김민기 (가수) |
+양희은 | ko:양희은 |
+송창식 | ko:송창식 (가수) |
+조동진 | ko:조동진 |
+어떤날 | ko:어떤날 |
+시인과 촌장 | ko:시인과 촌장 |
+김광석 | ko:김광석 | Kim Kwang Seok
+안치환 | ko:안치환 |
+@khiphop | 한국 대중음악 | 한국 힙합 | 1990년대– | Korean hip-hop
+듀스 | ko:듀스 (음악 그룹) | DEUX
+드렁큰 타이거 | ko:드렁큰 타이거 | Drunken Tiger
+에픽하이 | ko:에픽하이 | Epik High
+다이나믹 듀오 | ko:다이나믹 듀오 | Dynamic Duo
+박재범 | ko:박재범 | Jay Park
+@kpop | 한국 대중음악 | 케이팝 | 1990년대– | K-pop
+서태지와 아이들 | ko:서태지와 아이들 | Seo Taiji and Boys
+김건모 | ko:김건모 | Kim Gun Mo
+H.O.T. | ko:H.O.T. | HOT
+보아 | ko:보아 | BoA
+빅뱅 | ko:빅뱅 (음악 그룹) | BIGBANG
+소녀시대 | ko:소녀시대 | Girls' Generation
+아이유 | ko:아이유 | IU
+방탄소년단 | ko:방탄소년단 | BTS
+태연 | ko:태연 | TAEYEON
+블랙핑크 | ko:블랙핑크 | BLACKPINK
+스트레이 키즈 | ko:스트레이 키즈 | Stray Kids
+@newage | 그 밖의 갈래 | 뉴에이지 | 1960년대– | New-age music
+조지 윈스턴 | George Winston |
+야니 | Yanni |
+엔야 | Enya |
+데이비드 란츠 | David Lanz | Lanz David
+케빈 컨 | Kevin Kern (musician) | Kevin Kern
+짐 브릭먼 | Jim Brickman |
+앙드레 가뇽 | André Gagnon |
+수잔 치아니 | Suzanne Ciani |
+유키 구라모토 | ko:구라모토 유키 | Yuhki Kuramoto;유키 쿠라모토
+이루마 | ko:이루마 | Yiruma
+@crossover | 그 밖의 갈래 | 크로스오버 | 1970년대– | Classical crossover
+안드레아 보첼리 | Andrea Bocelli |
+세라 브라이트먼 | Sarah Brightman |
+피아노 가이스 | The Piano Guys | Piano Guys
+바네사 메이 | Vanessa-Mae |
+조시 그로번 | Josh Groban |
+일 디보 | Il Divo |
+포르테 디 콰트로 | ko:포르테 디 콰트로 | Forte Di Quattro
+포레스텔라 | ko:포레스텔라 | Forestella
+@filmscore | 그 밖의 갈래 | 영화 음악 | 1930년대– | Film score
+엔니오 모리코네 | Ennio Morricone |
+존 윌리엄스 | John Williams |
+존 배리 | John Barry (composer) | John Barry
+한스 치머 | Hans Zimmer | 한스 짐머
+제임스 호너 | James Horner |
+토머스 뉴먼 | Thomas Newman |
+앨런 멩컨 | Alan Menken |
+히사이시 조 | Joe Hisaishi | Hisaishi Joe;久石譲
+알렉상드르 데스플라 | Alexandre Desplat |
+@jpop | 그 밖의 갈래 | 제이팝 | 1990년대– | J-pop
+자드 | Zard | ZARD
+우타다 히카루 | Hikaru Utada | Utada Hikaru;Utada
+아무로 나미에 | Namie Amuro |
+미스터 칠드런 | Mr. Children |
+래드윔프스 | Radwimps | RADWIMPS
+요네즈 켄시 | Kenshi Yonezu |
+@ccm | 그 밖의 갈래 | 현대 기독교 음악 | 1960년대– | Contemporary Christian music
+에이미 그랜트 | Amy Grant |
+마이클 더블유 스미스 | Michael W. Smith |
+스티븐 커티스 채프먼 | Steven Curtis Chapman |
+캐스팅 크라운스 | Casting Crowns |
+크리스 톰린 | Chris Tomlin |
+힐송 워십 | Hillsong Worship | Hillsong
+힐송 유나이티드 | Hillsong United |
+돈 모엔 | Don Moen |
+예수전도단 | ko:예수전도단 |

@@ -1,6 +1,6 @@
 # 소리서재 (SoriSeojae)
 
-PC와 NAS 폴더에 모아 둔 음악을 앨범과 아티스트로 정리하고, 좋은 음질로 끊김 없이 들려주는 윈도우용 음악 플레이어입니다. 클래식 작품 안내와 인터넷 라디오가 들어 있고, 휴대폰 브라우저로 조작하거나 휴대폰에서 들을 수도 있습니다.
+PC와 NAS 폴더에 모아 둔 음악을 앨범과 아티스트로 정리하고, 좋은 음질로 끊김 없이 들려주는 윈도우용 음악 플레이어입니다. 클래식과 대중음악 안내, 인터넷 라디오가 들어 있고, 휴대폰 브라우저로 조작하거나 휴대폰에서 들을 수도 있습니다.
 
 음악 파일은 읽기만 하고 고치지 않습니다.
 
@@ -22,6 +22,10 @@ PC와 NAS 폴더에 모아 둔 음악을 앨범과 아티스트로 정리하고,
 **유럽 클래식**
 - 시대, 작곡가, 작품별로 소개를 읽고, 가진 음반 가운데 그 작품만 골라 듣습니다.
 - 다른 화면에서 클래식 곡을 누르면 그 작품으로 갑니다.
+
+**대중음악과 가수 소개**
+- 재즈, 팝, 록, 한국 대중음악의 갈래 46개를 소개하고, 갈래를 대표하는 가수와 가진 앨범을 함께 보여 줍니다.
+- 아티스트 화면에서 가수의 소개를 읽습니다. 위키백과의 글을 받아 오므로 처음 볼 때는 인터넷이 필요합니다.
 
 **라디오**
 - 인터넷 라디오를 듣습니다. 일부 방송은 하루 편성표도 봅니다. 목록에 없는 방송은 주소를 직접 넣습니다.
@@ -58,7 +62,10 @@ SACD ISO와 압축된 DFF(DST)는 재생하지 않습니다. ALAC, AIFF, Opus는
 | `library.db` | 곡 정보, 즐겨찾기, 재생목록, 재생 기록, 대기열 |
 | `settings.json` | 설정 |
 | `art\` | 줄인 앨범 표지 |
+| `bios.json` | 위키백과에서 받은 가수 소개 |
 | `log.txt` | 문제가 생겼을 때의 기록 |
+
+가수의 화면을 열면 그 가수의 이름을 위키백과에 보내 소개를 찾습니다. 받은 글은 저장해 두고 90일 동안 다시 묻지 않습니다. 원하지 않으면 설정의 "가수 소개를 위키백과에서 받아 보이기"를 끄세요.
 
 휴대폰 연결은 처음에 꺼져 있습니다. 켜면 집 안의 주소에서 온, 등록된 휴대폰의 요청만 받습니다. 암호화하지 않는 http를 쓰므로 여럿이 쓰는 와이파이에서는 꺼 두세요.
 
@@ -89,11 +96,12 @@ powershell -ExecutionPolicy Bypass -File tools/publish.ps1
 
 | 위치 | 내용 |
 |---|---|
-| `src/Music.Core` | 화면과 무관한 기능: 라이브러리, 재생, 클래식, 라디오, 네트워크 |
+| `src/Music.Core` | 화면과 무관한 기능: 라이브러리, 재생, 클래식, 대중음악, 라디오, 네트워크 |
 | `src/Music.App` | WPF 화면과 화면의 상태 |
 | `tests/Music.Tests` | 자동 테스트 (xUnit v3) |
 | `tools/PlayTest`, `tools/PerfTest` | 재생 엔진과 성능을 확인하는 도구 |
 | `tools/Classical` | 클래식 안내 자료를 만드는 스크립트 |
+| `tools/Popular` | 대중음악 안내 자료를 만드는 스크립트 |
 | `tools/Radio` | 라디오 방송 목록과 그것을 만드는 스크립트 |
 | `spikes/Stage0` | 초기 기술 시험 (보관용) |
 
@@ -104,5 +112,5 @@ powershell -ExecutionPolicy Bypass -File tools/publish.ps1
 이 저장소의 코드는 [MIT 라이선스](LICENSE)를 따릅니다. 누구나 쓰고 고치고 배포할 수 있습니다. 아래의 것에는 각자의 조건이 따로 있습니다.
 
 - 함께 쓰는 오픈소스는 [오픈소스 고지.txt](tools/publish/오픈소스%20고지.txt)에 적었습니다.
-- 유럽 클래식의 설명 글은 위키백과에서 발췌하거나 번역한 것으로, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.ko)을 따릅니다. 글마다 화면에 원래 문서의 주소가 나옵니다. 저장소에서는 `src/Music.Core/Classical/classical.json`과 `tools/Classical/translations.txt`입니다.
+- 유럽 클래식과 대중음악의 설명 글은 위키백과에서 발췌하거나 번역한 것으로, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.ko)을 따릅니다. 글마다 화면에 원래 문서의 주소가 나옵니다. 저장소에서는 `src/Music.Core/Classical/classical.json`, `src/Music.Core/Popular/popular.json`, `tools/Classical/translations.txt`, `tools/Popular/translations.txt`입니다. 가수의 소개는 저장소에 없고, 볼 때 위키백과에서 받습니다.
 - 라디오 방송 목록은 퍼블릭 도메인인 [Radio Browser](https://www.radio-browser.info)에서 골랐습니다. 방송의 저작권은 각 방송국에 있습니다.

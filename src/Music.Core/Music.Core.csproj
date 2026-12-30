@@ -13,6 +13,7 @@
     <EmbeddedResource Include="Network\phone.html" LogicalName="phone.html" />
     <EmbeddedResource Include="Network\phone.png" LogicalName="phone.png" />
     <EmbeddedResource Include="Classical\classical.json" LogicalName="classical.json" />
+    <EmbeddedResource Include="Popular\popular.json" LogicalName="popular.json" />
     <!-- 방송 목록. tools/Radio/build.py 로 만든다. -->
     <EmbeddedResource Include="..\..\tools\Radio\stations.json" LogicalName="stations.json" />
     <!-- NAudio.Wasapi 22.0.0 은 옛 2.x 계열이므로 올리지 않는다. -->

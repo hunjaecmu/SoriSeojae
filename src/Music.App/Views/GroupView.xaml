@@ -15,7 +15,10 @@
       </StackPanel>
       <TextBlock Text="{Binding Selected.Name}" Style="{StaticResource PageTitle}" FontSize="22" VerticalAlignment="Center" />
     </DockPanel>
-    <v:AlbumGrid Grid.Row="1" Grid.Column="1" ItemsSource="{Binding Albums}" Padding="16,0,20,16" AutomationProperties.Name="고른 것의 앨범" />
+    <DockPanel Grid.Row="1" Grid.Column="1">
+      <ScrollViewer DockPanel.Dock="Top" MaxHeight="300" VerticalScrollBarVisibility="Auto" Focusable="False" Padding="24,0,20,0"><v:BioPanel DataContext="{Binding Bio}" Margin="0,0,0,12" /></ScrollViewer>
+      <v:AlbumGrid ItemsSource="{Binding Albums}" Padding="16,0,20,16" AutomationProperties.Name="고른 것의 앨범" />
+    </DockPanel>
     <TextBlock Text="보여 줄 것이 없습니다." Style="{StaticResource Dim}" FontSize="15" TextWrapping="Wrap" TextAlignment="Center" Margin="32,0" HorizontalAlignment="Center" VerticalAlignment="Center" Grid.Row="1" Grid.ColumnSpan="2" Visibility="{Binding Items.Count, Converter={StaticResource Shown}, ConverterParameter=not}" />
   </Grid>
 </UserControl>

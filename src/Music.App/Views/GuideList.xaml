@@ -1,0 +1,62 @@
+<ListBox x:Class="Music.App.Views.GuideList" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:v="clr-namespace:Music.App.Views" xmlns:m="clr-namespace:Music.App.Models"
+         Style="{StaticResource PlainList}" Padding="20,0,4,16" TextSearch.TextPath="Find" PreviewKeyDown="Move">
+  <!-- 유럽 클래식과 대중음악의 왼쪽 목록. 고른 줄 아래에 작품이나 가수가 펼쳐진다. 시대나 묶음을 누르면 접히고 펴진다. 그 줄과 칸을 돌려 쓰므로 글자색을 물려받지 않고 직접 정한다. -->
+  <ListBox.Resources>
+    <Style x:Key="Row" TargetType="ListBoxItem" BasedOn="{StaticResource NamedItem}">
+      <Style.Triggers><DataTrigger Binding="{Binding Under.Open}" Value="False"><Setter Property="Visibility" Value="Collapsed" /></DataTrigger></Style.Triggers>
+    </Style>
+    <!-- 시대 줄은 고를 수 없고, 안의 단추만 누를 수 있다. -->
+    <Style x:Key="Era" TargetType="ListBoxItem">
+      <Setter Property="Focusable" Value="False" />
+      <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ListBoxItem"><ContentPresenter /></ControlTemplate></Setter.Value></Setter>
+    </Style>
+    <DataTemplate DataType="{x:Type m:EraRow}">
+      <ToggleButton IsChecked="{Binding Open}" HorizontalAlignment="Stretch" Margin="0,10,0,0" Cursor="Hand" FocusVisualStyle="{DynamicResource DefaultControlFocusVisualStyle}" AutomationProperties.Name="{Binding Name}">
+        <ToggleButton.Template>
+          <ControlTemplate TargetType="ToggleButton">
+            <Border x:Name="back" Background="Transparent" CornerRadius="4" Padding="12,6">
+              <DockPanel>
+                <TextBlock x:Name="arrow" DockPanel.Dock="Right" Text="&#xE76C;" FontFamily="{StaticResource Icons}" FontSize="10" Foreground="{DynamicResource TextFillColorSecondaryBrush}" VerticalAlignment="Center" />
+                <TextBlock Text="{Binding Name}" Style="{StaticResource Dim}" FontSize="12" FontWeight="SemiBold" />
+              </DockPanel>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsChecked" Value="True"><Setter TargetName="arrow" Property="Text" Value="&#xE70D;" /></Trigger>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="back" Property="Background" Value="{DynamicResource SubtleFillColorSecondaryBrush}" /></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </ToggleButton.Template>
+      </ToggleButton>
+    </DataTemplate>
+    <DataTemplate DataType="{x:Type m:ComposerRow}">
+      <DockPanel x:Name="row" Margin="12,8">
+        <TextBlock DockPanel.Dock="Right" Text="{Binding Life}" Style="{StaticResource Dim}" FontSize="12" Margin="8,0,0,0" VerticalAlignment="Center" />
+        <TextBlock Text="{Binding Name}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextFillColorPrimaryBrush}" ToolTip="{Binding Name}" />
+      </DockPanel>
+      <DataTemplate.Triggers><DataTrigger Binding="{Binding Owned}" Value="False"><Setter TargetName="row" Property="Opacity" Value="0.5" /></DataTrigger></DataTemplate.Triggers>
+    </DataTemplate>
+    <DataTemplate DataType="{x:Type m:WorkRow}">
+      <Grid x:Name="row" Margin="16,6,12,6">
+        <Grid.ColumnDefinitions><ColumnDefinition Width="40" /><ColumnDefinition /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+        <TextBlock Text="{Binding Year}" Style="{StaticResource Dim}" FontSize="12" Margin="0,2,0,0" />
+        <TextBlock Grid.Column="1" Text="{Binding Name}" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
+        <TextBlock x:Name="count" Grid.Column="2" Text="{Binding Albums}" Style="{StaticResource Dim}" FontSize="12" Margin="8,2,0,0" ToolTip="이 작품이 든 앨범 수" />
+      </Grid>
+      <DataTemplate.Triggers><DataTrigger Binding="{Binding Owned}" Value="False"><Setter TargetName="row" Property="Opacity" Value="0.5" /><Setter TargetName="count" Property="Visibility" Value="Collapsed" /></DataTrigger></DataTemplate.Triggers>
+    </DataTemplate>
+    <DataTemplate DataType="{x:Type m:GenreRow}">
+      <DockPanel x:Name="row" Margin="12,8">
+        <TextBlock DockPanel.Dock="Right" Text="{Binding Years}" Style="{StaticResource Dim}" FontSize="12" Margin="8,0,0,0" VerticalAlignment="Center" />
+        <TextBlock Text="{Binding Name}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextFillColorPrimaryBrush}" ToolTip="{Binding Name}" />
+      </DockPanel>
+      <DataTemplate.Triggers><DataTrigger Binding="{Binding Owned}" Value="False"><Setter TargetName="row" Property="Opacity" Value="0.5" /></DataTrigger></DataTemplate.Triggers>
+    </DataTemplate>
+    <DataTemplate DataType="{x:Type m:ArtistRow}">
+      <DockPanel x:Name="row" Margin="28,6,12,6">
+        <TextBlock x:Name="count" DockPanel.Dock="Right" Text="{Binding Albums}" Style="{StaticResource Dim}" FontSize="12" Margin="8,2,0,0" ToolTip="이 가수가 든 앨범 수" />
+        <TextBlock Text="{Binding Name}" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
+      </DockPanel>
+      <DataTemplate.Triggers><DataTrigger Binding="{Binding Owned}" Value="False"><Setter TargetName="row" Property="Opacity" Value="0.5" /><Setter TargetName="count" Property="Visibility" Value="Collapsed" /></DataTrigger></DataTemplate.Triggers>
+    </DataTemplate>
+  </ListBox.Resources>
+</ListBox>

@@ -7,6 +7,7 @@ using Music.App.Models;
 using Music.App.Views;
 using Music.Core.Library;
 using Music.Core.Playback;
+using Music.Core.Popular;
 using Music.Core.Radio;
 
 namespace Music.Tests;
@@ -38,9 +39,12 @@ public sealed class AppTests : IDisposable
         for (int i = 1; i <= 2; i++) Song($"길/{i}.wav", $"길 {i}", "나얼", "같은 시간", i);
     }
 
+    /// <summary>위키백과 대신 답하는 것. 시험은 인터넷에 묻지 않는다.</summary>
+    Func<string, Task<string>> wiki = _ => Task.FromException<string>(new System.Net.Http.HttpRequestException("시험"));
+
     void Run(Func<AppModel, Task> test, bool addFolder = true) => OnUi(async () =>
     {
-        var app = new AppModel(Data, new Player(outs, renderers: new(_ => Task.FromResult<IReadOnlyCollection<Uri>>(amp == null ? [] : [amp.Location]))), new Autostart(@"Software\MusicTest-없음"), new Schedules(Data, (url, _) => url.Contains("tbs.seoul") ? Task.FromResult(Schedule) : Task.FromException<string>(new IOException()), pause: TimeSpan.Zero)); // 실제 자동 시작 설정을 건드리지 않는다
+        var app = new AppModel(Data, new Player(outs, renderers: new(_ => Task.FromResult<IReadOnlyCollection<Uri>>(amp == null ? [] : [amp.Location]))), new Autostart(@"Software\MusicTest-없음"), new Schedules(Data, (url, _) => url.Contains("tbs.seoul") ? Task.FromResult(Schedule) : Task.FromException<string>(new IOException()), pause: TimeSpan.Zero), new Bios(Data, (url, _) => wiki(url))); // 실제 자동 시작 설정을 건드리지 않는다
         try
         {
             await app.Start();
@@ -125,6 +129,48 @@ public sealed class AppTests : IDisposable
             await page.Remove(page.Stations.Single());
             Assert.Empty(page.Stations);
             Assert.Contains("+ 단추", page.EmptyText);
+        });
+    }
+
+    [Fact]
+    public void 가수의_소개를_보이고_갈래로_간다()
+    {
+        Songs();
+        int asked = 0;
+        var back = new TaskCompletionSource<string>();
+        wiki = url => { asked++; return url.Contains(Uri.EscapeDataString("나얼")) ? back.Task : Task.FromResult(PopularTests.Answer(url, new PopularTests.Doc("ko", "아이유", "가수", "아이유는 가수이다."))); };
+        Run(async app =>
+        {
+            Assert.Equal(0, asked); // 열어 보기 전에는 묻지 않는다
+            await app.OpenArtistCommand.ExecuteAsync("나얼");
+            var first = Assert.IsType<PersonPage>(app.Page).Bio;
+            await Until(() => asked == 1, "물어봄");
+            Assert.Equal("소개를 찾고 있습니다.", first.State);
+            back.SetException(new System.Net.Http.HttpRequestException("끊김"));
+            await Until(() => first.State.StartsWith("소개를 받지 못했습니다"), "알림");
+
+            await app.OpenArtistCommand.ExecuteAsync("아이유");
+            var bio = Assert.IsType<PersonPage>(app.Page).Bio;
+            await Until(() => bio.Note != null, "소개");
+            Assert.Equal(("아이유는 가수이다.", "위키백과 '아이유'의 도입부"), (bio.Note!.Text, bio.Note.Source));
+            await bio.HideCommand.ExecuteAsync(null);
+            Assert.True(bio is { Note: null, Hidden: true });
+            await bio.RestoreCommand.ExecuteAsync(null);
+            Assert.True(bio is { Note: not null, Hidden: false });
+
+            await app.OpenGenreCommand.ExecuteAsync(bio.Genres.Single());
+            Assert.Equal(Section.Popular, app.Section);
+            Assert.Equal("케이팝", Assert.IsType<GenreRow>(app.Popular.Selected).Name);
+            await Until(() => app.Popular.Albums.Count == 1, "앨범");
+            app.BackCommand.Execute(null);
+            Assert.Same(bio, Assert.IsType<PersonPage>(app.Page).Bio);
+
+            app.SettingsPage.Bios = false;
+            int before = asked;
+            await app.OpenArtistCommand.ExecuteAsync("나얼");
+            await Task.Delay(700);
+            Assert.Equal(before, asked);
+            Assert.False(Assert.IsType<PersonPage>(app.Page).Bio.Any);
         });
     }
 
@@ -509,6 +555,7 @@ public sealed class AppTests : IDisposable
     [Fact]
     public void 모든_화면이_오류_없이_그려지고_눌러진다()
     {
+        wiki = url => Task.FromResult(PopularTests.Answer(url, new PopularTests.Doc("ko", "아이유", "가수", "아이유는 가수이다.")));
         Songs();
         Run(async app =>
         {
@@ -642,6 +689,38 @@ public sealed class AppTests : IDisposable
                     await Draw();
                     Assert.Contains(Shown(), x => Equals(x.DataContext, chosen));
                     continue;
+                }
+                if (s == Section.Popular)
+                {
+                    var page = (PopularPage)app.Page;
+                    await Until(() => page.Items.Count > 50, "갈래 목록");
+                    var kpop = page.Items.OfType<GenreRow>().Single(g => g.Genre.Key == "kpop");
+                    page.Selected = kpop;
+                    await Until(() => page.Albums.Count == 1, "갈래의 앨범");
+                    await Draw();
+                    Assert.Contains(All<TextBlock>(), t => t.Text == page.Notes[0].Text);
+                    Assert.Equal(2, All<TextBlock>().SelectMany(t => t.Inlines).OfType<System.Windows.Documents.Hyperlink>().Count());
+                    page.Selected = page.Items.OfType<ArtistRow>().Single(a => a.Name == "아이유");
+                    await Until(() => page.Bio.Note != null && page.Albums.Count == 1, "가수의 소개");
+                    await Draw();
+                    Assert.Contains(All<TextBlock>(), t => t.IsVisible && t.Text == "아이유는 가수이다.");
+                    // 줄을 돌려 쓰면서 묶음의 모양이 남으면 누를 수 없는 줄이 된다.
+                    Assert.All(All<ListBoxItem>().Where(x => x.DataContext is GuideRow), x => Assert.Equal(x.DataContext is not EraRow, x.Focusable));
+                    kpop.Era.Open = false;
+                    await Draw();
+                    Assert.DoesNotContain(All<ListBoxItem>(), x => x.IsVisible && x.DataContext is ArtistRow);
+                    Assert.Equal(["한국 대중음악"], app.Settings.ClosedGenres);
+                    kpop.Era.Open = true;
+                    continue;
+                }
+                if (s == Section.Artists)
+                {
+                    var page = (GroupPage)app.Page;
+                    page.Selected = page.Items.Single(p => p.Name == "아이유");
+                    await Until(() => page.Bio.Note != null, "아티스트의 소개");
+                    await Draw();
+                    Assert.Contains(All<Button>(), x => x.IsVisible && x.Content as string == "케이팝");
+                    Assert.Contains(All<TextBlock>(), t => t.IsVisible && t.Text == "아이유는 가수이다.");
                 }
                 if (s == Section.Tracks) Assert.Equal(5, All<ListBoxItem>().Length);
                 if (s == Section.Folders) Assert.Equal(3, All<TreeViewItem>().Length); // 음악, 길, 꽃

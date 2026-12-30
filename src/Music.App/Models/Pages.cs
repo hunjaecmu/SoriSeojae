@@ -111,9 +111,15 @@ public sealed partial class GroupPage(AppModel app, string title, GroupKind kind
     [ObservableProperty] public partial Person? Selected { get; set; }
     [ObservableProperty] public partial IReadOnlyList<Album> Albums { get; set; } = [];
 
+    /// <summary>고른 사람의 소개. 장르에는 없다.</summary>
+    public Bio Bio { get; } = new(app);
+    /// <summary>화면이 보일 때만 소개를 받는다. 라이브러리를 읽으며 첫 줄을 고를 때마다 묻지 않는다.</summary>
+    public void Tell() { if (kind != GroupKind.Genre && app.Page == this) _ = Bio.Show(Selected?.Name); }
+
     // 화살표 키로 빠르게 지나갈 때 늦게 끝난 조회가 새 결과를 덮지 않게 한다.
     async partial void OnSelectedChanged(Person? value)
     {
+        Tell();
         if (value == null) { Albums = []; return; }
         var albums = await Task.Run(() => app.Library.AlbumsBy(value.Id, kind));
         if (Selected == value) Albums = albums;
@@ -131,11 +137,18 @@ public sealed partial class GroupPage(AppModel app, string title, GroupKind kind
 }
 
 /// <summary>참여한 사람 하나. 곡 아티스트나 작곡가처럼 아티스트 목록에 없는 사람도 연다.</summary>
-public sealed class PersonPage(AppModel app, Person person, IReadOnlyList<Album> albums)
+public sealed class PersonPage
 {
-    public AppModel App => app;
-    public Person Person => person;
-    public IReadOnlyList<Album> Albums => albums;
+    public PersonPage(AppModel app, Person person, IReadOnlyList<Album> albums)
+    {
+        (App, Person, Albums, Bio) = (app, person, albums, new(app));
+        _ = Bio.Show(person.Name);
+    }
+
+    public AppModel App { get; }
+    public Person Person { get; }
+    public IReadOnlyList<Album> Albums { get; }
+    public Bio Bio { get; }
 }
 
 public sealed partial class TracksPage : ObservableObject, IRows, IIndexed
@@ -255,6 +268,8 @@ public sealed partial class SettingsPage(AppModel app) : ObservableObject
     public Theme Theme { get => Choices.Known(app.Settings.Theme); set { app.Settings.Theme = value; app.SaveSettingsSoon(); OnPropertyChanged(); } }
     /// <summary>창을 닫아도 알림 영역에 남아 계속 재생한다.</summary>
     public bool KeepInTray { get => app.Settings.KeepInTray; set { app.Settings.KeepInTray = value; app.SaveSettingsSoon(); OnPropertyChanged(); } }
+
+    public bool Bios { get => app.Settings.Bios; set { app.Settings.Bios = value; app.SaveSettingsSoon(); OnPropertyChanged(); } }
 
     public bool Autostart
     {

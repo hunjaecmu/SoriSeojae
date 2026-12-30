@@ -5,11 +5,12 @@ using Music.Core;
 using Music.Core.Library;
 using Library = Music.Core.Library.Library;
 using Music.Core.Playback;
+using Music.Core.Popular;
 using Music.Core.Radio;
 
 namespace Music.App.Models;
 
-public enum Section { None, Home, Albums, Artists, Tracks, Genres, Composers, Classical, Folders, Favorites, Playlists, History, Queue, Settings, Compilations, Later, Radio }
+public enum Section { None, Home, Albums, Artists, Tracks, Genres, Composers, Classical, Folders, Favorites, Playlists, History, Queue, Settings, Compilations, Later, Radio, Popular }
 
 /// <summary>프로그램 전체의 상태와 화면 이동. 만든 스레드에서만 쓴다.</summary>
 public sealed partial class AppModel : ObservableObject
@@ -22,6 +23,7 @@ public sealed partial class AppModel : ObservableObject
     readonly AlbumsPage albums;
     readonly GroupPage artists, composers, genres;
     readonly ClassicalPage classical;
+    readonly PopularPage popular;
     readonly FoldersPage folders;
     readonly FavoritesPage favorites;
     readonly LaterPage later;
@@ -34,7 +36,7 @@ public sealed partial class AppModel : ObservableObject
     CancellationTokenSource? scanCancel;
     Task scan = Task.CompletedTask;
 
-    public AppModel(string dataFolder, Player? player = null, Autostart? autostart = null, Schedules? schedules = null)
+    public AppModel(string dataFolder, Player? player = null, Autostart? autostart = null, Schedules? schedules = null, Bios? bios = null)
     {
         Autostart = autostart ?? new();
         Dispatcher = Dispatcher.CurrentDispatcher;
@@ -43,6 +45,7 @@ public sealed partial class AppModel : ObservableObject
         Settings = Settings.Load(settingsPath);
         Library = new Library(dataFolder);
         Schedules = schedules ?? new Schedules(DataFolder);
+        Bios = bios ?? new Bios(DataFolder);
         Player = player ?? new Player();
         saving = Timer(1000, SaveSettings);
         searching = Timer(120, RunSearch);
@@ -53,11 +56,12 @@ public sealed partial class AppModel : ObservableObject
         (artists, composers, genres) = (new(this, "아티스트", GroupKind.Person), new(this, "작곡가", GroupKind.Composer), new(this, "장르", GroupKind.Genre));
         home = new(this);
         classical = new(this);
+        popular = new(this);
         later = new(this);
         radio = new(this);
         sections = new()
         {
-            [Section.Home] = home, [Section.Classical] = classical,
+            [Section.Home] = home, [Section.Classical] = classical, [Section.Popular] = popular,
             [Section.Albums] = albums, [Section.Artists] = artists, [Section.Tracks] = tracks, [Section.Genres] = genres, [Section.Composers] = composers, [Section.Folders] = folders, [Section.Radio] = radio,
             [Section.Favorites] = favorites, [Section.Later] = later, [Section.Playlists] = playlists, [Section.History] = history, [Section.Queue] = queue, [Section.Settings] = settingsPage,
         };
@@ -89,6 +93,7 @@ public sealed partial class AppModel : ObservableObject
     public Library Library { get; }
     public Player Player { get; }
     public Settings Settings { get; }
+    public Bios Bios { get; }
     public Autostart Autostart { get; }
     public PlayerModel Bar { get; }
     public PhoneModel Phone { get; }
@@ -110,6 +115,7 @@ public sealed partial class AppModel : ObservableObject
 
     public SettingsPage SettingsPage => settingsPage;
     public ClassicalPage Classical => classical;
+    public PopularPage Popular => popular;
 
     /// <summary>왼쪽 메뉴에서 켜질 항목</summary>
     public Section Section => Of(Page) != Section.None || Page is not (AlbumPage or PersonPage) ? Of(Page) : back.Select(Of).FirstOrDefault(s => s != Section.None);
@@ -231,7 +237,28 @@ public sealed partial class AppModel : ObservableObject
         else if (section == Section.Albums && Page == home && albums.Kind == AlbumKind.Compilations) albums.Kind = AlbumKind.Regular;
         Go(sections[section]);
         if (section == Section.Classical) _ = classical.Load();
+        if (section == Section.Popular) _ = popular.Load();
+        (sections[section] as GroupPage)?.Tell();
         SearchText = "";
+    }
+
+    /// <summary>가수의 소개에 적힌 갈래를 연다.</summary>
+    [RelayCommand]
+    async Task OpenGenre(Genre genre)
+    {
+        object from = Page;
+        await popular.Show(genre);
+        if (Page != from) return;
+        Go(popular);
+        SearchText = "";
+    }
+
+    [RelayCommand]
+    void OpenLink(string url)
+    {
+        if (!url.StartsWith("https://", StringComparison.Ordinal)) return;
+        try { System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(url) { UseShellExecute = true })?.Dispose(); }
+        catch (Exception e) when (e is System.ComponentModel.Win32Exception or InvalidOperationException) { Notify("브라우저를 열지 못했습니다", e); }
     }
 
     /// <summary>유럽 클래식에 든 곡이면 그 작품을 연다. 보던 화면은 뒤로 가기로 돌아간다.</summary>
@@ -427,6 +454,6 @@ public sealed partial class AppModel : ObservableObject
         queue.Refresh(true);
         Bar.Refresh();
         OnPropertyChanged(nameof(EmptyText));
-        await Task.WhenAll(classical.Refresh(), home.Refresh(), albums.Refresh(), tracks.Refresh(), LoadPersonal());
+        await Task.WhenAll(classical.Refresh(), popular.Refresh(), home.Refresh(), albums.Refresh(), tracks.Refresh(), LoadPersonal());
     }
 }

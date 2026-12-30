@@ -1,0 +1,27 @@
+<UserControl x:Class="Music.App.Views.PopularView" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:v="clr-namespace:Music.App.Views" xmlns:m="clr-namespace:Music.App.Models">
+  <Grid>
+    <Grid.ColumnDefinitions><ColumnDefinition Width="3*" MinWidth="220" MaxWidth="320" /><ColumnDefinition Width="8*" /></Grid.ColumnDefinitions>
+    <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition /></Grid.RowDefinitions>
+    <TextBlock Text="대중음악" Style="{StaticResource PageTitle}" Margin="32,8,0,14" />
+    <v:GuideList x:Name="list" Grid.Row="1" ItemsSource="{Binding Items}" SelectedItem="{Binding Selected}" AutomationProperties.Name="갈래와 가수" />
+
+    <!-- 넓으면 설명과 앨범을 나란히, 좁으면 위아래로 놓는다. -->
+    <v:Halves Grid.Column="1" Grid.RowSpan="2" Margin="20,8,20,0">
+      <ScrollViewer x:Name="text" VerticalScrollBarVisibility="Auto" Focusable="True" FocusVisualStyle="{DynamicResource DefaultControlFocusVisualStyle}" AutomationProperties.Name="설명">
+        <StackPanel Margin="4,0,20,20">
+          <ItemsControl ItemsSource="{Binding Notes}" ItemTemplate="{StaticResource NoteTemplate}" Focusable="False" />
+          <StackPanel Visibility="{Binding Bio.Name, Converter={StaticResource Shown}}">
+            <TextBlock Text="가수" Style="{StaticResource Dim}" FontSize="12" />
+            <TextBlock Text="{Binding Selected.Name}" FontSize="20" FontWeight="SemiBold" TextWrapping="Wrap" Margin="0,2,0,10" />
+            <v:BioPanel DataContext="{Binding Bio}" Whole="True" />
+          </StackPanel>
+          <TextBlock Text="{Binding Off}" Style="{StaticResource Dim}" TextWrapping="Wrap" Visibility="{Binding Off, Converter={StaticResource Shown}}" />
+        </StackPanel>
+      </ScrollViewer>
+      <Grid>
+        <v:AlbumGrid ItemsSource="{Binding Albums}" Padding="0,0,0,16" AutomationProperties.Name="앨범" />
+        <TextBlock Text="{Binding Empty}" Style="{StaticResource Dim}" FontSize="15" TextWrapping="Wrap" TextAlignment="Center" HorizontalAlignment="Center" VerticalAlignment="Center" />
+      </Grid>
+    </v:Halves>
+  </Grid>
+</UserControl>

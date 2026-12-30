@@ -1,6 +1,5 @@
 using System.Collections.ObjectModel;
 using System.ComponentModel;
-using System.Diagnostics;
 using System.Windows.Data;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
@@ -9,14 +8,16 @@ using Music.Core.Library;
 
 namespace Music.App.Models;
 
-/// <summary>왼쪽 목록의 한 줄: 시대, 작곡가, 작품</summary>
-public abstract record ClassicalRow(string Name)
+/// <summary>왼쪽 목록의 한 줄. 유럽 클래식은 시대, 작곡가, 작품이고 대중음악은 묶음, 갈래, 가수이다.</summary>
+public abstract record GuideRow(string Name)
 {
     /// <summary>글자를 쳐서 찾을 때 볼 이름</summary>
     public virtual string Find => Name;
+    /// <summary>이 줄이 든 시대나 묶음. 접혀 있으면 이 줄은 보이지 않는다.</summary>
+    public virtual EraRow? Under => null;
 }
 /// <summary>시대. 접으면 그 아래의 작곡가와 작품이 숨는다.</summary>
-public sealed record EraRow(string Name) : ClassicalRow(Name), INotifyPropertyChanged
+public sealed record EraRow(string Name) : GuideRow(Name), INotifyPropertyChanged
 {
     public event PropertyChangedEventHandler? PropertyChanged;
     public bool Open { get; set { if (field == value) return; field = value; PropertyChanged?.Invoke(this, new(nameof(Open))); } } = true;
@@ -25,9 +26,9 @@ public sealed record EraRow(string Name) : ClassicalRow(Name), INotifyPropertyCh
     public bool Equals(EraRow? other) => Name == other?.Name;
     public override int GetHashCode() => Name.GetHashCode();
 }
-public sealed record ComposerRow(EraRow Era, Composer Composer, int Tracks) : ClassicalRow(Composer.Name) { public bool Owned => Tracks > 0; public string Life => Composer.Life.Replace('-', '–'); }
+public sealed record ComposerRow(EraRow Era, Composer Composer, int Tracks) : GuideRow(Composer.Name) { public bool Owned => Tracks > 0; public string Life => Composer.Life.Replace('-', '–'); public override EraRow Under => Era; }
 /// <param name="Work">없으면 어느 작품인지 모르는 곡을 모은 줄</param>
-public sealed record WorkRow(EraRow Era, Composer Composer, Work? Work, int Albums) : ClassicalRow(Work?.Title ?? "작품을 알 수 없는 곡") { public bool Owned => Albums > 0; public string Year => Work == null ? "" : $"{Work.Year}"; }
+public sealed record WorkRow(EraRow Era, Composer Composer, Work? Work, int Albums) : GuideRow(Work?.Title ?? "작품을 알 수 없는 곡") { public bool Owned => Albums > 0; public string Year => Work == null ? "" : $"{Work.Year}"; public override EraRow Under => Era; }
 
 /// <summary>한 앨범에 든 그 작품의 연주</summary>
 public sealed record Recording(Album Album, IReadOnlyList<Track> Tracks)
@@ -41,7 +42,9 @@ public sealed record Recording(Album Album, IReadOnlyList<Track> Tracks)
 public sealed record Note(string Kind, string Title, Article? Article)
 {
     public string Text => Article?.Text ?? "설명이 없습니다.";
-    public string Source => Article == null ? "" : Article.Lang == "ko" ? $"위키백과 '{Article.Title}'에서 발췌" : $"{(Article.Lang == "fr" ? "프랑스어" : "영어")} 위키백과 '{Article.Title}'을(를) 간추려 번역";
+    /// <summary>문서의 도입부를 그대로 보인 것. 번역하지 않았다.</summary>
+    public bool Lead { get; init; }
+    public string Source => Article == null ? "" : Lead ? $"{(Article.Lang == "ko" ? "" : "영어 ")}위키백과 '{Article.Title}'의 도입부" : Article.Lang == "ko" ? $"위키백과 '{Article.Title}'에서 발췌" : $"{(Article.Lang == "fr" ? "프랑스어" : "영어")} 위키백과 '{Article.Title}'을(를) 간추려 번역";
 }
 
 public sealed partial class ClassicalPage(AppModel app) : ObservableObject, IRows
@@ -56,8 +59,8 @@ public sealed partial class ClassicalPage(AppModel app) : ObservableObject, IRow
     Task loading = Task.CompletedTask;
 
     public AppModel App => app;
-    public ObservableCollection<ClassicalRow> Items { get; } = [];
-    [ObservableProperty] public partial ClassicalRow? Selected { get; set; }
+    public ObservableCollection<GuideRow> Items { get; } = [];
+    [ObservableProperty] public partial GuideRow? Selected { get; set; }
     [ObservableProperty] public partial bool Loading { get; set; }
     [ObservableProperty] public partial IReadOnlyList<Note> Notes { get; set; } = [];
     /// <summary>작곡가를 골랐을 때 그 사람의 곡이 든 앨범</summary>
@@ -166,7 +169,7 @@ public sealed partial class ClassicalPage(AppModel app) : ObservableObject, IRow
         filling = true;
         if (row != null) Expand(row);
         wanted = album;
-        Selected = work == null ? row : Items.OfType<WorkRow>().FirstOrDefault(w => w.Work?.Id == work.Work?.Id) ?? (ClassicalRow?)row;
+        Selected = work == null ? row : Items.OfType<WorkRow>().FirstOrDefault(w => w.Work?.Id == work.Work?.Id) ?? (GuideRow?)row;
         (wanted, filling) = (null, false);
     }
 
@@ -188,7 +191,7 @@ public sealed partial class ClassicalPage(AppModel app) : ObservableObject, IRow
 
     static int Count(List<Track>? t) => t?.Select(x => x.AlbumId).Distinct().Count() ?? 0;
 
-    partial void OnSelectedChanged(ClassicalRow? value)
+    partial void OnSelectedChanged(GuideRow? value)
     {
         (Current, Recordings, Empty) = (null, [], "");
         Split([]);
@@ -278,14 +281,6 @@ public sealed partial class ClassicalPage(AppModel app) : ObservableObject, IRow
 
     /// <summary>앨범의 다른 곡은 빼고 이 작품만 재생한다.</summary>
     [RelayCommand] void PlayWork() { if (Current is { } r) app.Play(r.Tracks.Select(t => new TrackRow(t)).ToArray(), 0); }
-
-    [RelayCommand]
-    void OpenLink(string url)
-    {
-        if (!url.StartsWith("https://", StringComparison.Ordinal)) return;
-        try { Process.Start(new ProcessStartInfo(url) { UseShellExecute = true })?.Dispose(); }
-        catch (Exception e) when (e is System.ComponentModel.Win32Exception or InvalidOperationException) { app.Notify("브라우저를 열지 못했습니다", e); }
-    }
 
     /// <param name="work">작품 번호. 빈 글자면 클래식이 아님, null 이면 자동</param>
     public async Task Choose(IReadOnlyCollection<string> paths, string? work)
