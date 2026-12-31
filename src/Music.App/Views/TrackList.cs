@@ -165,6 +165,11 @@ public sealed class AlbumGrid : ListBox
 {
     AppModel App => ((MainWindow)Window.GetWindow(this)).Model;
 
+    /// <summary>앨범을 여는 명령. 없으면 앨범 화면으로 간다.</summary>
+    public static readonly DependencyProperty OpenProperty = DependencyProperty.Register(nameof(Open), typeof(ICommand), typeof(AlbumGrid));
+    public ICommand? Open { get => (ICommand?)GetValue(OpenProperty); set => SetValue(OpenProperty, value); }
+    ICommand Opening => Open ?? App.OpenAlbumCommand;
+
     public AlbumGrid()
     {
         SetResourceReference(StyleProperty, "AlbumGridStyle");
@@ -189,12 +194,12 @@ public sealed class AlbumGrid : ListBox
     protected override void OnMouseLeftButtonUp(MouseButtonEventArgs e)
     {
         base.OnMouseLeftButtonUp(e);
-        if (ContainerFromElement((DependencyObject)e.OriginalSource) is ListBoxItem { DataContext: { } a }) App.OpenAlbumCommand.Execute(a);
+        if (ContainerFromElement((DependencyObject)e.OriginalSource) is ListBoxItem { DataContext: { } a }) Opening.Execute(a);
     }
 
     protected override void OnKeyDown(KeyEventArgs e)
     {
-        if (e.Key == Key.Enter && ((Keyboard.FocusedElement as ListBoxItem)?.DataContext ?? SelectedItem) is { } a) { App.OpenAlbumCommand.Execute(a); e.Handled = true; }
+        if (e.Key == Key.Enter && ((Keyboard.FocusedElement as ListBoxItem)?.DataContext ?? SelectedItem) is { } a) { Opening.Execute(a); e.Handled = true; }
         else base.OnKeyDown(e);
     }
 }

@@ -101,6 +101,8 @@ public sealed partial class PopularPage(AppModel app) : ObservableObject
     [ObservableProperty] public partial string Empty { get; set; } = "";
     /// <summary>가수를 골랐을 때의 소개</summary>
     public Bio Bio { get; } = new(app);
+    /// <summary>앨범 칸에서 펼친 앨범</summary>
+    public Shelf Shelf { get; } = new(app);
     /// <summary>소개를 끈 것을 알린다.</summary>
     public string Off => Selected is ArtistRow && !app.Settings.Bios ? "가수 소개를 설정에서 꺼 두었습니다." : "";
 
@@ -145,6 +147,7 @@ public sealed partial class PopularPage(AppModel app) : ObservableObject
         if (mine != runs) return;
         people = found;
         var (genre, artist) = (Selected switch { GenreRow g => g.Genre, ArtistRow a => a.Genre, _ => null }, (Selected as ArtistRow)?.Artist);
+        long? opened = Shelf.Opened?.Album.Id;
         filling = true;
         Items.Clear();
         expanded = null;
@@ -157,6 +160,7 @@ public sealed partial class PopularPage(AppModel app) : ObservableObject
         }
         Choose(genre, artist);
         filling = false;
+        if (opened is { } id && app.Catalog.Album(id) is { } again) _ = Shelf.Show(again);
     }
 
     void Choose(Genre? genre, PopArtist? artist)
@@ -189,6 +193,7 @@ public sealed partial class PopularPage(AppModel app) : ObservableObject
     {
         int mine = ++shows;
         (Notes, Albums, Empty) = ([], [], "");
+        Shelf.Close();
         OnPropertyChanged(nameof(Off));
         if (value == null) return;
         if (!filling && value.Under is { } era) era.Open = true;

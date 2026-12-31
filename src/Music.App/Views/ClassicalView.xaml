@@ -9,6 +9,12 @@
 
     <!-- 넓으면 설명과 앨범을 나란히, 좁으면 위아래로 놓는다. -->
     <v:Halves Grid.Column="1" Grid.RowSpan="2" Margin="20,8,20,0">
+      <v:Halves.Style>
+        <Style TargetType="v:Halves">
+          <Setter Property="Lower" Value="2.4" />
+          <Style.Triggers><DataTrigger Binding="{Binding Shelf.Opened}" Value="{x:Null}"><Setter Property="Lower" Value="1.3" /></DataTrigger></Style.Triggers>
+        </Style>
+      </v:Halves.Style>
       <ScrollViewer x:Name="text" VerticalScrollBarVisibility="Auto" Focusable="True" FocusVisualStyle="{DynamicResource DefaultControlFocusVisualStyle}" AutomationProperties.Name="설명">
         <ItemsControl ItemsSource="{Binding Notes}" ItemTemplate="{StaticResource NoteTemplate}" Focusable="False" Margin="4,0,20,20" />
       </ScrollViewer>
@@ -19,7 +25,7 @@
             <RadioButton Style="{StaticResource Tab}" Content="{Binding RegularText}" IsChecked="{Binding ShowRegular}" />
             <RadioButton Style="{StaticResource Tab}" Content="{Binding CompilationText}" IsChecked="{Binding ShowCompilations}" />
           </StackPanel>
-          <v:AlbumGrid ItemsSource="{Binding Albums}" Padding="0,0,0,16" AutomationProperties.Name="이 작곡가의 앨범" />
+          <v:ShelfView AutomationProperties.Name="이 작곡가의 앨범" />
         </DockPanel>
         <TextBlock Text="{Binding Empty}" Style="{StaticResource Dim}" FontSize="15" TextWrapping="Wrap" TextAlignment="Center" HorizontalAlignment="Center" VerticalAlignment="Center" />
         <DockPanel Visibility="{Binding Current, Converter={StaticResource Shown}}">

@@ -75,6 +75,9 @@ public sealed partial class ClassicalPage(AppModel app) : ObservableObject, IRow
     /// <summary>앨범 고르기 목록. 일반 앨범을 먼저, 컴필레이션을 그 아래에 따로 놓는다.</summary>
     public ICollectionView Choices { get { var v = new ListCollectionView(Recordings.ToArray()); v.GroupDescriptions.Add(new PropertyGroupDescription(nameof(Recording.Kind))); return v; } }
 
+    /// <summary>앨범 칸에서 펼친 앨범</summary>
+    public Shelf Shelf { get; } = new(app);
+
     IReadOnlyList<Album> all = [];
     /// <summary>작곡가의 앨범에서 컴필레이션 쪽을 보는가</summary>
     [ObservableProperty, NotifyPropertyChangedFor(nameof(ShowRegular))] public partial bool ShowCompilations { get; set; }
@@ -156,6 +159,7 @@ public sealed partial class ClassicalPage(AppModel app) : ObservableObject, IRow
     void Fill()
     {
         var (composer, work, album) = (Selected switch { ComposerRow c => c.Composer.Key, WorkRow w => w.Composer.Key, _ => null }, Selected as WorkRow, Current?.Album.Id);
+        long? opened = Shelf.Opened?.Album.Id;
         Items.Clear();
         foreach (var era in guide!.Composers.GroupBy(c => c.Era))
         {
@@ -171,6 +175,7 @@ public sealed partial class ClassicalPage(AppModel app) : ObservableObject, IRow
         wanted = album;
         Selected = work == null ? row : Items.OfType<WorkRow>().FirstOrDefault(w => w.Work?.Id == work.Work?.Id) ?? (GuideRow?)row;
         (wanted, filling) = (null, false);
+        if (opened is { } id && all.FirstOrDefault(a => a.Id == id) is { } again) _ = Shelf.Show(again);
     }
 
     IEnumerable<Track> Tracks(Composer c) => guide!.Works.Where(w => w.Composer == c.Key).SelectMany(w => works.GetValueOrDefault(w.Id) ?? []).Concat(others.GetValueOrDefault(c.Key) ?? []);
@@ -194,6 +199,7 @@ public sealed partial class ClassicalPage(AppModel app) : ObservableObject, IRow
     partial void OnSelectedChanged(GuideRow? value)
     {
         (Current, Recordings, Empty) = (null, [], "");
+        Shelf.Close();
         Split([]);
         // 글자를 쳐서 접힌 시대의 작곡가로 가면 펴서 보인다. 다시 읽을 때는 접은 그대로 둔다.
         if (!filling && (value switch { ComposerRow c => c.Era, WorkRow w => w.Era, _ => null }) is { } era) era.Open = true;

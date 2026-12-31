@@ -334,12 +334,13 @@ public sealed partial class AppModel : ObservableObject
 
     async Task<IReadOnlyList<TrackRow>> PageRows() => Page switch { IRows p => p.Rows, GroupPage g => await g.Tracks(), _ => [] };
 
-    [RelayCommand] async Task PlayPage() => Play(await PageRows(), 0);
+    /// <param name="part">화면 안에 펼친 앨범. 없으면 화면 전체</param>
+    [RelayCommand] async Task PlayPage(IRows? part) => Play(part?.Rows ?? await PageRows(), 0);
 
     [RelayCommand]
-    async Task ShufflePage()
+    async Task ShufflePage(IRows? part)
     {
-        var rows = await PageRows();
+        var rows = part?.Rows ?? await PageRows();
         if (rows.Count == 0) return;
         Bar.Shuffle = true;
         Play(rows, Random.Shared.Next(rows.Count));

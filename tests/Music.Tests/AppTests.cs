@@ -175,6 +175,64 @@ public sealed class AppTests : IDisposable
     }
 
     [Fact]
+    public void 안내의_앨범을_그_자리에서_펼쳐_재생한다()
+    {
+        Songs();
+        Song("베토벤/1.wav", "Beethoven: Symphony No. 5 in C Minor, Op. 67 - 1", "누군가", "Symphonies", 1);
+        Song("다른/1.wav", "Beethoven: Egmont, Op. 84", "누군가", "Other", 1);
+        Run(async app =>
+        {
+            var page = Open<ClassicalPage>(app, Section.Classical);
+            await Until(() => page.Items.Count > 0, "잇기");
+            page.Selected = page.Items.OfType<ComposerRow>().Single(c => c.Composer.Key == "beethoven");
+            var notes = page.Notes;
+            Album Of(string title) => page.Albums.Single(a => a.Title == title);
+            await page.Shelf.OpenCommand.ExecuteAsync(Of("Symphonies"));
+            await Until(() => app.Bar.IsPlaying && app.Bar.Title.Contains("No. 5"), "재생");
+            Assert.Equal((page, notes, "Symphonies"), (app.Page, page.Notes, page.Shelf.Opened!.Album.Title));
+
+            // 라이브러리를 새로 읽어도 펼친 채 남고, 재생은 건드리지 않는다.
+            app.Player.Pause();
+            await Until(() => !app.Bar.IsPlaying, "멈춤");
+            var before = page.Shelf.Opened;
+            Song("새것/1.wav", "새 곡", "나얼", "새것", 1);
+            await app.Scan();
+            await Until(() => page.Shelf.Opened is { } o && o != before, "다시 펼침");
+            Assert.Equal("Symphonies", page.Shelf.Opened!.Album.Title);
+            Assert.False(app.Bar.IsPlaying);
+
+            // 듣던 앨범을 다시 누르면 새로 시작하지 않고 이어서 재생한다.
+            var id = app.Bar.CurrentId;
+            await page.Shelf.OpenCommand.ExecuteAsync(Of("Symphonies"));
+            await Until(() => app.Bar.IsPlaying, "이어서 재생");
+            Assert.Equal(id, app.Bar.CurrentId);
+
+            // 잇달아 누르면 나중 것만 남는다.
+            await Task.WhenAll(page.Shelf.OpenCommand.ExecuteAsync(Of("Symphonies")), page.Shelf.OpenCommand.ExecuteAsync(Of("Other")));
+            await Until(() => app.Bar.Title.Contains("Egmont"), "다른 앨범");
+            Assert.Equal("Other", page.Shelf.Opened!.Album.Title);
+
+            // 다른 작곡가를 고르면 접고, 재생은 이어진다.
+            page.Selected = page.Items.OfType<ComposerRow>().Single(c => c.Composer.Key == "bach");
+            Assert.Null(page.Shelf.Opened);
+            await Task.Delay(300);
+            Assert.True(app.Bar.IsPlaying);
+
+            var popular = Open<PopularPage>(app, Section.Popular);
+            await Until(() => popular.Items.Count > 0, "갈래");
+            popular.Selected = popular.Items.OfType<GenreRow>().Single(g => g.Genre.Key == "kpop");
+            await Until(() => popular.Albums.Count == 1, "앨범");
+            await popular.Shelf.OpenCommand.ExecuteAsync(popular.Albums[0]);
+            await Until(() => app.Bar.Title == "꽃 1", "재생");
+            Assert.Same(popular, app.Page);
+            await app.PlayPageCommand.ExecuteAsync(popular.Shelf.Opened); // 처음부터 재생
+            Assert.Equal(3, app.Player.Queue.Order.Count);
+            popular.Selected = popular.Items.OfType<ArtistRow>().Single(a => a.Name == "아이유");
+            Assert.Null(popular.Shelf.Opened);
+        });
+    }
+
+    [Fact]
     public void 설정에서_첫_폴더를_넣어도_첫_화면으로_돌아가지_않는다()
     {
         Songs();
@@ -749,7 +807,7 @@ public sealed class AppTests : IDisposable
                     page.Selected = page.Items.OfType<WorkRow>().Single(w => w.Work?.Id == "bach/cello-suites");
                     await Until(() => page.Rows.Count == 3, "앨범의 곡");
                     await Draw();
-                    Assert.Equal([false, true, false], All<TrackList>().Single().Items.Cast<TrackRow>().Select(x => x.Marked));
+                    Assert.Equal([false, true, false], All<TrackList>().Single(l => l.IsVisible).Items.Cast<TrackRow>().Select(x => x.Marked));
                     Assert.Contains(All<TextBlock>(), t => t.Text == page.Notes[0].Text);
                     Assert.Equal(2, All<TextBlock>().SelectMany(t => t.Inlines).OfType<System.Windows.Documents.Hyperlink>().Count()); // 출처와 사용 조건
 
@@ -787,6 +845,21 @@ public sealed class AppTests : IDisposable
                     Assert.Contains(All<TextBlock>(), t => t.IsVisible && t.Text == "아이유는 가수이다.");
                     // 줄을 돌려 쓰면서 묶음의 모양이 남으면 누를 수 없는 줄이 된다.
                     Assert.All(All<ListBoxItem>().Where(x => x.DataContext is GuideRow), x => Assert.Equal(x.DataContext is not EraRow, x.Focusable));
+
+                    // 앨범을 누르면 소개를 둔 채 그 아래에 곡이 펼쳐지고 재생된다.
+                    Assert.DoesNotContain(All<TrackList>(), l => l.IsVisible);
+                    app.Player.Stop();
+                    Press(All<ListBoxItem>().Single(x => x.IsVisible && x.DataContext is Album));
+                    await Until(() => app.Bar.IsPlaying && app.Bar.Album?.Title == "꽃갈피", "누른 앨범을 재생");
+                    await Draw();
+                    Assert.Same(page, app.Page);
+                    Assert.Contains(All<TextBlock>(), t => t.IsVisible && t.Text == "아이유는 가수이다.");
+                    Assert.Equal(["꽃 1", "꽃 2", "꽃 3"], All<TrackList>().Single(l => l.IsVisible).Items.Cast<TrackRow>().Select(r => r.Title));
+                    Assert.True(All<AlbumGrid>().Single(g => g.IsVisible).ActualHeight <= 250);
+                    page.Shelf.CloseCommand.Execute(null);
+                    await Draw();
+                    Assert.DoesNotContain(All<TrackList>(), l => l.IsVisible);
+
                     kpop.Era.Open = false;
                     await Draw();
                     Assert.DoesNotContain(All<ListBoxItem>(), x => x.IsVisible && x.DataContext is ArtistRow);
@@ -839,7 +912,7 @@ public sealed class AppTests : IDisposable
             await Until(() => app.Page is ClassicalPage, "작품으로 감");
             await Until(() => app.Classical.Target == null, "누른 곡을 고름");
             await Draw();
-            Assert.Equal(("꽃 2", "bach/cello-suites"), (((TrackRow)All<TrackList>().Single().SelectedItem).Title, ((WorkRow)app.Classical.Selected!).Work!.Id));
+            Assert.Equal(("꽃 2", "bach/cello-suites"), (((TrackRow)All<TrackList>().Single(l => l.IsVisible).SelectedItem).Title, ((WorkRow)app.Classical.Selected!).Work!.Id));
             app.BackCommand.Execute(null);
             await Draw();
             app.Player.Stop();
